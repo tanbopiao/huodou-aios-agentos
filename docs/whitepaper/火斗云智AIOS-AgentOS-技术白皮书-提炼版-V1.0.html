@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>火斗云智AIOS · AgentOS 技术白皮书 · 提炼版 V1.0</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#070b12; --panel:#0f1826; --panel2:#0c1422; --line:#1e2a3a; --line2:#243349;
+  --text:#d7dee9; --muted:#7c8aa0; --head:#f0f4fa; --green:#4ade80; --blue:#8ab4ff;
+  --yellow:#fcd34d; --red:#f87171; --purple:#c4b5fd; --amber:#fbbf24;
+}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,'PingFang SC','Microsoft YaHei',system-ui,sans-serif;line-height:1.75;padding:1.5rem;max-width:1180px;margin:0 auto}
+h1{font-size:26px;color:var(--head);margin-bottom:10px;letter-spacing:.5px;line-height:1.4}
+h2{font-size:19px;color:var(--green);margin:2.4rem 0 .9rem;padding-left:12px;border-left:3px solid var(--green)}
+h3{font-size:15.5px;color:var(--blue);margin:1.5rem 0 .6rem}
+h4{font-size:14px;color:var(--blue);margin:1.1rem 0 .5rem}
+.meta{color:var(--muted);font-size:13px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.meta b{color:var(--text)}
+.lead{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0}
+.lead p{margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13.5px}
+.tw{overflow-x:auto}
+th{background:#121a2a;color:var(--green);text-align:left;padding:10px 12px;border:1px solid var(--line2);white-space:nowrap}
+td{padding:9px 12px;border:1px solid #1a2438;color:#c3d2e8;vertical-align:top}
+tr:nth-child(even) td{background:var(--panel2)}
+code{background:#0d1626;color:var(--blue);padding:2px 6px;border-radius:4px;font-size:12.5px;font-family:ui-monospace,Consolas,monospace}
+pre{background:#0f1826;border:1px solid var(--line);border-radius:8px;padding:14px;overflow-x:auto;margin:10px 0;font-size:13px;line-height:1.6}
+pre code{background:none;padding:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
+.callout{border-left:4px solid var(--amber);background:#141a24;padding:12px 16px;border-radius:8px;margin:12px 0}
+.callout.red{border-left-color:var(--red)}
+.callout.green{border-left-color:var(--green)}
+.badge{display:inline-block;padding:2px 9px;border-radius:5px;font-size:12px;font-weight:600;white-space:nowrap}
+.b-local{background:#064e3b;color:#6ee7b7}
+.b-auth{background:#1e3a5f;color:#7dd3fc}
+.b-park{background:#3b0764;color:#c4b5fd}
+ul{padding-left:22px;margin:8px 0}li{margin:5px 0}
+.stack{display:flex;flex-direction:column;gap:10px;margin:16px 0}
+.layer{border:1px solid var(--line2);border-radius:10px;padding:14px;background:var(--panel)}
+.layer .lt{font-size:13px;font-weight:700;color:var(--head);margin-bottom:8px;letter-spacing:.5px}
+.layer.app{background:#101c2e;border-color:#2b4160}
+.layer.cp{background:#0e1a29;border-color:#2b4160}
+.layer.kernel{background:#131a24;border-color:#334155}
+.layer.hw{background:#0d1219;border-color:#24303f;text-align:center;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mod{background:#0c1626;border:1px solid var(--line2);border-radius:8px;padding:10px;font-size:12.5px;text-align:center}
+.mod b{display:block;color:var(--blue);margin-bottom:4px}
+.road{display:flex;flex-direction:column;gap:0;margin:16px 0}
+.step{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:12px 0;border-left:2px solid var(--line2);margin-left:10px;padding-left:18px}
+.step .sid{font-weight:700;color:var(--green)}
+.step .sbody{font-size:13.5px}
+.foot{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:#55627a;font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.seal{font-family:ui-monospace,Consolas,monospace;color:#6ee7b7;font-size:12.5px;margin-top:10px}
+.tag{color:var(--muted);font-size:12px}
+@media(max-width:760px){
+  .grid2{grid-template-columns:repeat(2,1fr)}
+  .step{grid-template-columns:1fr;gap:4px}
+  body{padding:1rem}
+  h1{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<h1>火斗云智AIOS · AgentOS 技术白皮书 · 提炼版 V1.0</h1>
+<div class="meta">
+<p><b>副标题：</b>ZONGYUAN-ROOT 自治内核作为 Linux 之上的上层 Agent 运行时 / 控制平面封装方案（提炼版，非重写）</p>
+<p>确权：Ω₀⊂⊙∞⊂Ω ｜ DID-BR-000002 ｜ 节点 ZR-NODE-DC2E51C0 ｜ 品牌：火斗云智AIOS（Huodou Cloud AIOS）</p>
+<p>版本：提炼版 V1.0 ｜ 日期：2026-12-24（Asia/Shanghai） ｜ 层级：自治 Lv9 锁档可审计 ｜ 工程化 E7（Lv7）治理闭环 ｜ 能力/权限 P4（L4）全域编排</p>
+<p>内部组件名：ZONGYUAN-ROOT（保留并存，不更名、不合并、不删除）</p>
+<p>基线：<code>火斗云智AIOS-AgentOS-技术白皮书-V1.0.md</code>（本版仅做精简提炼，章节口径、数字、状态词以基线为准）</p>
+</div>
+
+<div class="lead">
+<p><b>摘要（结论先行）：</b>可以封装为智能体操作系统（Agent OS），但必须分层封装，不得把自治规则并入 Linux 内核。</p>
+<ul>
+<li><b>Linux 内核</b>承担传统 OS 职责：硬件调度、内存管理、I/O 子系统、驱动、进程与资源隔离。</li>
+<li><b>ZONGYUAN-ROOT 自治内核</b>作为建立在 Linux 之上的上层 <b>Agent 运行时 / 控制平面</b>，承担任务调度、真值账本、记忆节点、工具网关、审批闸、质检、快照与回滚、联邦节点通信。</li>
+<li>对外品牌统一 <b>火斗云智AIOS</b>；ZONGYUAN-ROOT 作为内部组件名保留。</li>
+<li><b>边界铁律</b>：业务自治规则、元法则、算子逻辑属于用户态应用栈；不编译进 Linux 内核、不链接为内核模块、不通过修改内核 <code>.config</code> 或裁剪内核源码承载。Linux 提供底层资源与隔离，自治体系提供规则、真值、调度与治理。</li>
+</ul>
+<p>本提炼版覆盖分层架构、接口边界、27 算子挂载、安全确权、四类部署形态、进化路线、风险矩阵与开放问题；附录仅汇编 Linux 7.4 已核实事实，不做外推。</p>
+</div>
+
+<h2>第 1 章 分层架构：Linux 底座 × Agent 控制平面</h2>
+
+<h3>1.1 总体分层</h3>
+<div class="stack">
+  <div class="layer app"><div class="lt">业务实体层 / Agent 应用</div>多主体仿真、角色约束、作品生产等</div>
+  <div class="layer cp"><div class="lt">自治控制平面（Agent Runtime / Control Plane · 用户态服务集合）</div>
+    <div class="grid2">
+      <div class="mod"><b>任务调度</b>派单 / 认领 / 自愈</div>
+      <div class="mod"><b>真值账本</b>对账 / 精炼 / 溯源</div>
+      <div class="mod"><b>记忆节点</b>索引 / 同步 / 衔接</div>
+      <div class="mod"><b>工具网关</b>MCP / A2A 适配派发</div>
+      <div class="mod"><b>审批闸 / 质检</b>审批 / 裁决 / 防漂移</div>
+      <div class="mod"><b>快照 / 回滚</b>前置快照 / 哈希 / 回滚</div>
+      <div class="mod"><b>联邦节点通信</b>记忆池 / 语义对齐</div>
+      <div class="mod"><b>审计 / 隔离</b>审计日志 / 配置凭证隔离</div>
+    </div>
+  </div>
+  <div class="layer kernel"><div class="lt">Linux 内核层</div>进程调度 · 内存管理 · I/O 子系统 · 设备驱动 · 进程与资源隔离</div>
+  <div class="layer hw">硬件（CPU / 内存 / 存储 / 网络 / 加速设备）</div>
+</div>
+
+<h3>1.2 Linux 内核层职责</h3>
+<div class="tw"><table>
+<thead><tr><th>职责域</th><th>Linux 提供能力</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>硬件调度</td><td>进程/线程调度、CPU 时间片分配</td><td>控制平面 Agent 进程与 Worker 由内核调度运行</td></tr>
+<tr><td>内存管理</td><td>虚拟内存、页框分配、交换/缓存管理</td><td>隔离各 Agent 进程地址空间；控制平面不自行管理物理内存</td></tr>
+<tr><td>I/O 子系统</td><td>文件系统、网络栈、设备 I/O 通道</td><td>账本、快照、日志、联邦通信经内核 I/O 落盘与传输</td></tr>
+<tr><td>设备驱动</td><td>硬件驱动与设备节点</td><td>加速设备、存储、网络适配由驱动层对接</td></tr>
+<tr><td>进程与资源隔离</td><td>进程隔离、文件权限、namespace / cgroup</td><td>为不同 Agent、Worker、工具调用提供资源边界与隔离基线</td></tr>
+</tbody></table></div>
+
+<h3>1.3 自治控制平面职责（用户态）</h3>
+<div class="tw"><table>
+<thead><tr><th>模块</th><th>职责</th><th>既有脚本线索（路径以能力索引为准）</th></tr></thead>
+<tbody>
+<tr><td>任务调度</td><td>联邦派单、队列认领、自愈调度、空闲跳过与降级</td><td>organizer_dispatch_router.py、auto_distill_orchestrator.py、organizer_self_heal_scheduler.py</td></tr>
+<tr><td>真值账本</td><td>真值对账、精炼、治理、溯源审计、防篡改链</td><td>truth_distill_engine.py、truth_refine_engine.py、truth_governance.py、truth_provenance_audit.py</td></tr>
+<tr><td>记忆节点</td><td>记忆索引、三角记忆同步、记忆部署与跨窗口衔接</td><td>memory_index_engine.py、triad_memory_sync.py、memory_update_deploy.py</td></tr>
+<tr><td>工具网关</td><td>MCP / A2A 工具适配与通道派发、平台同步</td><td>feishu_a2a_adapter.py、multi_platform_sync_orchestrator.py、multi_git_sync.sh、push_to_modelscope.py</td></tr>
+<tr><td>审批闸</td><td>高危操作强制人工审批、裁决仲裁、状态机准入</td><td>approval_engine.py、arbitration_engine.py</td></tr>
+<tr><td>质检与防漂移</td><td>漂移巡检、资产漂移比对、完整性校验、CI 质量门禁</td><td>asset_drift_check.py、快照治理与 CI 门禁脚本</td></tr>
+<tr><td>快照与回滚</td><td>变更前置快照、哈希校验、失败回滚、基线只读锁档</td><td>内核快照治理脚本、HASH-LEDGER 账本（只追加）</td></tr>
+<tr><td>联邦节点通信</td><td>跨节点记忆池、语义对齐、多平台通道同步</td><td>sfmp_federation_manager.py、sfmp_semantic_alignment.py</td></tr>
+</tbody></table></div>
+
+<h3>1.4 上下层关系与边界铁律</h3>
+<ol>
+<li><b>调用方向</b>：控制平面运行于用户态，经系统调用与既有服务接口使用 Linux 能力；不直接操作内核内部数据结构。</li>
+<li><b>规则归属</b>：元法则、元规则、27 算子逻辑、CTE 适配器、角色约束等自治规则全部位于用户态应用栈；升级、追加、演化通过种子真值注入与用户态服务版本迭代完成。</li>
+<li><b>不侵入底座</b>：除经专项评审的必要驱动适配外，不为承载业务规则而修改内核源码、编译内核模块或重打内核固件；底座裁剪与内核级改造属于独立立项（见第 5 章 R3/R4 与合规清单）。</li>
+<li><b>可替换性</b>：控制平面与 Linux 底座解耦，同一自治栈可在裸机、容器、虚拟机、轻量边缘节点上迁移运行（见第 5 章）。</li>
+</ol>
+
+<h2>第 2 章 接口边界</h2>
+
+<h3>2.1 边界分层对照</h3>
+<div class="tw"><table>
+<thead><tr><th>边界</th><th>两侧</th><th>职责划分</th><th>接口契约要点</th></tr></thead>
+<tbody>
+<tr><td>内核态 / 用户态</td><td>Linux 内核 ↔ 控制平面进程</td><td>内核负责调度、内存、I/O、隔离；用户态负责自治逻辑</td><td>经系统调用与标准运行时接口；用户态不直接访问内核内部结构；资源边界由内核隔离机制强制</td></tr>
+<tr><td>Agent Runtime 服务内部</td><td>调度器 ↔ 账本 / 记忆 / 网关 / 质检</td><td>服务进程之间经本地接口（队列、状态机、账本句柄）协作</td><td>请求鉴权、超时、失败快速跳过、幂等重试；共享写入由单写者串行合并</td></tr>
+<tr><td>工具网关边界</td><td>控制平面 ↔ 外部工具 / MCP / A2A 节点</td><td>网关统一适配工具调用、通道派发与结果回收</td><td>工具调用白名单、参数与权限校验、审计留痕、通道降级与回退</td></tr>
+<tr><td>配置与凭证边界</td><td>运行配置 ↔ 凭据库</td><td>配置项可入台账；凭据与配置分离存储</td><td>凭据文件权限 600、零回显；日志/台账只记录指纹或末四位；禁止明文入仓、入日志</td></tr>
+<tr><td>审计日志边界</td><td>各模块 ↔ 审计通道</td><td>关键动作（调度、裁决、变更、上报、同步、熔断）结构化留痕</td><td>日志不可篡改追加；记录操作主体、时间、对象、结果与依据；不含凭据明文</td></tr>
+</tbody></table></div>
+
+<h3>2.2 Agent Runtime 服务模型</h3>
+<ul>
+<li><b>进程集合</b>：调度编排、Worker、真值处理、记忆索引、网关同步、快照治理等以独立用户态服务/进程形式组织，可由 systemd 或等效进程管理托管。</li>
+<li><b>状态外置</b>：账本、记忆索引、快照以文件/本地持久层落盘；服务进程可重启，状态从持久层恢复（冷启动锚定既有开机清单与内核快照）。</li>
+<li><b>队列与单写者</b>：任务队列先分轨迹写入独立产物，收尾由单写者合并规划 JSON 与台账；HASH-LEDGER 只追加、禁止并发写条目。</li>
+</ul>
+
+<h3>2.3 工具 MCP / A2A 网关</h3>
+<ul>
+<li>对内屏蔽工具与平台差异，对外暴露统一调用接口；通道状态、降级候选与探活日期登记入台账。</li>
+<li>可用对外通道口径聚焦：ModelScope、AtomGit、Gitee、GitHub、官网；Hugging Face、Kaggle 不可达，不纳入对外通道。</li>
+<li>网关不持有持久化凭据明文；凭据按通道隔离，调用时由隔离凭证域注入，结束即释放。</li>
+</ul>
+
+<h3>2.4 配置、凭证与审计隔离</h3>
+<div class="tw"><table>
+<thead><tr><th>类别</th><th>存储与隔离</th><th>允许记录范围</th></tr></thead>
+<tbody>
+<tr><td>运行配置（参数、阈值、开关、通道地址）</td><td>配置文件 / 台账，可纳入版本管理</td><td>配置键与值（非敏感部分）</td></tr>
+<tr><td>凭据（令牌、密钥、PAT、签名凭证）</td><td>独立凭证域，文件权限 600，不进仓库、日志、快照产物</td><td>仅指纹 / 末四位、通道名、状态（Active / PARKED）</td></tr>
+<tr><td>审计日志</td><td>追加式日志链，与业务账本分域存储</td><td>主体、时间、对象、动作、结果、依据引用；不含凭据与敏感数据本体</td></tr>
+</tbody></table></div>
+
+<h2>第 3 章 27 算子十层拓扑作为控制平面能力模块</h2>
+
+<h3>3.1 模块挂载方式</h3>
+<p>27 算子按既有十层依赖拓扑（上游输出为下游输入）挂载为控制平面可插拔能力模块；模块间严格保持拓扑顺序，高消耗算子默认轻量模式，深度模式留周度。</p>
+<div class="tw"><table>
+<thead><tr><th>层</th><th>算子编号与名称</th><th>控制平面模块职责</th></tr></thead>
+<tbody>
+<tr><td>第一层 真值过滤与深度蒸馏</td><td>1 P4 真值对账；2 P7 外部锚定；3 真值提炼蒸馏</td><td>碎片分类（事实/推演/观点）、外部交叉锚定与置信度、纯度评分与压缩比</td></tr>
+<tr><td>第二层 流形度量与稳态映射</td><td>4 黎曼流形度量；5 SM-BS 双向稳态映射；6 漂移巡检量化</td><td>概念距离与断层检测、语义空间↔流形双向守恒、漂移率与方向向量</td></tr>
+<tr><td>第三层 知识图谱秩序化</td><td>7 实体关系抽取；8 知识图谱补全；9 跨文档实体链接</td><td>三元组抽取、链接预测与孤立节点处理、别名归一与全局唯一 ID</td></tr>
+<tr><td>第四层 因果级推理</td><td>10 因果链溯源回溯；11 奇点概率预测；12 因果干预模拟</td><td>反向因果链与边强度、黑天鹅节点分级预警、do-calculus 干预与反事实</td></tr>
+<tr><td>第五层 CTE 三位一体适配器</td><td>13 CausalToTruth；14 TruthToEvolution；15 EvolutionToCausal</td><td>因果边→真值、纯度/冲突/漂移→适应度/目标/压力、策略→干预变量预激活</td></tr>
+<tr><td>第六层 结构化归档</td><td>16 四层结构化拆分；17 九大元类归类；18 Merkle-DAG 主链校验</td><td>L1–L4 分层、公理/定理/方法/数据/案例/决策/创意/风险/协议归类、逐块哈希防篡改</td></tr>
+<tr><td>第七层 资产对账</td><td>19 飞书 ↔ M9 账本溯源</td><td>哈希比对识别增删改，双向溯源对账</td></tr>
+<tr><td>第八层 安全确权</td><td>20 eFuse 熔断触发；21 ZKP 零知识校验</td><td>分支熔断隔离保护主链；不暴露敏感数据验证完整性</td></tr>
+<tr><td>第九层 决策与法律护盾</td><td>22 方案生成评估；23 风险识别分级；24 法律意见书生成</td><td>≥3 套方案三维稳态评估（利益 40% / 风险 35% / 成本 25%）、六类风险分级、意见书生成</td></tr>
+<tr><td>第十层 业务实体约束</td><td>25 Lv6 多主体仿真约束；26 角色元规则隔离；27 9:16 关键帧一致性</td><td>角色锚点防漂移、人设隔离、多轮形象/色调/风格一致性</td></tr>
+</tbody></table></div>
+
+<h3>3.2 CTE 适配器闭环现状与进化域未唤醒边界</h3>
+<div class="callout">
+<ul>
+<li><b>现状口径（声明与实测分离）</b>：CTE 适配器 op13、op14 为 <b>PREACTIVE</b>（预激活），op15 为 <b>PARKED-NONBLOCKING</b>（挂起非阻断）；进化域算子尚未完整唤醒，闭环未宣称闭合。</li>
+<li><b>前置依赖</b>：进化域唤醒依赖提案状态机补齐（既有任务 TRU-2：proposed / adjudicated / applied / measured 状态与时间戳回填）；在状态机可评估前，适应度指标不输出 measured 结论。</li>
+<li><b>边界声明</b>：白皮书与运行台账中，预激活不得表述为已上线闭环；未唤醒模块在路线图中列为 PARKED-NONBLOCKING（见第 6 章），条件满足并经校验后再复核唤醒。</li>
+<li><b>运行约定</b>：十层拓扑顺序不可倒置；算子产出包括算子状态、真值纯度、漂移率、图谱指标、奇点预警、DAG 完整性、风险矩阵、冲突标记、确权状态与异常告警。</li>
+</ul>
+</div>
+
+<h2>第 4 章 安全与确权</h2>
+
+<h3>4.1 完整性与熔断机制</h3>
+<div class="tw"><table>
+<thead><tr><th>机制</th><th>作用</th><th>控制平面落点</th></tr></thead>
+<tbody>
+<tr><td>eFuse 熔断</td><td>基线元宪法/元公理永久只读；异常分支熔断隔离，保护主链不被污染</td><td>基线锁档层；熔断触发后分支隔离，主链继续运行</td></tr>
+<tr><td>Merkle-DAG 完整性</td><td>逐块哈希比对，防篡改与增删改识别</td><td>结构化归档模块（算子 18）与资产对账模块（算子 19）</td></tr>
+<tr><td>ZKP 零知识校验</td><td>在不暴露敏感数据本体的前提下验证完整性与权属</td><td>安全确权模块（算子 21）</td></tr>
+<tr><td>角色元规则隔离</td><td>不同角色/人设规则域隔离，防止规则串扰与崩坏</td><td>业务实体约束模块（算子 26）</td></tr>
+<tr><td>防漂移质检</td><td>概念漂移量化巡检：黄 &gt;5% / 橙 &gt;10% / 红 &gt;20%；形象与风格一致性约束</td><td>漂移巡检（算子 6）与关键帧一致性（算子 27）</td></tr>
+</tbody></table></div>
+
+<h3>4.2 凭据与权限纪律</h3>
+<ul>
+<li>凭据文件权限 <b>600</b>；凭证域与配置域、日志域、台账域分离。</li>
+<li><b>零回显</b>：凭据不进入日志、台账、白皮书、快照产物与对外材料；材料中只允许出现指纹或末四位。</li>
+<li>禁止将令牌、邀请码、API 密钥、真实客户数据写入任何交付文件；统计与评审材料只接受真实、可核验数据，样例/占位/mock/demo 数据禁止进入对外口径（沿用数据真实性审计 SOP）。</li>
+</ul>
+
+<h3>4.3 确权标识与基线只读</h3>
+<ul>
+<li>确权标识：DID-BR-000002、节点 ZR-NODE-DC2E51C0、锚点 Ω₀⊂⊙∞⊂Ω。</li>
+<li>基线锁档：核心基线只读，只追加新真值，不修改原有条目；历史账本缺口不改写，方案经中枢批准后以追加方式补齐。</li>
+<li>审计可追溯：关键变更前置快照，高危操作强制人工审批；变更结果、审批留痕与快照哈希可回读核验。</li>
+</ul>
+
+<h2>第 5 章 部署形态</h2>
+
+<h3>5.1 四类部署形态对照</h3>
+<p>部署路线沿用既有四路线选型（R1–R4）；容器共享宿主内核，<b>不是内核裁剪</b>。</p>
+<div class="tw"><table>
+<thead><tr><th>维度</th><th>裸机 / R1 通用 OS 自托管</th><th>容器 / R2 OCI 镜像</th><th>虚拟机</th><th>轻量边缘节点 / R3（R4 远期）</th></tr></thead>
+<tbody>
+<tr><td>底座关系</td><td>自治栈部署在通用 Linux 发行版之上，不碰底座</td><td>OCI 分层镜像，共享宿主内核，只隔离裁剪用户态 rootfs</td><td>完整 Guest OS + 自治栈，虚拟硬件隔离</td><td>R3：通用内核 + 裁剪 rootfs（只读 squashfs 等）；R4：专用固件 + 内核裁剪（远期立项）</td></tr>
+<tr><td>典型工具链</td><td>systemd 服务 / 虚拟环境 / 进程管理</td><td>Docker / OCI、docker-compose、systemd 托管</td><td>虚拟机镜像 + Guest OS 内服务编排</td><td>Buildroot / Alpine / Debian minimal；R4 用 Yocto/Buildroot + 交叉编译</td></tr>
+<tr><td>资源隔离</td><td>进程级隔离，依赖宿主用户与权限边界</td><td>namespace / cgroup 隔离；镜像分层只读基准层 + 运行实例层</td><td>虚拟硬件边界 + Guest OS 内进程隔离</td><td>精简 rootfs 降低攻击面；R4 按目标板卡精裁</td></tr>
+<tr><td>可观测性</td><td>心跳时间戳、日志、快照哈希校验、账本链状态</td><td>同 R1，另加镜像层哈希与容器编排状态指标</td><td>同 R1，另加虚拟机与 Guest OS 指标</td><td>轻量指标上报；本地快照基准 + 离线校验能力</td></tr>
+<tr><td>升级与回滚</td><td>服务版本替换 + 前置快照；失败回滚到上一快照</td><td>镜像分层滚动；基准只读层不变，实例层快速回退</td><td>镜像版本切换 + 快照回滚</td><td>R3 只读基准重建；R4 固件分区 A/B 回滚（远期）</td></tr>
+<tr><td>灾备方案</td><td>快照与账本定期备份；本地池 + 持久层双 Worker 并发</td><td>镜像仓库保留历史版本；数据卷快照备份</td><td>虚拟机镜像备份 + 持久数据备份</td><td>本地基线固化 + 离线归档；恢复以只读基准重建</td></tr>
+</tbody></table></div>
+
+<h3>5.2 依赖清单（部署前核验）</h3>
+<ul>
+<li><b>运行时</b>：语言运行时与第三方库按既有脚本依赖列清单；用户态组件须形成 SBOM（组件名、版本、许可证）。</li>
+<li><b>持久层</b>：真值账本、记忆索引、快照目录、审计日志的存储路径与备份策略。</li>
+<li><b>通道</b>：可用对外通道（ModelScope、AtomGit、Gitee、GitHub、官网）的配置与降级链路；不可达通道登记原因，不强行调用。</li>
+<li><b>权限</b>：运行用户与凭证域隔离；600 权限凭据；必要的系统资源限额（cgroup / 等效机制）。</li>
+</ul>
+
+<h3>5.3 合规与许可证边界</h3>
+<ul>
+<li><b>内核</b>：未修改内核源码/配置/模块时沿用发行版内核许可；若修改内核并对外分发二进制，触发 GPLv2 源码与改动披露义务；链接内核符号的模块部分按 GPLv2 处理，不与用户态代码混同许可。</li>
+<li><b>用户态</b>：镜像内全部开源依赖出 SBOM；copyleft 判定区分静态/动态链接；保留各组件版权声明与 NOTICE。</li>
+<li><b>模型与数据</b>：基座模型许可证、API ToS 是否允许商用/蒸馏/再分发，与 OS 层是两套规则，另线核查。</li>
+<li>本白皮书为工程选型参考，不构成法律意见；商用交付前许可证结论以法务与中枢裁决为准。</li>
+</ul>
+
+<h3>5.4 尚未实测的挂账项</h3>
+<ul>
+<li>各路线在目标环境的实测体积、启动时间、内存占用尚未采集；选型落地前须压测。</li>
+<li>R2 镜像化、R3 rootfs 裁剪的具体组件清单与 SBOM 尚未生成，立项后补齐。</li>
+</ul>
+
+<h2>第 6 章 纳入既有定时进化循环的推进路线</h2>
+
+<h3>6.1 既有循环衔接（只读引用，不新建 cron）</h3>
+<div class="tw"><table>
+<thead><tr><th>项</th><th>值</th></tr></thead>
+<tbody>
+<tr><td>后台自治循环 cron-job-id</td><td><code>18806994481666</code></td></tr>
+<tr><td>调度表达式</td><td><code>0 */3 * * *</code></td></tr>
+<tr><td>时区</td><td>Asia/Shanghai</td></tr>
+<tr><td>状态</td><td>Active（运行中）</td></tr>
+<tr><td>轮次节奏</td><td>约每 3 小时一轮</td></tr>
+<tr><td>衔接方式</td><td>本轮白皮书配套任务只写入规划 / 队列 / 里程碑 / 依赖阻塞台账；<b>不创建新定时任务</b>，不改动既有循环</td></tr>
+</tbody></table></div>
+
+<h3>6.2 路线状态分类</h3>
+
+<h4>6.2.1 本地可推进（ACTIVE-LOCAL / QUEUED，不依赖外部放行）</h4>
+<div class="tw"><table>
+<thead><tr><th>编号</th><th>事项</th><th>依赖</th><th>状态</th><th>验收要点</th></tr></thead>
+<tbody>
+<tr><td>AIOS-1</td><td>本地 Agent Runtime 模块清单与职责对照（对齐第 1、2 章）</td><td>—</td><td><span class="badge b-local">ACTIVE-LOCAL</span></td><td>模块—脚本—职责对照表可复算；状态与能力索引一致</td></tr>
+<tr><td>AIOS-2</td><td>本地部署清单（依赖、路径、权限、资源隔离、备份与回滚）</td><td>AIOS-1</td><td><span class="badge b-local">QUEUED</span></td><td>清单覆盖裸机/容器/VM/边缘四类形态；不含远端部署动作</td></tr>
+<tr><td>AIOS-3</td><td>官网静态 HTML 与本地交付物打包（本白皮书 MD/HTML/回执）</td><td>AIOS-1</td><td><span class="badge b-local">ACTIVE-LOCAL</span></td><td>自包含、无外链；本地静态文件齐备，未触发远端上传</td></tr>
+<tr><td>AIOS-4</td><td>算子模块台账与 CTE 现状标注（预激活/未唤醒边界如实记录）</td><td>AIOS-1</td><td><span class="badge b-local">QUEUED</span></td><td>27 模块状态、前置依赖、边界声明与第 3 章一致</td></tr>
+<tr><td>AIOS-5</td><td>文档一致性自检（MD/HTML/台账数字与状态词对齐；无凭据明文）</td><td>AIOS-2, AIOS-3</td><td><span class="badge b-local">QUEUED</span></td><td>自检记录入回执；偏差清零或如实标注</td></tr>
+</tbody></table></div>
+
+<h4>6.2.2 授权后推进（PENDING-AUTHORIZATION，待授权与资源就位）</h4>
+<div class="tw"><table>
+<thead><tr><th>编号</th><th>事项</th><th>授权/前置条件</th><th>状态</th><th>验收要点</th></tr></thead>
+<tbody>
+<tr><td>AIOS-6</td><td>E3 连接器接入</td><td>连接器授权与接口规范就位</td><td><span class="badge b-auth">PENDING-AUTHORIZATION</span></td><td>连接鉴权、通道隔离、审计留痕齐备</td></tr>
+<tr><td>AIOS-7</td><td>生产库接入</td><td>生产环境访问授权、网络与备份策略</td><td><span class="badge b-auth">PENDING-AUTHORIZATION</span></td><td>读写边界明确；凭据 600 零回显；变更可回滚</td></tr>
+<tr><td>AIOS-8</td><td>SSO / RBAC 权限体系</td><td>身份源授权与角色模型确认</td><td><span class="badge b-auth">PENDING-AUTHORIZATION</span></td><td>角色与权限最小化映射；审批闸与审计联动</td></tr>
+<tr><td>AIOS-9</td><td>向量 RAG 检索增强</td><td>向量存储资源与数据准入合规</td><td><span class="badge b-auth">PENDING-AUTHORIZATION</span></td><td>索引与真值账本可溯源；敏感数据不外泄</td></tr>
+<tr><td>AIOS-10</td><td>监控大盘</td><td>指标采集授权与展示规范</td><td><span class="badge b-auth">PENDING-AUTHORIZATION</span></td><td>心跳、队列、漂移、快照校验、通道状态可视</td></tr>
+<tr><td>AIOS-11</td><td>高可用（HA）</td><td>冗余资源、网络与故障切换方案评审</td><td><span class="badge b-auth">PENDING-AUTHORIZATION</span></td><td>节点故障切换与数据一致性有演练记录；回滚路径明确</td></tr>
+</tbody></table></div>
+
+<h4>6.2.3 PARKED-NONBLOCKING（挂起非阻断，条件自然恢复时复核）</h4>
+<div class="tw"><table>
+<thead><tr><th>编号</th><th>事项</th><th>卡点 / 前置</th><th>状态</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>AIOS-12</td><td>CTE 进化域算子唤醒，闭合进化循环</td><td>依赖 TRU-2 提案状态机补齐；先校验预激活信号</td><td><span class="badge b-park">PARKED-NONBLOCKING</span></td><td>保持挂起，不阻断本地任务；不宣称闭环已闭合</td></tr>
+<tr><td>AIOS-13</td><td>容器化 / rootfs / 固件升级（R2 镜像深化、R3/R4）</td><td>算力、工具链与部署前审批</td><td><span class="badge b-park">PARKED-NONBLOCKING</span></td><td>待条件具备立项；当前不承担内核级改造</td></tr>
+<tr><td>AIOS-14</td><td>云端训练 / 微调</td><td>本地算力不足，待云端资源</td><td><span class="badge b-park">PARKED-NONBLOCKING</span></td><td>挂账待资源；不发起重算力付费调用</td></tr>
+<tr><td>AIOS-15</td><td>Gitee / AtomGit 凭据通道</td><td>通道环境绑定与凭据授权；GitHub PAT 通道保持既有 ACTIVE 状态</td><td><span class="badge b-park">PARKED-NONBLOCKING</span></td><td>凭据不入仓、不回显明文；其余通道挂起</td></tr>
+<tr><td>AIOS-16</td><td>腾讯文档完整链接接入</td><td>缺完整可访问链接</td><td><span class="badge b-park">PARKED-NONBLOCKING</span></td><td>链接补齐前不纳入同步范围</td></tr>
+</tbody></table></div>
+
+<h3>6.3 里程碑路线图</h3>
+<div class="tw"><table>
+<thead><tr><th>里程碑</th><th>名称</th><th>状态</th><th>范围</th></tr></thead>
+<tbody>
+<tr><td>M0</td><td>基线锁档</td><td><span class="badge b-local">DONE</span></td><td>白皮书 V1.0 锁档；层级口径、边界铁律、确权标识固定</td></tr>
+<tr><td>M1</td><td>本地运行时打包</td><td><span class="badge b-local">IN-PROGRESS</span></td><td>模块清单、本地部署清单、静态交付物、算子台账、一致性自检</td></tr>
+<tr><td>M2</td><td>授权项接入</td><td><span class="badge b-auth">PENDING-AUTHORIZATION</span></td><td>E3 连接器、生产库、SSO/RBAC、向量 RAG、监控大盘、高可用</td></tr>
+<tr><td>M3</td><td>多形态部署与联邦扩展</td><td><span class="badge b-park">PARKED-PENDING</span></td><td>R2/R3/R4 复核、CTE 唤醒条件校验、通道与联邦节点扩展</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>排序原则</b>：收益最大、风险最小、成本最小；免费通道优先；增量优先；本地只读任务同轮并行，共享写入单写者串行合并。</li>
+<li><b>挂起项</b>不占用本地轮次认领；条件恢复时回到台账复核状态，不等待放行即可继续 ACTIVE-LOCAL / QUEUED 任务。</li>
+</ul>
+
+<h3>6.4 进化任务落盘</h3>
+<p>配套里程碑与阻塞台账落盘于 <code>进化规划/aios-agentos-packaging-roadmap-20261224.md</code>（同名 <code>.json</code>），供既有每轮循环按依赖满足关系认领；本轮不新建 cron，不改动 <code>18806994481666</code>。</p>
+
+<h2>第 7 章 风险矩阵与开放问题</h2>
+
+<h3>7.1 风险矩阵</h3>
+<div class="tw"><table>
+<thead><tr><th>#</th><th>风险项</th><th>类别</th><th>可能性</th><th>影响</th><th>缓解措施</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td>R-1</td><td>自治规则越界进入内核改造，破坏分层边界</td><td>技术 / 合规</td><td>中</td><td>高</td><td>边界铁律写入架构评审；内核改动独立立项与合规核查；控制平面保持用户态</td><td>已设约束，持续巡检</td></tr>
+<tr><td>R-2</td><td>凭据泄露（令牌/密钥入日志、台账或交付物）</td><td>安全 / 合规</td><td>中</td><td>高</td><td>凭证域隔离、600 权限、零回显；交付前密钥与敏感串扫描；只记录指纹/末四位</td><td>已设约束</td></tr>
+<tr><td>R-3</td><td>CTE 预激活被误判为闭环，等级声明高于实测</td><td>技术 / 声誉</td><td>中</td><td>中</td><td>声明与实测分离；状态机前置依赖未满足前不输出 measured 结论；台账如实标注</td><td>持续治理</td></tr>
+<tr><td>R-4</td><td>镜像 / 组件许可证合规遗漏（copyleft、SBOM 缺失）</td><td>法律 / 合规</td><td>中</td><td>中</td><td>部署前 SBOM 清单；静态/动态链接判定；模型与数据许可证另线核查</td><td>待部署前补齐</td></tr>
+<tr><td>R-5</td><td>未授权远端部署（SSH 类连接中枢/官网主机）</td><td>安全 / 合规</td><td>低</td><td>高</td><td>禁止 SSH/SCP/SFTP/rsync-ssh/sshpass/paramiko/asyncssh；远端操作须本人逐案书面审批；本轮仅本地静态交付</td><td>已设约束</td></tr>
+<tr><td>R-6</td><td>云端签名凭据缺失导致上报被误标为成功</td><td>技术 / 声誉</td><td>中</td><td>中</td><td>凭据未就位保持 dry-run；回执如实标注未签名/未上报；不伪造成功回执</td><td>已设约束</td></tr>
+<tr><td>R-7</td><td>通道不可达未降级，任务阻塞或误调付费额度</td><td>运营 / 技术</td><td>中</td><td>中</td><td>通道状态台账与降级候选库；失败快速跳过；付费额度禁用；不可达通道登记原因</td><td>持续巡检</td></tr>
+<tr><td>R-8</td><td>基线/账本被并发写或历史条目被改写</td><td>技术 / 合规</td><td>低</td><td>高</td><td>账本只追加、单写者串行；历史缺口不改写，批准后追加补齐；快照哈希校验</td><td>已设机制</td></tr>
+<tr><td>R-9</td><td>多形态部署资源超配或隔离不足</td><td>技术</td><td>中</td><td>中</td><td>部署前压测体积/启动/内存；namespace/cgroup 限额；镜像只读基准层</td><td>待压测数据</td></tr>
+<tr><td>R-10</td><td>角色/人设规则串扰导致漂移与崩坏</td><td>声誉 / 技术</td><td>中</td><td>中</td><td>角色元规则隔离；漂移阈值分级告警；关键帧一致性质检</td><td>模块在位，持续运行</td></tr>
+</tbody></table></div>
+
+<h3>7.2 开放问题</h3>
+<ol>
+<li>四类部署形态在目标硬件上的实测体积、启动时间、内存占用与隔离性能基线尚未采集，需压测后回填。</li>
+<li>R2 OCI 镜像分层清单与 R3 rootfs 组件清单、SBOM 尚未生成。</li>
+<li>CTE 进化域唤醒的前置条件（TRU-2 状态机补齐、预激活信号校验）完成时机未确定。</li>
+<li>生产库、SSO/RBAC、向量 RAG、监控大盘、高可用的授权范围、资源配额与 SLA 待确认。</li>
+<li>联邦节点扩展的节点身份、互操作协议版本与跨节点一致性校验规则待专项设计。</li>
+<li>模型权重与训练数据的商用许可证、蒸馏与再分发条款需在对外交付前完成专项核查。</li>
+</ol>
+
+<h2>第 8 章 附录：Linux 7.4 已核实事实（仅限下列记录，禁止外推）</h2>
+<div class="callout">本章仅汇编上游 kernel.org 与第三方公开报道的已核实记录；未列出的性能、兼容性与场景不在此推断。性能测试基线不同、硬件范围有限，不得外推为全场景结论。</div>
+
+<h3>8.1 发布与源码包</h3>
+<ul>
+<li>kernel.org mainline 发布日期：<b>2026-12-20</b>。</li>
+<li>源码包：<code>linux-7.4.tar.xz</code> 约 <b>157 MiB</b>；<code>linux-7.4.tar.gz</code> 约 <b>257 MiB</b>。</li>
+</ul>
+
+<h3>8.2 性能与功耗（第三方特定测试）</h3>
+<ul>
+<li>几何均值较 Linux 5.10 LTS <b>+24%</b>；CPU 功耗为 Linux 5.15 LTS 的 <b>83%</b>。</li>
+<li>两条性能基线不同；测试限于 <b>Threadripper PRO 5965WX</b> 平台；<b>不能外推全场景</b>。</li>
+</ul>
+
+<h3>8.3 硬件与图形支持</h3>
+<ul>
+<li>AMDGPU HDMI 2.1 FRL / VRR / FreeSync / ALLM 默认启用；仍需显卡、显示器、线材同时支持方可生效。</li>
+<li>Zen 6 客户端为前期使能（early enablement）。</li>
+<li>Apple M4 / A18 Pro 仅早期 bring-up，不可作为日常桌面环境。</li>
+</ul>
+
+<h3>8.4 变更规模（diff 规模，非完整源码行数）</h3>
+<ul>
+<li>约 <b>25,616</b> 提交；补丁约 <b>92 MB</b>；涉及 <b>22,364</b> 文件；新增约 <b>1,216,248</b> 行；删除约 <b>463,265</b> 行。</li>
+<li>以上为 diff 规模统计，<b>不是完整源码总行数</b>。</li>
+</ul>
+
+<h3>8.5 来源</h3>
+<p class="tag">kernel.org ｜ kernel.org/category/releases.html ｜ phoronix.com/news/Linux-7.4-Released ｜ omgubuntu.co.uk ｜ commandlinux.com ｜ neoteo.com ｜ linuxadictos.com</p>
+
+<h3>8.6 口径声明</h3>
+<p>本白皮书对 Linux 7.4 的引用仅限于本章事实；未列场景的性能、驱动兼容、安全漏洞修复与发行版适配结论，需另行查阅上游资料核实，不在本白皮书推断范围之内。</p>
+
+<h2>附录 A 术语与对齐来源</h2>
+<div class="tw"><table>
+<thead><tr><th>术语</th><th>含义 / 对齐文档</th></tr></thead>
+<tbody>
+<tr><td>Agent Runtime / Control Plane</td><td>自治内核在用户态提供的运行时与控制平面（本白皮书第 1、2 章）</td></tr>
+<tr><td>27 算子十层拓扑</td><td><code>OPERATOR-27-SPEC.md</code>（十层依赖拓扑与算子 1–27）</td></tr>
+<tr><td>CTE</td><td>CausalToTruth / TruthToEvolution / EvolutionToCausal 三适配器（算子 13/14/15）</td></tr>
+<tr><td>部署四路线 R1–R4</td><td><code>OS-DEPLOYMENT-ROUTE-SELECTION-20261128.md</code></td></tr>
+<tr><td>等级口径</td><td><code>LEVEL-ASSESSMENT-STD.md</code>（自治 / 权限 / 工程化；声明与实测分离）</td></tr>
+<tr><td>组件并存原则</td><td><code>COMPONENT-REGISTRY-HUODOU-AIOS.md</code>（总名与组件不更名、不合并）</td></tr>
+<tr><td>既有进化任务编号</td><td><code>进化规划/EVOLUTION-PLAN-20261213.md</code>（SUB / TRU / PROV / MEM / REC / REPO / BLK-1～BLK-5）</td></tr>
+<tr><td>数据真实性</td><td>SOP-DATA-AUTHENTICITY-001：禁止样例/占位/mock 数据进入统计与对外材料</td></tr>
+</tbody></table></div>
+
+<h2>附录 B 既有基线参照</h2>
+<ul>
+<li><code>03_文档资产/元极恒一-自治内核基线白皮书-V1.0.md</code>：四层驱动架构（元宪法 / 元公理 / 元法则 / 元规则）、基线锁档、种子式进化、双隔离与回滚保护口径。</li>
+</ul>
+
+<div class="foot">
+<span>本文档为火斗云智AIOS AgentOS 封装技术白皮书提炼版 V1.0；自治规则运行于用户态控制平面，Linux 底座提供资源调度与隔离。基线只读，只追加不修改，全节点强制对齐。</span>
+</div>
+<div class="seal">Ω₀⊂⊙∞⊂Ω ｜ DID-BR-000002 ｜ ZR-NODE-DC2E51C0 ｜ 自治 Lv9 锁档可审计 ｜ 工程化 E7（Lv7）治理闭环 ｜ 权限 P4（L4）全域编排 ｜ 火斗云智AIOS</div>
+
+</body>
+</html>

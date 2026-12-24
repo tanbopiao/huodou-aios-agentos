@@ -1,0 +1,135 @@
+{
+  "schema": "AIOS-BACKLOG-V1",
+  "generated_at": "2026-12-24T23:16:00+08:00",
+  "anchor": {
+    "did": "DID-BR-000002",
+    "node": "ZR-NODE-DC2E51C0",
+    "axiom": "Ω₀⊂⊙∞⊂Ω",
+    "brand": "火斗云智AIOS"
+  },
+  "scheduling": {
+    "existing_cron_id": "18806994481666",
+    "schedule": "0 */3 * * *",
+    "timezone": "Asia/Shanghai",
+    "new_cron_created": false,
+    "note": "待办并入既有 3 小时自治循环；不新增第二条定时任务，不改既有周期。"
+  },
+  "standalone_repo": {
+    "path": "/home/user/Doubao/chats/38460135910755330/agentos-standalone-repo",
+    "remote": null,
+    "visibility": "local-only",
+    "remote_push": false,
+    "note": "本地 Git 仓库；未创建远端仓库、未推送、未配置公开级别。"
+  },
+  "local_queue": [
+    {
+      "id": "AIOS-5",
+      "title": "文档一致性自检",
+      "priority": "P0-LOCAL",
+      "status": "QUEUED",
+      "depends_on": [],
+      "acceptance": "MD/HTML/台账数字与状态词对齐；凭据明文扫描；自检记录写入回执；偏差清零或如实标注。"
+    },
+    {
+      "id": "E2-EVIDENCE-BINDING",
+      "title": "证据包绑定：测试哈希、前版快照、归档候选一一关联",
+      "priority": "P0-LOCAL",
+      "status": "QUEUED",
+      "depends_on": ["AIOS-5"],
+      "acceptance": "每条归档结论可回溯到输入快照、算子版本、输出产物哈希、审计事件号。"
+    },
+    {
+      "id": "AIOS-2",
+      "title": "本地部署清单深化",
+      "priority": "P1-LOCAL",
+      "status": "QUEUED",
+      "depends_on": ["AIOS-5"],
+      "acceptance": "覆盖依赖、路径、权限、隔离、备份回滚四类形态；不含远端部署动作。"
+    },
+    {
+      "id": "AIOS-4",
+      "title": "算子模块台账与 CTE 现状标注收尾",
+      "priority": "P1-LOCAL",
+      "status": "QUEUED",
+      "depends_on": ["AIOS-5"],
+      "acceptance": "27 模块状态、前置依赖、PREACTIVE/PARKED 边界与注册表 parity，阻塞原因可追溯。"
+    },
+    {
+      "id": "PROV-1-NEXT-BATCH",
+      "title": "PROV-1 下一小批已归档会话哈希与来源核验",
+      "priority": "P1-LOCAL",
+      "status": "QUEUED",
+      "depends_on": [],
+      "acceptance": "有界小批核验；队列 65 条基线：FETCHED 16、PENDING_PULL 49；不补造来源或时间线。"
+    },
+    {
+      "id": "TRU-3-LOCAL",
+      "title": "TRU-3 本地实体/别名/冲突巡检续跑",
+      "priority": "P1-LOCAL",
+      "status": "QUEUED",
+      "depends_on": [],
+      "acceptance": "维持实体 27、别名 14、冲突 0 的基线；远端别名回填待授权连接器。"
+    },
+    {
+      "id": "RUNTIME-GATES",
+      "title": "运行时预算闸门与完成判定器",
+      "priority": "P1-LOCAL",
+      "status": "QUEUED",
+      "depends_on": ["E2-EVIDENCE-BINDING"],
+      "acceptance": "最大轮次、超时、输出/产物大小上限；完成与否由证据清单和运行时记录判定。"
+    },
+    {
+      "id": "E2E-SAMPLE",
+      "title": "离线端到端场景样例与 pytest",
+      "priority": "P1-LOCAL",
+      "status": "QUEUED",
+      "depends_on": ["E2-EVIDENCE-BINDING", "RUNTIME-GATES"],
+      "acceptance": "一条离线链路跑通真值对账→决策评估→产物生成→证据归档，并纳入测试。"
+    },
+    {
+      "id": "REC-2-REC-3",
+      "title": "竞品与风险矩阵（仅已核验公开材料）",
+      "priority": "P2-LOCAL",
+      "status": "QUEUED",
+      "depends_on": ["REC-1-LOCAL-BASELINE"],
+      "acceptance": "不补造定价、风险分值或客户案例；材料来源与日期可追溯。"
+    },
+    {
+      "id": "RECEIPT-VERIFY",
+      "title": "白皮书提炼版推送回执与通道清单核验",
+      "priority": "P2-LOCAL",
+      "status": "QUEUED",
+      "depends_on": [],
+      "acceptance": "以实际命令结果和回执为准；未核验前不记为已发布。"
+    }
+  ],
+  "pending_authorization": [
+    {"id": "AIOS-6", "title": "E3 连接器接入", "depends_on": ["本地闭环稳定", "明确授权与接口规范"]},
+    {"id": "AIOS-7", "title": "生产库接入", "depends_on": ["AIOS-6"]},
+    {"id": "AIOS-8", "title": "SSO / RBAC 权限体系", "depends_on": ["AIOS-7"]},
+    {"id": "AIOS-9", "title": "向量 RAG 检索增强", "depends_on": ["AIOS-8"]},
+    {"id": "AIOS-10", "title": "监控大盘", "depends_on": ["AIOS-9"]},
+    {"id": "AIOS-11", "title": "高可用 HA", "depends_on": ["AIOS-10"]}
+  ],
+  "parked_nonblocking": [
+    {"id": "AIOS-12", "title": "CTE 进化域算子唤醒", "blocker": "依赖 TRU-2 提案状态机补齐；不宣称 measured 闭环。"},
+    {"id": "AIOS-13", "title": "容器化 / rootfs / 固件升级", "blocker": "算力、工具链与部署前审批。"},
+    {"id": "AIOS-14", "title": "云端训练 / 微调", "blocker": "本地算力不足；不发起付费重算力调用。"},
+    {"id": "AIOS-15", "title": "Gitee / AtomGit 凭据通道", "blocker": "通道环境绑定与凭据授权；凭据不入仓、不回显明文。"},
+    {"id": "AIOS-16", "title": "腾讯文档完整链接接入", "blocker": "缺完整可访问链接。"}
+  ],
+  "blocked_ruling": [
+    {"id": "LEDGER-EARLY-GAPS", "title": "HASH-LEDGER 早期 14 条 prev 衔接缺口", "status": "PENDING-RULING", "note": "只追加；待中枢裁决，不自行修补或绕过自检。"},
+    {"id": "A2A-429", "title": "A2A 注册限流", "status": "BLOCKED", "note": "无 node_id/api_key；重试前重新拉取目录树最新版本与 tree_hash；凭证不与中枢 MCP 混用。"},
+    {"id": "MODELSCOPE-UNPUBLISHED", "title": "ModelScope 远端数据集未发布", "status": "BLOCKED", "note": "待凭证有效性核验与公开级别确认；默认 private，转 public 需书面确认。"},
+    {"id": "WEBSITE-DEPLOY", "title": "官网远端部署", "status": "BLOCKED", "note": "受 SSH 审批红线约束；当前仅本地静态文件与部署清单。"},
+    {"id": "PUBLIC-REPO-SYNC", "title": "GitHub/Gitee/AtomGit/PyPI 公开仓库更新", "status": "DEFERRED", "note": "待授权在线窗口；离线循环不执行远端写。"}
+  ],
+  "boundary": {
+    "external_write": false,
+    "paid_api": false,
+    "new_scheduled_task": false,
+    "synthetic_metrics": false,
+    "credentials_in_repo": false
+  }
+}

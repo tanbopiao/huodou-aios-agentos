@@ -1,0 +1,57 @@
+# 火斗云智AIOS · AgentOS 本地独立仓库
+
+> 锚定：Ω₀⊂⊙∞⊂Ω ｜ DID-BR-000002 ｜ ZR-NODE-DC2E51C0 ｜ 品牌：火斗云智AIOS（Huodou Cloud AIOS）
+
+本仓库是 AgentOS 本地工程的离线 Git 快照，包含运行时代码、算子数据集、测试、文档、部署骨架、路线台账、待办队列和交付回执。**当前仅为本地仓库：未创建远端、未推送、未发布、未配置公开级别。**
+
+## 基线状态
+
+- 测试：`python3 -m pytest -q`，92 passed、0 failed、0 errors。
+- 算子台账：27 条，ACTIVE-LOCAL 17、PREACTIVE 2、PARKED-NONBLOCKING 8。
+- 成熟度：`0.1.0-local` / `local-skeleton`；`production_ready=false`、`offline=true`、`network_access=false`。
+- 外部数据库、向量 RAG、远端账本、MCP/A2A、RBAC、监控大盘、HA 均为占位契约，未建立网络连接。
+
+## 目录
+
+| 路径 | 内容 |
+|---|---|
+| `agentos/` | 核心运行时、安全模块、27 算子实现 |
+| `tests/` | 注册表拓扑、schema、流水线 e2e、存储占位、安全规则等测试 |
+| `dataset/` | 算子数据集 registry、schema、samples、fixtures 与合规说明 |
+| `docs/` | 架构、API、部署、算子目录、风险矩阵、路线与白皮书 |
+| `deploy/` | Dockerfile、compose、systemd 与运行手册骨架（未推送镜像） |
+| `config/` | 本地离线配置；凭据域与业务配置分离 |
+| `examples/` | 本地流水线示例 |
+| `registry_seed/` | 27 算子种子台账 |
+| `receipts/` | 工程与白皮书交付回执 |
+| `roadmap/` | 进化路线台账、AIOS 待办队列（JSON + Markdown） |
+| `tools/build_local_repo.py` | 本地快照重建脚本；不执行远端写操作 |
+| `manifest.json` | 文件清单、字节数、SHA-256 与测试基线 |
+
+## 本地命令
+
+```bash
+# 测试
+python3 -m pytest -q
+
+# 重建本地快照（复制最新工程文件并刷新 manifest）
+python3 tools/build_local_repo.py
+```
+
+## 待办优先级
+
+详见 `roadmap/aios-backlog-20261224.md`：
+
+1. AIOS-5 文档一致性自检；
+2. E2 证据包绑定；
+3. AIOS-2 部署清单、AIOS-4 算子台账收尾；
+4. 运行时预算闸门与完成判定器；
+5. 离线端到端场景样例与 pytest。
+
+授权后再推进 E3 连接器、生产库、SSO/RBAC、向量 RAG、监控大盘和 HA；CTE 进化域、容器化、云端训练、Gitee/AtomGit、腾讯文档链接保持挂起非阻断。
+
+## 边界
+
+- 外部写入 0；付费 API 0；不新增定时任务；不虚构纯度、命中率、漂移率、延迟或并发指标。
+- 凭据不进入仓库、台账、日志、消息或产物；仓库内只允许指纹与末四位口径。
+- 远端仓库、公开级别、官网部署和云端上报必须在明确授权后另行处理。

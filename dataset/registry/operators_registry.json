@@ -1,0 +1,1199 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-24",
+  "timezone": "Asia/Shanghai",
+  "brand": {
+    "display_name": "火斗云智AIOS",
+    "display_name_en": "Huodou Cloud AIOS",
+    "internal_component": "ZONGYUAN-ROOT",
+    "did": "DID-BR-000002",
+    "node": "ZR-NODE-DC2E51C0",
+    "anchor": "Ω₀⊂⊙∞⊂Ω"
+  },
+  "status_taxonomy": {
+    "ACTIVE-LOCAL": "本地可推进：不依赖外部放行，本地可实现最小可运行逻辑。",
+    "PREACTIVE": "CTE 预激活：适配器链路已预激活，进化域 measured 结论在前置状态机就绪前不输出。",
+    "PARKED-NONBLOCKING": "挂起非阻断：外部依赖未授权或进化域未唤醒；只留适配边界与接口，不伪装生产完成。",
+    "PENDING-AUTHORIZATION": "授权后推进：待授权与资源就位（生产库、SSO/RBAC、向量 RAG、监控大盘、高可用、E3 连接器等跨切面基础设施）。"
+  },
+  "mode_convention": {
+    "default": "light",
+    "light": "轻量模式：默认每日运行，本地最小计算。",
+    "deep": "深度模式：高消耗算子，保留周度运行，本地骨架仅声明接口。"
+  },
+  "topology": {
+    "layer_order": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "rule": "严格十层依赖拓扑顺序；上游输出为下游输入；层间顺序不可倒置。"
+  },
+  "layers": [
+    {
+      "layer": 1,
+      "name": "真值过滤与深度蒸馏"
+    },
+    {
+      "layer": 2,
+      "name": "流形度量与稳态映射"
+    },
+    {
+      "layer": 3,
+      "name": "知识图谱秩序化"
+    },
+    {
+      "layer": 4,
+      "name": "因果级推理"
+    },
+    {
+      "layer": 5,
+      "name": "CTE 三位一体适配器"
+    },
+    {
+      "layer": 6,
+      "name": "结构化归档"
+    },
+    {
+      "layer": 7,
+      "name": "资产对账"
+    },
+    {
+      "layer": 8,
+      "name": "安全确权"
+    },
+    {
+      "layer": 9,
+      "name": "决策与法律护盾"
+    },
+    {
+      "layer": 10,
+      "name": "业务实体约束"
+    }
+  ],
+  "operators": [
+    {
+      "id": 1,
+      "code": "op01_p4_truth_reconcile",
+      "name_zh": "P4 真值对账",
+      "layer": 1,
+      "description": "碎片分类为客观事实 / 推演猜想 / 主观观点并附加元标签。",
+      "depends_on": [],
+      "status": "ACTIVE-LOCAL",
+      "modes": {
+        "light": true,
+        "deep": true,
+        "default": "light"
+      },
+      "input_schema": {
+        "fragments": [
+          {
+            "id": "string",
+            "text": "string",
+            "kind_hint": "string|null"
+          }
+        ]
+      },
+      "output_schema": {
+        "classified": [
+          {
+            "id": "string",
+            "class": "fact|inference|opinion",
+            "confidence": "number",
+            "tags": [
+              "string"
+            ]
+          }
+        ]
+      },
+      "local_state": "本地 JSON 分类台账（项目 data/state 目录，不落任何远端凭据）。",
+      "blocking_reason": null
+    },
+    {
+      "id": 2,
+      "code": "op02_p7_external_anchor",
+      "name_zh": "P7 外部锚定",
+      "layer": 1,
+      "description": "碎片与外部事实源交叉锚定并生成置信度元数据；实时外部抓取为 PARKED 适配边界。",
+      "depends_on": [
+        1
+      ],
+      "status": "ACTIVE-LOCAL",
+      "modes": {
+        "light": true,
+        "deep": true,
+        "default": "light"
+      },
+      "input_schema": {
+        "fragments": [
+          {
+            "id": "string",
+            "text": "string"
+          }
+        ],
+        "external_sources": [
+          {
+            "source_id": "string",
+            "fact": "string"
+          }
+        ]
+      },
+      "output_schema": {
+        "anchored": [
+          {
+            "id": "string",
+            "anchors": [
+              "string"
+            ],
+            "confidence": "number"
+          }
+        ]
+      },
+      "local_state": "本地锚定评分记录；外部源连接适配器接口留空实现。",
+      "blocking_reason": "实时外部事实源拉取通道未授权；本地仅对提供的快照事实源做匹配。"
+    },
+    {
+      "id": 3,
+      "code": "op03_truth_distill",
+      "name_zh": "真值提炼蒸馏",
+      "layer": 1,
+      "description": "对 P4/P7 过滤碎片输出高纯度真值条目、纯度评分(0-100)与压缩比。",
+      "depends_on": [
+        1,
+        2
+      ],
+      "status": "ACTIVE-LOCAL",
+      "modes": {
+        "light": true,
+        "deep": true,
+        "default": "light"
+      },
+      "input_schema": {
+        "classified": [
+          {
+            "id": "string",
+            "class": "string",
+            "confidence": "number"
+          }
+        ],
+        "anchored": [
+          {
+            "id": "string",
+            "confidence": "number"
+          }
+        ]
+      },
+      "output_schema": {
+        "truth_entries": [
+          {
+            "id": "string",
+            "purity_score": "number(0-100)",
+            "compression_ratio": "number",
+            "summary": "string"
+          }
+        ]
+      },
+      "local_state": "本地真值条目纯度台账。",
+      "blocking_reason": null
+    },
+    {
+      "id": 4,
+      "code": "op04_riemann_metric",
+      "name_zh": "黎曼流形度量",
+      "layer": 2,
+      "description": "概念流形距离与逻辑断层检测；本地以可计算的相似度/距离度量实现最小逻辑。",
+      "depends_on": [
+        3
+      ],
+      "status": "ACTIVE-LOCAL",
+      "modes": {
+        "light": true,
+        "deep": true,
+        "default": "light"
+      },
+      "input_schema": {
+        "truth_entries": [
+          {
+            "id": "string",
+            "summary": "string"
+          }
+        ]
+      },
+      "output_schema": {
+        "distances": [
+          {
+            "pair": [
+              "string",
+              "string"
+            ],
+            "distance": "number"
+          }
+        ],
+        "discontinuities": [
+          {
+            "nodes": [
+              "string"
+            ],
+            "severity": "string"
+          }
+        ]
+      },
+      "local_state": "本地概念距离矩阵快照。",
+      "blocking_reason": "学习型嵌入流形距离待向量资源授权（PENDING-AUTHORIZATION 跨切面项）。"
+    },
+    {
+      "id": 5,
+      "code": "op05_smbs_steady_map",
+      "name_zh": "SM-BS 双向稳态映射",
+      "layer": 2,
+      "description": "语义空间 ↔ 黎曼流形双向映射，校验度量张量守恒。",
+      "depends_on": [
+        4
+      ],
+      "status": "ACTIVE-LOCAL",
+      "modes": {
+        "light": true,
+        "deep": true,
+        "default": "light"
+      },
+      "input_schema": {
+        "distances": [
+          {
+            "pair": [
+              "string",
+              "string"
+            ],
+            "distance": "number"
+          }
+        ]
+      },
+      "output_schema": {
+        "mapping": [
+          {
+            "semantic_id": "string",
+            "manifold_id": "string"
+          }
+        ],
+        "conservation_ok": "boolean",
+        "residual": "number"
+      },
+      "local_state": "本地双向映射表与守恒残差记录。",
+      "blocking_reason": null
+    },
+    {
+      "id": 6,
+      "code": "op06_drift_inspect",
+      "name_zh": "漂移巡检量化",
+      "layer": 2,
+      "description": "漂移率(%) + 方向向量 + Top-N；阈值 黄 >5% / 橙 >10% / 红 >20%。",
+      "depends_on": [
+        5
+      ],
+      "status": "ACTIVE-LOCAL",
+      "modes": {
+        "light": true,
+        "deep": true,
+        "default": "light"
+      },
+      "input_schema": {
+        "baseline": [
+          {
+            "id": "string",
+            "vector": [
+              "number"
+            ]
+          }
+        ],
+        "current": [
+          {
+            "id": "string",
+            "vector": [
+              "number"
+            ]
+          }
+        ]
+      },
+      "output_schema": {
+        "drift_rate": "number",
+        "direction": [
+          "number"
+        ],
+        "top_n": [
+          {
+            "id": "string",
+            "drift": "number",
+            "level": "blue|yellow|orange|red"
+          }
+        ],
+        "level_thresholds": {
+          "yellow": 5,
+          "orange": 10,
+          "red": 20
+        }
+      },
+      "local_state": "本地漂移率时序快照。",
+      "blocking_reason": null
+    },
+    {
+      "id": 7,
+      "code": "op07_entity_relation_extract",
+      "name_zh": "实体关系抽取",
+      "layer": 3,
+      "description": "抽取实体 + 关系三元组，支持跨文档归一的最小规则实现。",
+      "depends_on": [
+        6
+      ],
+      "status": "ACTIVE-LOCAL",
+      "modes": {
+        "light": true,
+        "deep": true,
+        "default": "light"
+      },
+      "input_schema": {
+        "truth_entries": [
+          {
+            "id": "string",
+            "summary": "string"
+          }
+        ]
+      },
+      "output_schema": {
+        "triples": [
+          {
+            "subject": "string",
+            "relation": "string",
+            "object": "string"
+          }
+        ]
+      },
+      "local_state": "本地三元组表。",
+      "blocking_reason": null
+    },
+    {
+      "id": 8,
+      "code": "op08_kg_completion",
+      "name_zh": "知识图谱补全",
+      "layer": 3,
+      "description": "链接预测、孤立节点处理与图谱密度指标；学习型链接预测为 PARKED 边界。",
+      "depends_on": [
+        7
+      ],
+      "status": "PARKED-NONBLOCKING",
+      "modes": {
+        "light": true,
+        "deep": true,
+        "default": "light"
+      },
+      "input_schema": {
+        "triples": [
+          {
+            "subject": "string",
+            "relation": "string",
+            "object": "string"
+          }
+        ]
+      },
+      "output_schema": {
+        "predicted_links": [
+          {
+            "subject": "string",
+            "relation": "string",
+            "object": "string",
+            "score": "number"
+          }
+        ],
+        "orphan_nodes": [
+          "string"
+        ],
+        "density": "number"
+      },
+      "local_state": "本地孤立节点与密度统计；预测模型接口占位。",
+      "blocking_reason": "链接预测模型训练/向量检索资源未授权；当前仅输出密度与孤立节点统计。"
+    },
+    {
+      "id": 9,
+      "code": "op09_cross_doc_entity_link",
+      "name_zh": "跨文档实体链接",
+      "layer": 3,
+      "description": "别名/缩写归一，分配全局唯一实体 ID。",
+      "depends_on": [
+        7,
+        8
+      ],
+      "status": "ACTIVE-LOCAL",
+      "modes": {
+        "light": true,
+        "deep": true,
+        "default": "light"
+      },
+      "input_schema": {
+        "triples": [
+          {
+            "subject": "string",
+            "relation": "string",
+            "object": "string"
+          }
+        ],
+        "aliases": [
+          {
+            "alias": "string",
+            "canonical": "string"
+          }
+        ]
+      },
+      "output_schema": {
+        "entities": [
+          {
+            "global_id": "string",
+            "canonical": "string",
+            "aliases": [
+              "string"
+            ]
+          }
+        ]
+      },
+      "local_state": "本地实体全局 ID 映射表。",
+      "blocking_reason": null
+    },
+    {
+      "id": 10,
+      "code": "op10_causal_traceback",
+      "name_zh": "因果链溯源回溯",
+      "layer": 4,
+      "description": "反向回溯完整因果链并标注边强度权重。",
+      "depends_on": [
+        9
+      ],
+      "status": "ACTIVE-LOCAL",
+      "modes": {
+        "light": true,
+        "deep": true,
+        "default": "light"
+      },
+      "input_schema": {
+        "entities": [
+          {
+            "global_id": "string"
+          }
+        ],
+        "edges": [
+          {
+            "source": "string",
+            "target": "string",
+            "weight": "number"
+          }
+        ]
+      },
+      "output_schema": {
+        "chains": [
+          {
+            "path": [
+              "string"
+            ],
+            "edge_strengths": [
+              "number"
+            ]
+          }
+        ]
+      },
+      "local_state": "本地因果链快照与边强度台账。",
+      "blocking_reason": null
+    },
+    {
+      "id": 11,
+      "code": "op11_singularity_probability",
+      "name_zh": "奇点概率预测",
+      "layer": 4,
+      "description": "黑天鹅节点蓝/黄/橙/红四级预警；本地启发式评分，概率模型为 PARKED 边界。",
+      "depends_on": [
+        10
+      ],
+      "status": "ACTIVE-LOCAL",
+      "modes": {
+        "light": true,
+        "deep": true,
+        "default": "light"
+      },
+      "input_schema": {
+        "chains": [
+          {
+            "path": [
+              "string"
+            ],
+            "edge_strengths": [
+              "number"
+            ]
+          }
+        ]
+      },
+      "output_schema": {
+        "singularities": [
+          {
+            "node": "string",
+            "probability": "number",
+            "level": "blue|yellow|orange|red"
+          }
+        ]
+      },
+      "local_state": "本地预警等级记录。",
+      "blocking_reason": "概率预测模型待训练资源授权；当前为规则启发式分级。"
+    },
+    {
+      "id": 12,
+      "code": "op12_causal_intervention_sim",
+      "name_zh": "因果干预模拟",
+      "layer": 4,
+      "description": "do-calculus 干预与反事实推理；干预仿真引擎为 PARKED 适配边界，接口与数据契约先行。",
+      "depends_on": [
+        10,
+        11
+      ],
+      "status": "PARKED-NONBLOCKING",
+      "modes": {
+        "light": true,
+        "deep": true,
+        "default": "light"
+      },
+      "input_schema": {
+        "singularities": [
+          {
+            "node": "string",
+            "level": "string"
+          }
+        ],
+        "intervention": {
+          "variable": "string",
+          "do_value": "number"
+        }
+      },
+      "output_schema": {
+        "counterfactual": {
+          "variable": "string",
+          "expected_outcome": "number"
+        },
+        "abduction": [
+          "string"
+        ]
+      },
+      "local_state": "本地干预变量登记；仿真器未接入，不输出反事实结论。",
+      "blocking_reason": "因果仿真引擎与外部因果数据未授权；仅保留 do-calculus 输入输出契约。"
+    },
+    {
+      "id": 13,
+      "code": "op13_causal_to_truth",
+      "name_zh": "CausalToTruth",
+      "layer": 5,
+      "description": "因果边 → 真值条目；奇点等级 → 置信度（CTE 预激活适配器之一）。",
+      "depends_on": [
+        12
+      ],
+      "status": "PREACTIVE",
+      "modes": {
+        "light": true,
+        "deep": false,
+        "default": "light"
+      },
+      "input_schema": {
+        "chains": [
+          {
+            "path": [
+              "string"
+            ]
+          }
+        ],
+        "singularities": [
+          {
+            "node": "string",
+            "level": "string"
+          }
+        ]
+      },
+      "output_schema": {
+        "truth_entries": [
+          {
+            "id": "string",
+            "source_edge": "string",
+            "confidence": "number"
+          }
+        ]
+      },
+      "local_state": "本地因果→真值映射记录；预激活信号不代表闭环已闭合。",
+      "blocking_reason": "进化域未唤醒；本适配器为预激活，measured 闭环结论暂不输出。"
+    },
+    {
+      "id": 14,
+      "code": "op14_truth_to_evolution",
+      "name_zh": "TruthToEvolution",
+      "layer": 5,
+      "description": "纯度 → 适应度、冲突 → 目标、漂移 → 压力；进化 measured 输出等待 TRU-2 提案状态机补齐。",
+      "depends_on": [
+        13
+      ],
+      "status": "PREACTIVE",
+      "modes": {
+        "light": true,
+        "deep": false,
+        "default": "light"
+      },
+      "input_schema": {
+        "truth_entries": [
+          {
+            "id": "string",
+            "purity_score": "number"
+          }
+        ],
+        "conflicts": [
+          {
+            "id": "string"
+          }
+        ],
+        "drift": {
+          "drift_rate": "number"
+        }
+      },
+      "output_schema": {
+        "fitness": [
+          {
+            "id": "string",
+            "value": "number"
+          }
+        ],
+        "goals": [
+          {
+            "id": "string"
+          }
+        ],
+        "pressure": [
+          {
+            "id": "string",
+            "value": "number"
+          }
+        ],
+        "evolution_state": "preactive|measured"
+      },
+      "local_state": "本地适应度/目标/压力映射草稿；状态机未就绪时 evolution_state 保持 preactive。",
+      "blocking_reason": "依赖 TRU-2 提案状态机（proposed/adjudicated/applied/measured）补齐；未就绪前不输出 measured 结论。"
+    },
+    {
+      "id": 15,
+      "code": "op15_evolution_to_causal",
+      "name_zh": "EvolutionToCausal",
+      "layer": 5,
+      "description": "策略 → do-calculus 干预变量；进化域算子尚未完整唤醒，本适配器保持 PARKED-NONBLOCKING 边界。",
+      "depends_on": [
+        14
+      ],
+      "status": "PARKED-NONBLOCKING",
+      "modes": {
+        "light": true,
+        "deep": false,
+        "default": "light"
+      },
+      "input_schema": {
+        "strategy": {
+          "strategy_id": "string",
+          "actions": [
+            "string"
+          ]
+        }
+      },
+      "output_schema": {
+        "intervention_variables": [
+          {
+            "variable": "string",
+            "do_value": "number"
+          }
+        ],
+        "awakened": "boolean"
+      },
+      "local_state": "本地策略→干预变量占位映射；awakened 恒为 false 直至前置条件满足。",
+      "blocking_reason": "进化域未唤醒；闭环 C→T→E→C 仅预激活，未宣称闭合。"
+    },
+    {
+      "id": 16,
+      "code": "op16_four_layer_split",
+      "name_zh": "四层结构化拆分",
+      "layer": 6,
+      "description": "L1 元数据 / L2 内容 / L3 关系 / L4 真值四层拆分。",
+      "depends_on": [
+        13
+      ],
+      "status": "ACTIVE-LOCAL",
+      "modes": {
+        "light": true,
+        "deep": true,
+        "default": "light"
+      },
+      "input_schema": {
+        "truth_entries": [
+          {
+            "id": "string",
+            "summary": "string"
+          }
+        ]
+      },
+      "output_schema": {
+        "layers": {
+          "L1_metadata": "object",
+          "L2_content": "object",
+          "L3_relations": "object",
+          "L4_truth": "object"
+        }
+      },
+      "local_state": "本地四层拆分产物目录。",
+      "blocking_reason": null
+    },
+    {
+      "id": 17,
+      "code": "op17_nine_metaclass_classify",
+      "name_zh": "九大元类归类",
+      "layer": 6,
+      "description": "公理 / 定理 / 方法 / 数据 / 案例 / 决策 / 创意 / 风险 / 协议 九类归类。",
+      "depends_on": [
+        16
+      ],
+      "status": "ACTIVE-LOCAL",
+      "modes": {
+        "light": true,
+        "deep": true,
+        "default": "light"
+      },
+      "input_schema": {
+        "layers": "object"
+      },
+      "output_schema": {
+        "items": [
+          {
+            "id": "string",
+            "metaclass": "axiom|theorem|method|data|case|decision|creative|risk|protocol"
+          }
+        ]
+      },
+      "local_state": "本地元类归类台账。",
+      "blocking_reason": null
+    },
+    {
+      "id": 18,
+      "code": "op18_merkle_dag_chain",
+      "name_zh": "Merkle-DAG 主链追加校验",
+      "layer": 6,
+      "description": "逐块哈希追加到 Merkle-DAG 主链并做完整性校验，防篡改与增删改识别。",
+      "depends_on": [
+        17
+      ],
+      "status": "ACTIVE-LOCAL",
+      "modes": {
+        "light": true,
+        "deep": true,
+        "default": "light"
+      },
+      "input_schema": {
+        "blocks": [
+          {
+            "block_id": "string",
+            "payload": "object"
+          }
+        ]
+      },
+      "output_schema": {
+        "chain_root": "string",
+        "block_hashes": [
+          {
+            "block_id": "string",
+            "hash": "string"
+          }
+        ],
+        "integrity_ok": "boolean"
+      },
+      "local_state": "本地只追加哈希链账本（append-only）。",
+      "blocking_reason": null
+    },
+    {
+      "id": 19,
+      "code": "op19_feishu_m9_ledger_reconcile",
+      "name_zh": "飞书资源 ↔ M9 账本双向溯源对账",
+      "layer": 7,
+      "description": "哈希比对识别增 / 删 / 改，双向溯源对账；飞书连接器与 M9 账本访问未授权，通道为 PARKED 边界。",
+      "depends_on": [
+        18
+      ],
+      "status": "PARKED-NONBLOCKING",
+      "modes": {
+        "light": true,
+        "deep": true,
+        "default": "light"
+      },
+      "input_schema": {
+        "left_snapshot": [
+          {
+            "resource_id": "string",
+            "hash": "string"
+          }
+        ],
+        "right_snapshot": [
+          {
+            "resource_id": "string",
+            "hash": "string"
+          }
+        ]
+      },
+      "output_schema": {
+        "added": [
+          "string"
+        ],
+        "removed": [
+          "string"
+        ],
+        "modified": [
+          {
+            "resource_id": "string",
+            "before": "string",
+            "after": "string"
+          }
+        ],
+        "reconciled": "boolean"
+      },
+      "local_state": "本地快照哈希比对结果；远端通道句柄占位不持有凭据。",
+      "blocking_reason": "飞书资源连接器与 M9 账本访问授权未就位；本地仅可对离线快照执行比对算法。"
+    },
+    {
+      "id": 20,
+      "code": "op20_efuse_fuse_trigger",
+      "name_zh": "eFuse 熔断触发",
+      "layer": 8,
+      "description": "异常分支熔断隔离，保护主链不被污染；基线元宪法/元公理永久只读。",
+      "depends_on": [
+        18
+      ],
+      "status": "ACTIVE-LOCAL",
+      "modes": {
+        "light": true,
+        "deep": true,
+        "default": "light"
+      },
+      "input_schema": {
+        "branches": [
+          {
+            "branch_id": "string",
+            "violations": [
+              "string"
+            ]
+          }
+        ],
+        "threshold": "number"
+      },
+      "output_schema": {
+        "fused": [
+          {
+            "branch_id": "string",
+            "isolated": "boolean",
+            "reason": "string"
+          }
+        ],
+        "main_chain_intact": "boolean"
+      },
+      "local_state": "本地熔断分支隔离记录；主链基线只读。",
+      "blocking_reason": null
+    },
+    {
+      "id": 21,
+      "code": "op21_zkp_privacy_verify",
+      "name_zh": "ZKP 零知识隐私校验",
+      "layer": 8,
+      "description": "不暴露敏感数据本体前提下验证完整性与权属；本地承诺哈希校验在位，完整证明系统为 PARKED 边界。",
+      "depends_on": [
+        18
+      ],
+      "status": "PARKED-NONBLOCKING",
+      "modes": {
+        "light": true,
+        "deep": true,
+        "default": "light"
+      },
+      "input_schema": {
+        "commitments": [
+          {
+            "subject_id": "string",
+            "commitment": "string"
+          }
+        ],
+        "proof": {
+          "public_inputs": "object"
+        }
+      },
+      "output_schema": {
+        "verified": "boolean",
+        "violations": [
+          "string"
+        ]
+      },
+      "local_state": "本地承诺记录；零知识证明生成/验证库接口占位。",
+      "blocking_reason": "完整 ZKP 证明电路与可信设置未引入；当前仅做哈希承诺一致性校验。"
+    },
+    {
+      "id": 22,
+      "code": "op22_option_generate_eval",
+      "name_zh": "方案生成评估",
+      "layer": 9,
+      "description": "≥3 套方案三维稳态评估：利益 40% / 风险 35% / 成本 25%。",
+      "depends_on": [
+        19
+      ],
+      "status": "ACTIVE-LOCAL",
+      "modes": {
+        "light": true,
+        "deep": true,
+        "default": "light"
+      },
+      "input_schema": {
+        "options": [
+          {
+            "option_id": "string",
+            "interest": "number",
+            "risk": "number",
+            "cost": "number"
+          }
+        ]
+      },
+      "output_schema": {
+        "scored": [
+          {
+            "option_id": "string",
+            "weighted_score": "number",
+            "weights": {
+              "interest": 0.4,
+              "risk": 0.35,
+              "cost": 0.25
+            }
+          }
+        ],
+        "best": "string"
+      },
+      "local_state": "本地方案评分台账。",
+      "blocking_reason": null
+    },
+    {
+      "id": 23,
+      "code": "op23_risk_identify_classify",
+      "name_zh": "风险识别分级",
+      "layer": 9,
+      "description": "法律 / 财务 / 运营 / 声誉 / 技术 / 合规 六类风险识别与分级。",
+      "depends_on": [
+        22
+      ],
+      "status": "ACTIVE-LOCAL",
+      "modes": {
+        "light": true,
+        "deep": true,
+        "default": "light"
+      },
+      "input_schema": {
+        "scored": [
+          {
+            "option_id": "string"
+          }
+        ],
+        "risk_signals": [
+          {
+            "option_id": "string",
+            "category": "legal|financial|operational|reputational|technical|compliance",
+            "level": "string"
+          }
+        ]
+      },
+      "output_schema": {
+        "risks": [
+          {
+            "option_id": "string",
+            "category": "string",
+            "level": "string",
+            "mitigation": "string"
+          }
+        ]
+      },
+      "local_state": "本地风险矩阵台账。",
+      "blocking_reason": null
+    },
+    {
+      "id": 24,
+      "code": "op24_legal_opinion_draft",
+      "name_zh": "法律意见书生成",
+      "layer": 9,
+      "description": "事实 + 争议 + 分析 + 风险 + 建议结构并引用法条；法律语料与法务复核未授权，结论性意见书为 PARKED 边界。",
+      "depends_on": [
+        23
+      ],
+      "status": "PARKED-NONBLOCKING",
+      "modes": {
+        "light": true,
+        "deep": true,
+        "default": "light"
+      },
+      "input_schema": {
+        "risks": [
+          {
+            "option_id": "string",
+            "category": "string",
+            "level": "string"
+          }
+        ],
+        "facts": [
+          "string"
+        ],
+        "dispute": "string"
+      },
+      "output_schema": {
+        "draft": {
+          "facts": [
+            "string"
+          ],
+          "issues": [
+            "string"
+          ],
+          "analysis": [
+            "string"
+          ],
+          "risks": [
+            "string"
+          ],
+          "recommendations": [
+            "string"
+          ]
+        },
+        "requires_counsel_review": "boolean"
+      },
+      "local_state": "本地意见书结构化草稿模板；requires_counsel_review 恒为 true。",
+      "blocking_reason": "法律检索语料与执业法务复核未就位；本骨架不自动出具法律结论。"
+    },
+    {
+      "id": 25,
+      "code": "op25_lv6_multiagent_sim_constraint",
+      "name_zh": "Lv6 多主体仿真约束",
+      "layer": 10,
+      "description": "角色锚点防漂移并写入 L8-MDAG；多主体仿真运行时为 PARKED 边界，锚点校验本地在位。",
+      "depends_on": [
+        23
+      ],
+      "status": "PARKED-NONBLOCKING",
+      "modes": {
+        "light": true,
+        "deep": true,
+        "default": "light"
+      },
+      "input_schema": {
+        "agents": [
+          {
+            "agent_id": "string",
+            "anchor": "string",
+            "traits": [
+              "string"
+            ]
+          }
+        ]
+      },
+      "output_schema": {
+        "anchors_ok": "boolean",
+        "violations": [
+          {
+            "agent_id": "string",
+            "detail": "string"
+          }
+        ],
+        "mdag_ref": "string|null"
+      },
+      "local_state": "本地角色锚点校验记录；仿真运行时与 MDAG 写入通道占位。",
+      "blocking_reason": "Lv6 多主体仿真运行时与 L8-MDAG 持久化通道未授权；当前仅做锚点一致性校验。"
+    },
+    {
+      "id": 26,
+      "code": "op26_role_metarule_isolation",
+      "name_zh": "角色元规则隔离校验",
+      "layer": 10,
+      "description": "不同角色 / 人设规则域隔离，防止规则串扰与崩坏。",
+      "depends_on": [
+        25
+      ],
+      "status": "ACTIVE-LOCAL",
+      "modes": {
+        "light": true,
+        "deep": true,
+        "default": "light"
+      },
+      "input_schema": {
+        "rule_domains": [
+          {
+            "agent_id": "string",
+            "rules": [
+              "string"
+            ]
+          }
+        ]
+      },
+      "output_schema": {
+        "isolated": "boolean",
+        "cross_domain_leaks": [
+          {
+            "agent_id": "string",
+            "leaked_rule": "string"
+          }
+        ]
+      },
+      "local_state": "本地规则域隔离校验台账。",
+      "blocking_reason": null
+    },
+    {
+      "id": 27,
+      "code": "op27_keyframe_9x16_consistency",
+      "name_zh": "9:16 国风关键帧一致性",
+      "layer": 10,
+      "description": "多轮形象 / 色调 / 风格一致性约束；图像视频生成管线为 PARKED 边界，描述符一致性规则本地在位。",
+      "depends_on": [
+        25,
+        26
+      ],
+      "status": "PARKED-NONBLOCKING",
+      "modes": {
+        "light": true,
+        "deep": true,
+        "default": "light"
+      },
+      "input_schema": {
+        "keyframes": [
+          {
+            "frame_id": "string",
+            "appearance": "string",
+            "palette": "string",
+            "style": "string",
+            "ratio": "9:16"
+          }
+        ]
+      },
+      "output_schema": {
+        "consistency_ok": "boolean",
+        "drift_items": [
+          {
+            "frame_id": "string",
+            "dimension": "appearance|palette|style",
+            "detail": "string"
+          }
+        ]
+      },
+      "local_state": "本地关键帧描述符一致性比对记录；生成管线句柄占位。",
+      "blocking_reason": "图像/视频生成管线与素材库授权未就位；当前仅比对文本描述符一致性。"
+    }
+  ],
+  "dataset_meta": {
+    "dataset_kind": "agentos_operator_architecture",
+    "local_only": true,
+    "published_to_remote": false,
+    "record_count": 27,
+    "note": "本地独立数据集骨架；算子记录与 registry_seed/operators_27.json 字段一一镜像，未自创分叉台账。"
+  }
+}

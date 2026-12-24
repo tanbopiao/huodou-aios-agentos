@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "huodou-aios-agentos"
+version = "0.1.0-local"
+description = "火斗云智AIOS AgentOS 本地工程骨架（用户态控制平面；离线优先；占位适配器不代表生产可用）"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+# 运行时仅使用 Python 标准库；无第三方运行时依赖。
+dependencies = []
+authors = [
+    # 作者标识使用去中心化标识（DID），不写入真实个人信息。
+    { name = "ZONGYUAN-ROOT", email = "did:DID-BR-000002" },
+]
+keywords = ["agentos", "zongyuan-root", "agent-runtime", "local-first", "offline"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: POSIX :: Linux",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Libraries",
+]
+
+[project.optional-dependencies]
+# 开发 / 测试依赖：pytest 与 JSON Schema 校验（运行时本身仅用标准库）。
+dev = ["pytest>=7.0", "jsonschema>=4.0"]
+
+[project.scripts]
+agentos = "agentos.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["agentos*"]
+exclude = ["tests*", "dataset*", "docs*", "deploy*", "examples*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

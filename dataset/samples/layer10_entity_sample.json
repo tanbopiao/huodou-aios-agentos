@@ -1,0 +1,90 @@
+{
+  "synthetic": true,
+  "note": "本样例为虚构合成数据，不对应任何真实客户、个人或生产环境；出现的标识均为占位。",
+  "operators": [
+    {
+      "id": 25,
+      "code": "op25_lv6_multiagent_sim_constraint",
+      "layer": 10,
+      "status": "PARKED-NONBLOCKING",
+      "input": {
+        "agents": [
+          {
+            "agent_id": "agent-alpha",
+            "anchor": "Ω₀⊂⊙∞⊂Ω",
+            "traits": [
+              "reasoning"
+            ]
+          }
+        ]
+      },
+      "output": {
+        "anchors_ok": true,
+        "violations": [],
+        "mdag_ref": null,
+        "note": "仿真运行时与 MDAG 持久化通道未授权；仅做锚点一致性校验。"
+      }
+    },
+    {
+      "id": 26,
+      "code": "op26_role_metarule_isolation",
+      "layer": 10,
+      "input": {
+        "rule_domains": [
+          {
+            "agent_id": "agent-alpha",
+            "rules": [
+              "truth_only",
+              "no_remote_credential"
+            ]
+          },
+          {
+            "agent_id": "agent-beta",
+            "rules": [
+              "archive_only"
+            ]
+          }
+        ]
+      },
+      "output": {
+        "isolated": true,
+        "cross_domain_leaks": []
+      }
+    },
+    {
+      "id": 27,
+      "code": "op27_keyframe_9x16_consistency",
+      "layer": 10,
+      "status": "PARKED-NONBLOCKING",
+      "input": {
+        "keyframes": [
+          {
+            "frame_id": "kf-001",
+            "appearance": "（虚构描述符）银发战甲女性",
+            "palette": "黑金",
+            "style": "写实",
+            "ratio": "9:16"
+          },
+          {
+            "frame_id": "kf-002",
+            "appearance": "（虚构描述符）银发战甲女性",
+            "palette": "冷蓝",
+            "style": "写实",
+            "ratio": "9:16"
+          }
+        ]
+      },
+      "output": {
+        "consistency_ok": false,
+        "drift_items": [
+          {
+            "frame_id": "kf-002",
+            "dimension": "palette",
+            "detail": "色板由黑金漂移为冷蓝（文本描述符比对）。"
+          }
+        ],
+        "note": "图像/视频生成管线授权未就位；当前仅比对文本描述符，不含真实素材。"
+      }
+    }
+  ]
+}

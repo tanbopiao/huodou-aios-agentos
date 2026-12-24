@@ -1,0 +1,47 @@
+# 火斗云智AIOS AgentOS 裸机 systemd 单元示例（用户态服务）
+#
+# 占位说明：
+# - 下列路径、运行用户、Python 解释器路径须按目标机器实际情况调整后再启用。
+# - 本单元为用户态服务示例；业务自治规则不进入内核，不请求特权端口，不申请 CAP_* 特权能力。
+# - 骨架当前无常驻守护进程；本示例以 oneshot 方式执行一次流水线，后续常驻运行时再替换 ExecStart。
+# - 凭据不写入本文件；凭证域由宿主独立目录承载，权限 600。
+
+[Unit]
+Description=Huodou Cloud AIOS AgentOS local skeleton (user-space service)
+Documentation=file:///app/docs/DEPLOYMENT.md
+# 网络默认离线；如授权后开放出站，再按需调整 After / Wants。
+After=network.target
+
+[Service]
+# TODO(部署前核验): 替换为专用非特权运行用户，勿使用 root。
+User=agentos
+Group=agentos
+
+# TODO(部署前核验): 替换为工程实际绝对路径。
+WorkingDirectory=/opt/agentos-project
+
+# 离线运行环境变量（与 config/agentos.json 的 runtime.offline / network_access 口径一致）。
+Environment=AGENTOS_OFFLINE=true
+Environment=PYTHONUNBUFFERED=1
+
+# 以项目内 Python 运行；TODO(部署前核验): 虚拟环境解释器绝对路径。
+ExecStart=/usr/bin/python3 -m agentos.cli run --mode light
+
+# 一次性执行完成后保留退出状态；常驻运行时改为 Type=simple 并提供守护入口。
+Type=oneshot
+RemainAfterExit=yes
+
+# 安全加固：不提权、禁止写特权目录所需能力；最小权限原则。
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/opt/agentos-project/data
+
+# 不绑定特权端口；骨架 CLI 不启动网络监听服务。
+# 外部通道授权后再配置出站规则与端口映射。
+
+[Install]
+# 用户级单元：~/.config/systemd/user/agentos.service → WantedBy=default.target
+# 系统级单元：/etc/systemd/system/agentos.service → WantedBy=multi-user.target
+WantedBy=default.target

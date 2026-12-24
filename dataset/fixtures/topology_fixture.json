@@ -1,0 +1,179 @@
+{
+  "layer_order": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "name": "真值过滤与深度蒸馏"
+    },
+    {
+      "layer": 2,
+      "name": "流形度量与稳态映射"
+    },
+    {
+      "layer": 3,
+      "name": "知识图谱秩序化"
+    },
+    {
+      "layer": 4,
+      "name": "因果级推理"
+    },
+    {
+      "layer": 5,
+      "name": "CTE 三位一体适配器"
+    },
+    {
+      "layer": 6,
+      "name": "结构化归档"
+    },
+    {
+      "layer": 7,
+      "name": "资产对账"
+    },
+    {
+      "layer": 8,
+      "name": "安全确权"
+    },
+    {
+      "layer": 9,
+      "name": "决策与法律护盾"
+    },
+    {
+      "layer": 10,
+      "name": "业务实体约束"
+    }
+  ],
+  "edges": [
+    {
+      "source": 1,
+      "target": 2
+    },
+    {
+      "source": 1,
+      "target": 3
+    },
+    {
+      "source": 2,
+      "target": 3
+    },
+    {
+      "source": 3,
+      "target": 4
+    },
+    {
+      "source": 4,
+      "target": 5
+    },
+    {
+      "source": 5,
+      "target": 6
+    },
+    {
+      "source": 6,
+      "target": 7
+    },
+    {
+      "source": 7,
+      "target": 8
+    },
+    {
+      "source": 7,
+      "target": 9
+    },
+    {
+      "source": 8,
+      "target": 9
+    },
+    {
+      "source": 9,
+      "target": 10
+    },
+    {
+      "source": 10,
+      "target": 11
+    },
+    {
+      "source": 10,
+      "target": 12
+    },
+    {
+      "source": 11,
+      "target": 12
+    },
+    {
+      "source": 12,
+      "target": 13
+    },
+    {
+      "source": 13,
+      "target": 14
+    },
+    {
+      "source": 14,
+      "target": 15
+    },
+    {
+      "source": 13,
+      "target": 16
+    },
+    {
+      "source": 16,
+      "target": 17
+    },
+    {
+      "source": 17,
+      "target": 18
+    },
+    {
+      "source": 18,
+      "target": 19
+    },
+    {
+      "source": 18,
+      "target": 20
+    },
+    {
+      "source": 18,
+      "target": 21
+    },
+    {
+      "source": 19,
+      "target": 22
+    },
+    {
+      "source": 22,
+      "target": 23
+    },
+    {
+      "source": 23,
+      "target": 24
+    },
+    {
+      "source": 23,
+      "target": 25
+    },
+    {
+      "source": 25,
+      "target": 26
+    },
+    {
+      "source": 25,
+      "target": 27
+    },
+    {
+      "source": 26,
+      "target": 27
+    }
+  ],
+  "acyclic_check": "depends_on 全部为前向引用（依赖编号 < 当前编号）。"
+}

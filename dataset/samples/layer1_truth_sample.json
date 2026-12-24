@@ -1,0 +1,106 @@
+{
+  "synthetic": true,
+  "note": "本样例为虚构合成数据，不对应任何真实客户、个人或生产环境；出现的标识均为占位。",
+  "operators": [
+    {
+      "id": 1,
+      "code": "op01_p4_truth_reconcile",
+      "layer": 1,
+      "input": {
+        "fragments": [
+          {
+            "id": "frag-001",
+            "text": "（虚构样例）自治内核按心跳档位推进本地台账。",
+            "kind_hint": null
+          },
+          {
+            "id": "frag-002",
+            "text": "（虚构样例）推测某外部通道未来会开放写权限。",
+            "kind_hint": "guess"
+          }
+        ]
+      },
+      "output": {
+        "classified": [
+          {
+            "id": "frag-001",
+            "class": "fact",
+            "confidence": 0.92,
+            "tags": [
+              "local",
+              "ledger"
+            ]
+          },
+          {
+            "id": "frag-002",
+            "class": "inference",
+            "confidence": 0.38,
+            "tags": [
+              "speculation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "code": "op02_p7_external_anchor",
+      "layer": 1,
+      "input": {
+        "fragments": [
+          {
+            "id": "frag-001",
+            "text": "（虚构样例）本地台账心跳档位记录。"
+          }
+        ],
+        "external_sources": [
+          {
+            "source_id": "snapshot-001",
+            "fact": "（虚构快照事实，非实时抓取）"
+          }
+        ]
+      },
+      "output": {
+        "anchored": [
+          {
+            "id": "frag-001",
+            "anchors": [
+              "snapshot-001"
+            ],
+            "confidence": 0.81
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "code": "op03_truth_distill",
+      "layer": 1,
+      "input": {
+        "classified": [
+          {
+            "id": "frag-001",
+            "class": "fact",
+            "confidence": 0.92
+          }
+        ],
+        "anchored": [
+          {
+            "id": "frag-001",
+            "confidence": 0.81
+          }
+        ]
+      },
+      "output": {
+        "truth_entries": [
+          {
+            "id": "truth-001",
+            "purity_score": 88.5,
+            "compression_ratio": 0.34,
+            "summary": "（虚构样例）本地心跳台账条目经对账与锚定后的高纯度摘要。"
+          }
+        ]
+      }
+    }
+  ]
+}

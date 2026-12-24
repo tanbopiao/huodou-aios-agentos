@@ -1,0 +1,24 @@
+SPDX-License-Identifier: Apache-2.0
+
+Copyright (c) 2026 火斗云智AIOS / Huodou Cloud AIOS (internal component: ZONGYUAN-ROOT, DID-BR-000002)
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use the files in this dataset except in compliance with the License.
+You may obtain a copy of the License at:
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+---
+
+说明（本地口径，与既有数据湖 README 的 `license: apache-2.0` 口径一致）：
+
+1. 本文件不复刻 Apache-2.0 许可证全文；以上 SPDX 标识 `Apache-2.0` 与官方许可证 URL 为授权依据。
+2. 授权范围仅限本数据集内的台账结构、JSON Schema、合成样例与文档文本；不覆盖第三方依赖、模型权重及其训练数据（边界见 COMPLIANCE.md 第 4 节）。
+3. 许可证全文可在 Apache 软件基金会官网获取：https://www.apache.org/licenses/LICENSE-2.0.txt
+4. 本数据集当前仅存在于本地文件系统，尚未随任何远端仓库或制品包发布。

@@ -1,0 +1,20 @@
+{
+  "drift_thresholds": {
+    "yellow": 5,
+    "orange": 10,
+    "red": 20
+  },
+  "efuse": {
+    "violation_threshold": 1,
+    "isolated_branch_block_main_chain_write": true
+  },
+  "credential_policy": {
+    "permission_label": "600",
+    "store_fingerprint_only": true,
+    "plaintext_echo_disabled": true,
+    "tail_length": 4
+  },
+  "role_isolation": {
+    "rule_namespace_separator": ":"
+  }
+}

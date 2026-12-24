@@ -1,0 +1,92 @@
+{
+  "synthetic": true,
+  "note": "本样例为虚构合成数据，不对应任何真实客户、个人或生产环境；出现的标识均为占位。",
+  "operators": [
+    {
+      "id": 16,
+      "code": "op16_four_layer_split",
+      "layer": 6,
+      "input": {
+        "truth_entries": [
+          {
+            "id": "truth-001",
+            "summary": "（虚构样例）待拆分归档条目。"
+          }
+        ]
+      },
+      "output": {
+        "layers": {
+          "L1_metadata": {
+            "entry_id": "truth-001",
+            "created_at": "2026-12-24"
+          },
+          "L2_content": {
+            "summary": "（虚构样例）正文层。"
+          },
+          "L3_relations": {
+            "related": [
+              "truth-000"
+            ]
+          },
+          "L4_truth": {
+            "purity_score": 88.5
+          }
+        }
+      }
+    },
+    {
+      "id": 17,
+      "code": "op17_nine_metaclass_classify",
+      "layer": 6,
+      "input": {
+        "layers": {
+          "L2_content": {
+            "summary": "（虚构样例）方法条目。"
+          }
+        }
+      },
+      "output": {
+        "items": [
+          {
+            "id": "truth-001",
+            "metaclass": "method"
+          },
+          {
+            "id": "truth-002",
+            "metaclass": "axiom"
+          },
+          {
+            "id": "truth-003",
+            "metaclass": "case"
+          }
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "code": "op18_merkle_dag_chain",
+      "layer": 6,
+      "input": {
+        "blocks": [
+          {
+            "block_id": "block-001",
+            "payload": {
+              "summary": "（虚构样例）归档条目载荷。"
+            }
+          }
+        ]
+      },
+      "output": {
+        "chain_root": "root-350d44de843b182b",
+        "block_hashes": [
+          {
+            "block_id": "block-001",
+            "hash": "350d44de843b182b"
+          }
+        ],
+        "integrity_ok": true,
+        "note": "哈希为本地合成演示；非生产级 Merkle 根。"
+      }
+    }
+  ]
+}

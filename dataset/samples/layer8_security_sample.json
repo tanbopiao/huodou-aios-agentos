@@ -1,0 +1,67 @@
+{
+  "synthetic": true,
+  "note": "本样例为虚构合成数据，不对应任何真实客户、个人或生产环境；出现的标识均为占位。",
+  "operators": [
+    {
+      "id": 20,
+      "code": "op20_efuse_fuse_trigger",
+      "layer": 8,
+      "input": {
+        "branches": [
+          {
+            "branch_id": "branch-a",
+            "violations": []
+          },
+          {
+            "branch_id": "branch-b",
+            "violations": [
+              "cross_domain_rule_leak"
+            ]
+          }
+        ],
+        "threshold": 1
+      },
+      "output": {
+        "fused": [
+          {
+            "branch_id": "branch-a",
+            "isolated": false,
+            "reason": "no violation"
+          },
+          {
+            "branch_id": "branch-b",
+            "isolated": true,
+            "reason": "violation count >= threshold"
+          }
+        ],
+        "main_chain_intact": true
+      }
+    },
+    {
+      "id": 21,
+      "code": "op21_zkp_privacy_verify",
+      "layer": 8,
+      "status": "PARKED-NONBLOCKING",
+      "input": {
+        "commitments": [
+          {
+            "subject_id": "subj-placeholder-001",
+            "commitment": "REDACTED-XXXX-XXXX（虚构占位，非真实凭据）"
+          }
+        ],
+        "proof": {
+          "public_inputs": {
+            "scope": "local-demo"
+          }
+        }
+      },
+      "output": {
+        "verified": false,
+        "violations": [
+          "full ZKP circuit not introduced; hash commitment consistency only"
+        ]
+      },
+      "note": "占位承诺不包含任何真实密钥、令牌或个人标识。"
+    }
+  ]
+}

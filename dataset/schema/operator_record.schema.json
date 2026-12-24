@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local/agentos-operator-architecture/operator_record.schema.json",
+  "title": "AgentOS 算子记录 Schema",
+  "description": "ZONGYUAN-ROOT / 火斗云智AIOS 27 算子十层拓扑台账中单条算子记录的结构定义。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "code",
+    "name_zh",
+    "layer",
+    "description",
+    "depends_on",
+    "status",
+    "modes",
+    "input_schema",
+    "output_schema",
+    "local_state",
+    "blocking_reason"
+  ],
+  "properties": {
+    "id": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 27,
+      "description": "算子编号 1..27，全局唯一。"
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^op[0-9]{2}_[a-z0-9_]+$",
+      "description": "算子机器可读编码。"
+    },
+    "name_zh": {
+      "type": "string",
+      "description": "算子中文名。"
+    },
+    "layer": {
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "description": "所属拓扑层 1..10。"
+    },
+    "description": {
+      "type": "string",
+      "description": "算子职责描述。"
+    },
+    "depends_on": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 27
+      },
+      "uniqueItems": true,
+      "description": "上游算子编号；必须为前向引用（小于当前 id）。"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ACTIVE-LOCAL",
+        "PREACTIVE",
+        "PARKED-NONBLOCKING",
+        "PENDING-AUTHORIZATION"
+      ],
+      "description": "状态分类口径，见注册表 status_taxonomy。"
+    },
+    "modes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "light",
+        "deep",
+        "default"
+      ],
+      "properties": {
+        "light": {
+          "type": "boolean"
+        },
+        "deep": {
+          "type": "boolean"
+        },
+        "default": {
+          "type": "string",
+          "enum": [
+            "light",
+            "deep"
+          ]
+        }
+      }
+    },
+    "input_schema": {
+      "type": "object",
+      "description": "输入契约（类型描述字典，非运行时 JSON 实例）。"
+    },
+    "output_schema": {
+      "type": "object",
+      "description": "输出契约（类型描述字典，非运行时 JSON 实例）。"
+    },
+    "local_state": {
+      "type": "string",
+      "description": "本地状态落盘口径；不落任何远端凭据。"
+    },
+    "blocking_reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "阻断原因；无阻断为 null。"
+    }
+  }
+}

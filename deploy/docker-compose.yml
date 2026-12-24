@@ -1,0 +1,33 @@
+# 火斗云智AIOS AgentOS 本地骨架示例编排文件
+#
+# 边界声明：
+# - 仅用于本地骨架演示；不用于生产环境。
+# - 单服务；无外部数据库、向量服务、消息队列或监控大盘依赖。
+# - 容器共享宿主内核；数据通过本地卷挂载，审计 / 台账不写入容器可写层。
+# - 不配置 secrets；凭据由宿主侧独立凭证域管理，本文件不引用任何凭据。
+
+services:
+  agentos-skeleton:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: huodou-aios-agentos:0.1.0-local
+    container_name: agentos-skeleton
+    # 默认导出健康状态；可按需改为 run：command: ["python", "-m", "agentos.cli", "run", "--mode", "light"]
+    command: ["python", "-m", "agentos.cli", "health"]
+    working_dir: /app
+    environment:
+      # 离线运行；骨架默认不访问网络。
+      AGENTOS_OFFLINE: "true"
+    volumes:
+      # 本地审计 JSONL 与本地 JSON 台账目录挂载到宿主工程 data/ 下。
+      - ../data/audit:/app/data/audit
+      - ../data/local_store:/app/data/local_store
+    # 资源限额示例；实际数值待目标环境压测后确定（风险 R-9）。
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+    restart: "no"
+    network_mode: "bridge"

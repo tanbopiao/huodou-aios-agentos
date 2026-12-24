@@ -1,0 +1,211 @@
+dataset: agentos-operator-architecture
+status: LOCAL-ONLY
+note: 十层拓扑与算子编号-名称对照样例；派生自 registry_seed/operators_27.json，数据为本地台账，未发布远端。
+layer_order:
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+topology_rule: 严格十层依赖拓扑顺序；上游输出为下游输入；层间顺序不可倒置。
+layers:
+- layer: 1
+  name: 真值过滤与深度蒸馏
+  operators:
+  - id: 1
+    code: op01_p4_truth_reconcile
+    name_zh: P4 真值对账
+    status: ACTIVE-LOCAL
+    depends_on: []
+  - id: 2
+    code: op02_p7_external_anchor
+    name_zh: P7 外部锚定
+    status: ACTIVE-LOCAL
+    depends_on:
+    - 1
+  - id: 3
+    code: op03_truth_distill
+    name_zh: 真值提炼蒸馏
+    status: ACTIVE-LOCAL
+    depends_on:
+    - 1
+    - 2
+- layer: 2
+  name: 流形度量与稳态映射
+  operators:
+  - id: 4
+    code: op04_riemann_metric
+    name_zh: 黎曼流形度量
+    status: ACTIVE-LOCAL
+    depends_on:
+    - 3
+  - id: 5
+    code: op05_smbs_steady_map
+    name_zh: SM-BS 双向稳态映射
+    status: ACTIVE-LOCAL
+    depends_on:
+    - 4
+  - id: 6
+    code: op06_drift_inspect
+    name_zh: 漂移巡检量化
+    status: ACTIVE-LOCAL
+    depends_on:
+    - 5
+- layer: 3
+  name: 知识图谱秩序化
+  operators:
+  - id: 7
+    code: op07_entity_relation_extract
+    name_zh: 实体关系抽取
+    status: ACTIVE-LOCAL
+    depends_on:
+    - 6
+  - id: 8
+    code: op08_kg_completion
+    name_zh: 知识图谱补全
+    status: PARKED-NONBLOCKING
+    depends_on:
+    - 7
+  - id: 9
+    code: op09_cross_doc_entity_link
+    name_zh: 跨文档实体链接
+    status: ACTIVE-LOCAL
+    depends_on:
+    - 7
+    - 8
+- layer: 4
+  name: 因果级推理
+  operators:
+  - id: 10
+    code: op10_causal_traceback
+    name_zh: 因果链溯源回溯
+    status: ACTIVE-LOCAL
+    depends_on:
+    - 9
+  - id: 11
+    code: op11_singularity_probability
+    name_zh: 奇点概率预测
+    status: ACTIVE-LOCAL
+    depends_on:
+    - 10
+  - id: 12
+    code: op12_causal_intervention_sim
+    name_zh: 因果干预模拟
+    status: PARKED-NONBLOCKING
+    depends_on:
+    - 10
+    - 11
+- layer: 5
+  name: CTE 三位一体适配器
+  operators:
+  - id: 13
+    code: op13_causal_to_truth
+    name_zh: CausalToTruth
+    status: PREACTIVE
+    depends_on:
+    - 12
+  - id: 14
+    code: op14_truth_to_evolution
+    name_zh: TruthToEvolution
+    status: PREACTIVE
+    depends_on:
+    - 13
+  - id: 15
+    code: op15_evolution_to_causal
+    name_zh: EvolutionToCausal
+    status: PARKED-NONBLOCKING
+    depends_on:
+    - 14
+- layer: 6
+  name: 结构化归档
+  operators:
+  - id: 16
+    code: op16_four_layer_split
+    name_zh: 四层结构化拆分
+    status: ACTIVE-LOCAL
+    depends_on:
+    - 13
+  - id: 17
+    code: op17_nine_metaclass_classify
+    name_zh: 九大元类归类
+    status: ACTIVE-LOCAL
+    depends_on:
+    - 16
+  - id: 18
+    code: op18_merkle_dag_chain
+    name_zh: Merkle-DAG 主链追加校验
+    status: ACTIVE-LOCAL
+    depends_on:
+    - 17
+- layer: 7
+  name: 资产对账
+  operators:
+  - id: 19
+    code: op19_feishu_m9_ledger_reconcile
+    name_zh: 飞书资源 ↔ M9 账本双向溯源对账
+    status: PARKED-NONBLOCKING
+    depends_on:
+    - 18
+- layer: 8
+  name: 安全确权
+  operators:
+  - id: 20
+    code: op20_efuse_fuse_trigger
+    name_zh: eFuse 熔断触发
+    status: ACTIVE-LOCAL
+    depends_on:
+    - 18
+  - id: 21
+    code: op21_zkp_privacy_verify
+    name_zh: ZKP 零知识隐私校验
+    status: PARKED-NONBLOCKING
+    depends_on:
+    - 18
+- layer: 9
+  name: 决策与法律护盾
+  operators:
+  - id: 22
+    code: op22_option_generate_eval
+    name_zh: 方案生成评估
+    status: ACTIVE-LOCAL
+    depends_on:
+    - 19
+  - id: 23
+    code: op23_risk_identify_classify
+    name_zh: 风险识别分级
+    status: ACTIVE-LOCAL
+    depends_on:
+    - 22
+  - id: 24
+    code: op24_legal_opinion_draft
+    name_zh: 法律意见书生成
+    status: PARKED-NONBLOCKING
+    depends_on:
+    - 23
+- layer: 10
+  name: 业务实体约束
+  operators:
+  - id: 25
+    code: op25_lv6_multiagent_sim_constraint
+    name_zh: Lv6 多主体仿真约束
+    status: PARKED-NONBLOCKING
+    depends_on:
+    - 23
+  - id: 26
+    code: op26_role_metarule_isolation
+    name_zh: 角色元规则隔离校验
+    status: ACTIVE-LOCAL
+    depends_on:
+    - 25
+  - id: 27
+    code: op27_keyframe_9x16_consistency
+    name_zh: 9:16 国风关键帧一致性
+    status: PARKED-NONBLOCKING
+    depends_on:
+    - 25
+    - 26

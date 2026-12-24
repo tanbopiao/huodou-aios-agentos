@@ -1,0 +1,20 @@
+{
+  "synthetic": true,
+  "note": "本样例为虚构合成数据，不对应任何真实客户、个人或生产环境；出现的标识均为占位。",
+  "brand": {
+    "display_name": "火斗云智AIOS",
+    "display_name_en": "Huodou Cloud AIOS",
+    "internal_component": "ZONGYUAN-ROOT",
+    "did": "DID-BR-000002",
+    "node": "ZR-NODE-DC2E51C0",
+    "anchor": "Ω₀⊂⊙∞⊂Ω"
+  },
+  "mode": "light",
+  "context": {
+    "project_root": "/home/user/Doubao/chats/38460135910755330/agentos-project",
+    "seed_file": "registry_seed/operators_27.json",
+    "timezone": "Asia/Shanghai",
+    "local_only": true,
+    "credentials_policy": "禁止 API key / 令牌 / 邀请码 / 真实客户或个人数据进入数据集；样例标识均为 REDACTED 占位。"
+  }
+}

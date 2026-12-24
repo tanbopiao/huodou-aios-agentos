@@ -1,0 +1,94 @@
+{
+  "synthetic": true,
+  "note": "本样例为虚构合成数据，不对应任何真实客户、个人或生产环境；出现的标识均为占位。",
+  "boundary": "CTE 三位一体适配器处于预激活（PREACTIVE）状态；进化域未唤醒，闭环 C→T→E→C 未宣称闭合；measured 结论不输出。",
+  "operators": [
+    {
+      "id": 13,
+      "code": "op13_causal_to_truth",
+      "layer": 5,
+      "status": "PREACTIVE",
+      "state": {
+        "preactive": true,
+        "awakened": false
+      },
+      "input": {
+        "chains": [
+          {
+            "path": [
+              "node-a",
+              "node-b"
+            ]
+          }
+        ],
+        "singularities": [
+          {
+            "node": "node-b",
+            "level": "yellow"
+          }
+        ]
+      },
+      "output": {
+        "truth_entries": [
+          {
+            "id": "truth-cte-001",
+            "source_edge": "node-a->node-b",
+            "confidence": 0.0
+          }
+        ],
+        "note": "预激活占位输出；置信度不代表 measured 结论。"
+      }
+    },
+    {
+      "id": 14,
+      "code": "op14_truth_to_evolution",
+      "layer": 5,
+      "status": "PREACTIVE",
+      "state": {
+        "preactive": true,
+        "awakened": false,
+        "evolution_state": "preactive"
+      },
+      "input": {
+        "truth_entries": [
+          {
+            "id": "truth-cte-001",
+            "purity_score": 0.0
+          }
+        ],
+        "conflicts": [],
+        "drift": {
+          "drift_rate": 0.0
+        }
+      },
+      "output": {
+        "fitness": [],
+        "goals": [],
+        "pressure": [],
+        "evolution_state": "preactive",
+        "note": "提案状态机 proposed/adjudicated/applied/measured 未就绪前不输出 measured。"
+      }
+    },
+    {
+      "id": 15,
+      "code": "op15_evolution_to_causal",
+      "layer": 5,
+      "status": "PARKED-NONBLOCKING",
+      "state": {
+        "preactive": true,
+        "awakened": false
+      },
+      "input": {
+        "strategy": {
+          "strategy_id": "strat-placeholder",
+          "actions": []
+        }
+      },
+      "output": {
+        "intervention_variables": [],
+        "awakened": false,
+        "note": "边界样例：awakened=false；不生成 do-calculus 干预变量。"
+      }
+    }
+  ]
+}

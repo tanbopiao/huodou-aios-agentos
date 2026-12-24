@@ -1,0 +1,95 @@
+{
+  "synthetic": true,
+  "note": "本样例为虚构合成数据，不对应任何真实客户、个人或生产环境；出现的标识均为占位。",
+  "weights": {
+    "interest": 0.4,
+    "risk": 0.35,
+    "cost": 0.25
+  },
+  "operators": [
+    {
+      "id": 22,
+      "code": "op22_option_generate_eval",
+      "layer": 9,
+      "input": {
+        "options": [
+          {
+            "option_id": "opt-A",
+            "interest": 0.8,
+            "risk": 0.3,
+            "cost": 0.5
+          },
+          {
+            "option_id": "opt-B",
+            "interest": 0.6,
+            "risk": 0.2,
+            "cost": 0.7
+          }
+        ]
+      },
+      "output": {
+        "scored": [
+          {
+            "option_id": "opt-A",
+            "weighted_score": 0.55,
+            "weights": {
+              "interest": 0.4,
+              "risk": 0.35,
+              "cost": 0.25
+            }
+          },
+          {
+            "option_id": "opt-B",
+            "weighted_score": 0.485,
+            "weights": {
+              "interest": 0.4,
+              "risk": 0.35,
+              "cost": 0.25
+            }
+          }
+        ],
+        "best": "opt-A"
+      }
+    },
+    {
+      "id": 23,
+      "code": "op23_risk_identify_classify",
+      "layer": 9,
+      "input": {
+        "scored": [
+          {
+            "option_id": "opt-A"
+          }
+        ],
+        "risk_signals": [
+          {
+            "option_id": "opt-A",
+            "category": "technical",
+            "level": "yellow"
+          },
+          {
+            "option_id": "opt-A",
+            "category": "compliance",
+            "level": "blue"
+          }
+        ]
+      },
+      "output": {
+        "risks": [
+          {
+            "option_id": "opt-A",
+            "category": "technical",
+            "level": "yellow",
+            "mitigation": "（虚构样例）本地灰度回滚预案。"
+          },
+          {
+            "option_id": "opt-A",
+            "category": "compliance",
+            "level": "blue",
+            "mitigation": "（虚构样例）合规口径留痕。"
+          }
+        ]
+      }
+    }
+  ]
+}
