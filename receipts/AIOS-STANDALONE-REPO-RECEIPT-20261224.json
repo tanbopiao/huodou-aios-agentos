@@ -1,6 +1,6 @@
 {
   "schema": "AIOS-STANDALONE-REPO-RECEIPT-V1",
-  "generated_at": "2026-12-24T23:20:00+08:00",
+  "generated_at": "2026-12-25T01:21:21+08:00",
   "anchor": {
     "did": "DID-BR-000002",
     "node": "ZR-NODE-DC2E51C0",
@@ -22,11 +22,25 @@
     "path": "/home/user/Doubao/chats/38460135910755330/agentos-standalone-repo",
     "branch": "main",
     "initial_commit": "bc95994",
-    "remote": null,
-    "remote_push": false,
-    "visibility": "local-only",
+    "remote": {
+      "provider": "atomgit",
+      "owner": "zongyuangen",
+      "repo": "huodou-aios-agentos",
+      "namespace": "zongyuangen",
+      "url": "https://atomgit.com/zongyuangen/huodou-aios-agentos",
+      "api_url": "https://api.atomgit.com/api/v5/repos/zongyuangen/huodou-aios-agentos",
+      "branch": "main",
+      "commit": "2db7ec760638af67adfc752ed19b9733bf15af52",
+      "visibility": "private",
+      "repository_type": "code",
+      "remote_push": true,
+      "token_fingerprint": "PqCS"
+    },
+    "remote_push": true,
+    "visibility": "private",
     "manifest": "manifest.json",
-    "rebuild_script": "tools/build_local_repo.py"
+    "rebuild_script": "tools/build_local_repo.py",
+    "latest_commit": "2db7ec760638af67adfc752ed19b9733bf15af52"
   },
   "baseline": {
     "test_command": "python3 -m pytest -q",
@@ -41,11 +55,11 @@
     "tracked_file_count": 129
   },
   "boundary": {
-    "external_write": false,
+    "external_write": true,
     "paid_api": false,
     "credentials_in_repo": false,
     "synthetic_metrics": false,
-    "remote_publish": false
+    "remote_public_publish": false
   },
   "local_queue_order": [
     "AIOS-5",
@@ -54,5 +68,15 @@
     "AIOS-4",
     "RUNTIME-GATES",
     "E2E-SAMPLE"
-  ]
+  ],
+  "remote_verification": {
+    "remote_branch": "main",
+    "remote_commit": "2db7ec760638af67adfc752ed19b9733bf15af52",
+    "local_commit": "2db7ec760638af67adfc752ed19b9733bf15af52",
+    "commit_match": true,
+    "tracked_file_count": 129,
+    "token_in_repo": false,
+    "token_in_git_config": false,
+    "token_fingerprint": "PqCS"
+  }
 }

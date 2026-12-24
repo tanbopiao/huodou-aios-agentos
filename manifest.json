@@ -1,20 +1,34 @@
 {
   "schema": "AGENTOS-STANDALONE-REPO-MANIFEST-V1",
-  "generated_at": "2026-12-24T23:20:46.763299+08:00",
+  "generated_at": "2026-12-25T01:21:21+08:00",
   "anchor": {
     "did": "DID-BR-000002",
     "node": "ZR-NODE-DC2E51C0",
     "axiom": "Ω₀⊂⊙∞⊂Ω",
     "brand": "火斗云智AIOS"
   },
-  "remote": null,
-  "remote_push": false,
-  "visibility": "local-only",
+  "remote": {
+    "provider": "atomgit",
+    "owner": "zongyuangen",
+    "repo": "huodou-aios-agentos",
+    "namespace": "zongyuangen",
+    "url": "https://atomgit.com/zongyuangen/huodou-aios-agentos",
+    "api_url": "https://api.atomgit.com/api/v5/repos/zongyuangen/huodou-aios-agentos",
+    "branch": "main",
+    "commit": "2db7ec760638af67adfc752ed19b9733bf15af52",
+    "visibility": "private",
+    "repository_type": "code",
+    "remote_push": true,
+    "token_fingerprint": "PqCS"
+  },
+  "remote_push": true,
+  "visibility": "private",
   "boundary": {
-    "external_write": false,
+    "external_write": true,
     "paid_api": false,
     "new_scheduled_task": false,
-    "credentials_in_repo": false
+    "credentials_in_repo": false,
+    "remote_public_publish": false
   },
   "file_count": 129,
   "files": [
@@ -495,8 +509,8 @@
     },
     {
       "path": "manifest.json",
-      "bytes": 22656,
-      "sha256": "36fd7b85a313c853b5d35a06e1637268dc1d7c23021310af92a4f1ba220a9b89"
+      "bytes": 23026,
+      "sha256": "12258daa86da1f31d6bd999dfcc2b518c08cdb40a951bd54bcabad0d355ce41b"
     },
     {
       "path": "pyproject.toml",

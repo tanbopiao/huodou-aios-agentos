@@ -30,7 +30,7 @@ AIOS-6 E3 连接器 → AIOS-7 生产库 → AIOS-8 SSO/RBAC → AIOS-9 向量 R
 - AIOS-12 CTE 进化域唤醒：等 TRU-2 状态机；不宣称 measured 闭环。
 - AIOS-13 容器化 / rootfs / 固件升级：等算力、工具链与审批。
 - AIOS-14 云端训练 / 微调：不发起付费重算力调用。
-- AIOS-15 Gitee / AtomGit 通道：等凭据授权；凭据不入仓。
+- AIOS-15 Gitee / AtomGit 通道：AtomGit 私有仓已推送 main；Gitee 仍待授权；凭据不入仓。
 - AIOS-16 腾讯文档链接：缺完整链接，暂不纳入同步。
 
 ## 四、阻塞与待裁决
