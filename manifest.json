@@ -1,6 +1,6 @@
 {
   "schema": "AGENTOS-STANDALONE-REPO-MANIFEST-V1",
-  "generated_at": "2026-12-25T01:21:21+08:00",
+  "generated_at": "2026-12-25T03:03:20+08:00",
   "anchor": {
     "did": "DID-BR-000002",
     "node": "ZR-NODE-DC2E51C0",
@@ -15,7 +15,7 @@
     "url": "https://atomgit.com/zongyuangen/huodou-aios-agentos",
     "api_url": "https://api.atomgit.com/api/v5/repos/zongyuangen/huodou-aios-agentos",
     "branch": "main",
-    "commit": "217d813c0ea4259cf7c8671d36787694905fea1b",
+    "commit": "480acb0e074d96d06057ebb1de587f08764173ab",
     "visibility": "private",
     "repository_type": "code",
     "remote_push": true,
@@ -540,13 +540,13 @@
     },
     {
       "path": "receipts/AIOS-STANDALONE-REPO-RECEIPT-20261224.json",
-      "bytes": 2454,
-      "sha256": "a9b43dcc703bf56b952e0c3d373a2779d0c4a2151de4e0e2dc516409b66d231f"
+      "bytes": 2657,
+      "sha256": "6ef19aa2f0a6eed90b8e77e9674ddcce795bf2e934e9b9eebbdcf130d23b1205"
     },
     {
       "path": "receipts/AIOS-STANDALONE-REPO-RECEIPT-20261224.md",
-      "bytes": 2256,
-      "sha256": "148df69cc2a37607bd555e0c4e5d99c0e8f9aec9a0508d77f32265f43dd500cc"
+      "bytes": 2370,
+      "sha256": "67a7a51010aa3084e0091deebe34178eb7d4f98d5a75f9e8352eed78c0e4c591"
     },
     {
       "path": "receipts/RECEIPT-AGENTOS-20261224.json",
