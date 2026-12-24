@@ -1,0 +1,58 @@
+{
+  "schema": "AIOS-STANDALONE-REPO-RECEIPT-V1",
+  "generated_at": "2026-12-24T23:20:00+08:00",
+  "anchor": {
+    "did": "DID-BR-000002",
+    "node": "ZR-NODE-DC2E51C0",
+    "axiom": "Ω₀⊂⊙∞⊂Ω",
+    "brand": "火斗云智AIOS"
+  },
+  "scheduling": {
+    "existing_cron_id": "18806994481666",
+    "schedule": "0 */3 * * *",
+    "timezone": "Asia/Shanghai",
+    "status": "Active",
+    "new_cron_created": false,
+    "backlog_paths": [
+      "/home/user/Doubao/chats/38460135910755330/进化规划/aios-backlog-20261224.json",
+      "/home/user/Doubao/chats/38460135910755330/进化规划/aios-backlog-20261224.md"
+    ]
+  },
+  "repository": {
+    "path": "/home/user/Doubao/chats/38460135910755330/agentos-standalone-repo",
+    "branch": "main",
+    "initial_commit": "bc95994",
+    "remote": null,
+    "remote_push": false,
+    "visibility": "local-only",
+    "manifest": "manifest.json",
+    "rebuild_script": "tools/build_local_repo.py"
+  },
+  "baseline": {
+    "test_command": "python3 -m pytest -q",
+    "test_passed": 92,
+    "test_failed": 0,
+    "test_errors": 0,
+    "test_returncode": 0,
+    "operator_total": 27,
+    "active_local": 17,
+    "preactive": 2,
+    "parked_nonblocking": 8,
+    "tracked_file_count": 127
+  },
+  "boundary": {
+    "external_write": false,
+    "paid_api": false,
+    "credentials_in_repo": false,
+    "synthetic_metrics": false,
+    "remote_publish": false
+  },
+  "local_queue_order": [
+    "AIOS-5",
+    "E2-EVIDENCE-BINDING",
+    "AIOS-2",
+    "AIOS-4",
+    "RUNTIME-GATES",
+    "E2E-SAMPLE"
+  ]
+}
