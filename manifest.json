@@ -1,6 +1,6 @@
 {
   "schema": "AGENTOS-STANDALONE-REPO-MANIFEST-V1",
-  "generated_at": "2026-12-24T23:18:56.000052+08:00",
+  "generated_at": "2026-12-24T23:20:46.763299+08:00",
   "anchor": {
     "did": "DID-BR-000002",
     "node": "ZR-NODE-DC2E51C0",
@@ -16,7 +16,7 @@
     "new_scheduled_task": false,
     "credentials_in_repo": false
   },
-  "file_count": 127,
+  "file_count": 129,
   "files": [
     {
       "path": ".gitignore",
@@ -495,8 +495,8 @@
     },
     {
       "path": "manifest.json",
-      "bytes": 22363,
-      "sha256": "6caf413c94872a7a22b1a3bb985fa5c6d20cf0bf9e6c967358b70f9f0a27ba45"
+      "bytes": 22656,
+      "sha256": "36fd7b85a313c853b5d35a06e1637268dc1d7c23021310af92a4f1ba220a9b89"
     },
     {
       "path": "pyproject.toml",
@@ -522,6 +522,16 @@
       "path": "receipts/AIOS-AGENTOS-WHITEPAPER-RECEIPT-20261224.md",
       "bytes": 7043,
       "sha256": "88ed2636588ad4360519294207983353beedc8557d3836f8f338e6ea49a4be38"
+    },
+    {
+      "path": "receipts/AIOS-STANDALONE-REPO-RECEIPT-20261224.json",
+      "bytes": 1547,
+      "sha256": "b7a5873caf4ee3f84dca3df640119b67a99c351082c9e48709f44f0366f15823"
+    },
+    {
+      "path": "receipts/AIOS-STANDALONE-REPO-RECEIPT-20261224.md",
+      "bytes": 2061,
+      "sha256": "575d24772fa867009296efd7bb868d41ed91d09ebe37264d849f9300eff29100"
     },
     {
       "path": "receipts/RECEIPT-AGENTOS-20261224.json",
@@ -650,8 +660,8 @@
     },
     {
       "path": "tools/build_local_repo.py",
-      "bytes": 4931,
-      "sha256": "7fc881d780fc50f6ebed156ba331f61ae7ebe65af34836ac3a184d76964ccacf"
+      "bytes": 5059,
+      "sha256": "0e8c492d67d21a4b79b2078d6510fa59ee00b7e773df8b60f15f5383941d461e"
     }
   ],
   "test_command": "python3 -m pytest -q",

@@ -62,6 +62,8 @@ def main() -> int:
     receipts.mkdir(exist_ok=True)
     for receipt in ROOT.glob("AIOS-AGENTOS-*-RECEIPT-20261224.*"):
         shutil.copy2(receipt, receipts / receipt.name)
+    for receipt in ROOT.glob("AIOS-STANDALONE-REPO-RECEIPT-20261224.*"):
+        shutil.copy2(receipt, receipts / receipt.name)
     for receipt in [
         PROJ / "RECEIPT-AGENTOS-20261224.md",
         PROJ / "RECEIPT-AGENTOS-20261224.json",

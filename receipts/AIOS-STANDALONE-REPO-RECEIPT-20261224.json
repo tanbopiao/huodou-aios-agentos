@@ -38,7 +38,7 @@
     "active_local": 17,
     "preactive": 2,
     "parked_nonblocking": 8,
-    "tracked_file_count": 127
+    "tracked_file_count": 129
   },
   "boundary": {
     "external_write": false,
