@@ -15,11 +15,12 @@
     "url": "https://atomgit.com/zongyuangen/huodou-aios-agentos",
     "api_url": "https://api.atomgit.com/api/v5/repos/zongyuangen/huodou-aios-agentos",
     "branch": "main",
-    "commit": "2db7ec760638af67adfc752ed19b9733bf15af52",
+    "commit": "217d813c0ea4259cf7c8671d36787694905fea1b",
     "visibility": "private",
     "repository_type": "code",
     "remote_push": true,
-    "token_fingerprint": "PqCS"
+    "token_fingerprint": "PqCS",
+    "baseline_commit": "2db7ec760638af67adfc752ed19b9733bf15af52"
   },
   "remote_push": true,
   "visibility": "private",
@@ -510,7 +511,7 @@
     {
       "path": "manifest.json",
       "bytes": 23524,
-      "sha256": "70b571a15eba03d0a1bfab5a5b00d0f19daa4b9b96be3531250d747850a48cde"
+      "sha256": "488e483e92de2b8a0c49257db8e9d96de7c8a241985504c3e279362a3693f1f8"
     },
     {
       "path": "pyproject.toml",

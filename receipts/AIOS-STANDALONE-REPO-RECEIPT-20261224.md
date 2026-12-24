@@ -15,7 +15,8 @@
 - AtomGit 仓库：`zongyuangen/huodou-aios-agentos`（私有代码仓）。
 - 远端地址：`https://atomgit.com/zongyuangen/huodou-aios-agentos`
 - API 地址：`https://api.atomgit.com/api/v5/repos/zongyuangen/huodou-aios-agentos`
-- 当前提交：`2db7ec760638af67adfc752ed19b9733bf15af52`
+- 当前提交：`217d813c0ea4259cf7c8671d36787694905fea1b`
+- 代码基线提交：`2db7ec760638af67adfc752ed19b9733bf15af52`；本回执与清单为后续元数据提交。
 - 跟踪文件数：129；远端 `main` 提交哈希与本地 HEAD 一致。
 - 凭据边界：令牌存放在仓库外凭证目录；未进入仓库文件、remote URL、Git 配置、commit message、manifest 或回执明文；回执仅记录末四位指纹 `PqCS`。
 
