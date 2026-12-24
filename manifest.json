@@ -580,13 +580,13 @@
     },
     {
       "path": "roadmap/aios-backlog-20261224.json",
-      "bytes": 7150,
-      "sha256": "5322cdabfbe9290a36f882977d7da4b91d9228b43431d92aad5ef3770cdd0004"
+      "bytes": 9633,
+      "sha256": "994b261ce75e397d86dd28b4bd054cdd087df2e08cac0fc22b49bfc0219ffd58"
     },
     {
       "path": "roadmap/aios-backlog-20261224.md",
-      "bytes": 3455,
-      "sha256": "7f6b257151eaecd212004fe3b339a126315af123ce564e4e83c26d32281e50c3"
+      "bytes": 3503,
+      "sha256": "7b202654f4f9811fb43591658a46ce8613b6fd947858288a57873758f225da72"
     },
     {
       "path": "tests/test_cli_smoke.py",

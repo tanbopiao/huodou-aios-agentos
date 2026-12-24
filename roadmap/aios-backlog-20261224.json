@@ -1,6 +1,6 @@
 {
   "schema": "AIOS-BACKLOG-V1",
-  "generated_at": "2026-12-24T23:16:00+08:00",
+  "generated_at": "2026-12-25T03:08:37+08:00",
   "anchor": {
     "did": "DID-BR-000002",
     "node": "ZR-NODE-DC2E51C0",
@@ -16,19 +16,66 @@
   },
   "standalone_repo": {
     "path": "/home/user/Doubao/chats/38460135910755330/agentos-standalone-repo",
-    "remote": null,
-    "visibility": "local-only",
-    "remote_push": false,
-    "note": "本地 Git 仓库；未创建远端仓库、未推送、未配置公开级别。"
+    "remote": {
+      "provider": "atomgit",
+      "owner": "zongyuangen",
+      "repo": "huodou-aios-agentos",
+      "namespace": "zongyuangen",
+      "url": "https://atomgit.com/zongyuangen/huodou-aios-agentos",
+      "api_url": "https://api.atomgit.com/api/v5/repos/zongyuangen/huodou-aios-agentos",
+      "branch": "main",
+      "commit": "480acb0e074d96d06057ebb1de587f08764173ab",
+      "visibility": "private",
+      "repository_type": "code",
+      "token_fingerprint": "PqCS",
+      "baseline_commit": "2db7ec760638af67adfc752ed19b9733bf15af52",
+      "metadata_fixup_commit": "562e66331e348a71d4ceacba883740cb2abf6dd9"
+    },
+    "visibility": "private-mirror",
+    "remote_push": true,
+    "note": "AtomGit 私有仓 main 已推送；仅作本地离线基线镜像，未授权公开化；回执 reviewed HEAD 与元数据校正提交分别留痕。"
   },
   "local_queue": [
     {
       "id": "AIOS-5",
       "title": "文档一致性自检",
       "priority": "P0-LOCAL",
-      "status": "QUEUED",
+      "status": "IN-PROGRESS-LOCAL",
       "depends_on": [],
-      "acceptance": "MD/HTML/台账数字与状态词对齐；凭据明文扫描；自检记录写入回执；偏差清零或如实标注。"
+      "acceptance": "MD/HTML/台账数字与状态词对齐；凭据明文扫描；自检记录写入回执；偏差清零或如实标注。",
+      "last_run": {
+        "at": "2026-12-25T03:08:37+08:00",
+        "checked_files": [
+          "进化规划/aios-backlog-20261224.json",
+          "进化规划/aios-backlog-20261224.md",
+          "agentos-standalone-repo/roadmap/aios-backlog-20261224.json",
+          "agentos-standalone-repo/roadmap/aios-backlog-20261224.md",
+          "agentos-standalone-repo/manifest.json",
+          "agentos-standalone-repo/receipts/AIOS-STANDALONE-REPO-RECEIPT-20261224.json",
+          "agentos-standalone-repo/receipts/AIOS-STANDALONE-REPO-RECEIPT-20261224.md"
+        ],
+        "mismatches": 0,
+        "secret_pattern_hits": 14,
+        "note": "HEAD 元数据漂移已校正并推送私有镜像；14 项模式命中为测试夹具/字段名或元数据指纹，未见真实明文密钥；HTML 一致性核对留待下一轮。",
+        "reviewed_head": "480acb0e074d96d06057ebb1de587f08764173ab",
+        "metadata_fixup_commit": "562e66331e348a71d4ceacba883740cb2abf6dd9"
+      }
+    },
+    {
+      "id": "METADATA-FIXUP",
+      "title": "AgentOS 镜像回执与清单 HEAD 元数据校正",
+      "priority": "P0-LOCAL",
+      "status": "COMPLETED-LOCAL",
+      "depends_on": [
+        "AIOS-5"
+      ],
+      "acceptance": "manifest/receipt 的 reviewed HEAD、文件指纹与测试基线一致；远端 main HEAD 核验无令牌残留。",
+      "evidence": {
+        "reviewed_head": "480acb0e074d96d06057ebb1de587f08764173ab",
+        "metadata_fixup_commit": "562e66331e348a71d4ceacba883740cb2abf6dd9",
+        "remote_branch": "main",
+        "push_verified": true
+      }
     },
     {
       "id": "E2-EVIDENCE-BINDING",
@@ -194,9 +241,9 @@
   "blocked_ruling": [
     {
       "id": "LEDGER-EARLY-GAPS",
-      "title": "HASH-LEDGER 早期 14 条 prev 衔接缺口",
+      "title": "HASH-LEDGER 早期 13 条 prev 衔接缺口",
       "status": "PENDING-RULING",
-      "note": "只追加；待中枢裁决，不自行修补或绕过自检。"
+      "note": "实测 seq 2–14 缺失 prev_merkle_leaf_hash；账本只追加，待中枢裁决，不自行修补或绕过自检。"
     },
     {
       "id": "A2A-429",
@@ -228,6 +275,7 @@
     "paid_api": false,
     "new_scheduled_task": false,
     "synthetic_metrics": false,
-    "credentials_in_repo": false
+    "credentials_in_repo": false,
+    "note": "本轮仅向既有 AtomGit 私有镜像推送元数据校正；无付费 API、无新增定时任务、无公开仓发布。"
   }
 }
