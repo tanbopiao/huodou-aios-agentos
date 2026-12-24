@@ -44,7 +44,7 @@
 | AIOS-12 | CTE 进化域算子唤醒，闭合进化循环 | 依赖 TRU-2 提案状态机补齐；先校验预激活信号 | PARKED-NONBLOCKING | 保持挂起，不阻断本地任务；不宣称闭环已闭合 |
 | AIOS-13 | 容器化 / rootfs / 固件升级（R2 深化、R3/R4） | 算力、工具链与部署前审批 | PARKED-NONBLOCKING | 待条件具备立项；当前不承担内核级改造 |
 | AIOS-14 | 云端训练 / 微调 | 本地算力不足，待云端资源 | PARKED-NONBLOCKING | 不发起重算力付费调用 |
-| AIOS-15 | Gitee / AtomGit 凭据通道 | 通道环境绑定与凭据授权 | PARKED-NONBLOCKING | 凭据不入仓、不回显明文；GitHub PAT 通道保持既有状态 |
+| AIOS-15 | Gitee / AtomGit 凭据通道 | AtomGit 私有仓已推送；Gitee 仍待授权 | ATOMGIT-PRIVATE-PUSHED | 凭据不入仓、不回显明文；GitHub PAT 通道保持既有状态 |
 | AIOS-16 | 腾讯文档完整链接接入 | 缺完整可访问链接 | PARKED-NONBLOCKING | 链接补齐前不纳入同步范围 |
 
 ## 三、依赖关系（简版 DAG）

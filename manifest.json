@@ -439,8 +439,8 @@
     },
     {
       "path": "deploy/RUNBOOK.md",
-      "bytes": 8298,
-      "sha256": "158047951ffb9ef24a59477abdf1885cba83a5048d7c0d1a02977077ad81c09e"
+      "bytes": 8325,
+      "sha256": "862083507ff78bfc4bc9467b6bff0a17b4dcc01a9ade9416de10c6b6f9a1f102"
     },
     {
       "path": "deploy/docker-compose.yml",
@@ -509,8 +509,8 @@
     },
     {
       "path": "manifest.json",
-      "bytes": 23026,
-      "sha256": "12258daa86da1f31d6bd999dfcc2b518c08cdb40a951bd54bcabad0d355ce41b"
+      "bytes": 23524,
+      "sha256": "70b571a15eba03d0a1bfab5a5b00d0f19daa4b9b96be3531250d747850a48cde"
     },
     {
       "path": "pyproject.toml",
@@ -539,13 +539,13 @@
     },
     {
       "path": "receipts/AIOS-STANDALONE-REPO-RECEIPT-20261224.json",
-      "bytes": 1547,
-      "sha256": "b7a5873caf4ee3f84dca3df640119b67a99c351082c9e48709f44f0366f15823"
+      "bytes": 2454,
+      "sha256": "a9b43dcc703bf56b952e0c3d373a2779d0c4a2151de4e0e2dc516409b66d231f"
     },
     {
       "path": "receipts/AIOS-STANDALONE-REPO-RECEIPT-20261224.md",
-      "bytes": 2061,
-      "sha256": "575d24772fa867009296efd7bb868d41ed91d09ebe37264d849f9300eff29100"
+      "bytes": 2256,
+      "sha256": "148df69cc2a37607bd555e0c4e5d99c0e8f9aec9a0508d77f32265f43dd500cc"
     },
     {
       "path": "receipts/RECEIPT-AGENTOS-20261224.json",
@@ -569,23 +569,23 @@
     },
     {
       "path": "roadmap/aios-agentos-packaging-roadmap-20261224.json",
-      "bytes": 4970,
-      "sha256": "0f6d6056c03d7e61e449c21351f7a95b4cecdcaebe133cd77aae4f5422f1b8ea"
+      "bytes": 5891,
+      "sha256": "807d221d8827c0fc531d254db4ae5e58546bf4fcee12a0c0d9dc7fbd900bf551"
     },
     {
       "path": "roadmap/aios-agentos-packaging-roadmap-20261224.md",
-      "bytes": 4997,
-      "sha256": "56a7c711436ab4f28a697839a32ea5ad69e84d69d37a10cf39606fb1ccaa9053"
+      "bytes": 5015,
+      "sha256": "0ee7e81577b1c9b8828b0f4104b2220963b6fb45239c8399e242ebdca2086909"
     },
     {
       "path": "roadmap/aios-backlog-20261224.json",
-      "bytes": 6315,
-      "sha256": "60c8705d52767e0a6528587d6605457a27ec6b5800904ac5572834aa5c41bf4d"
+      "bytes": 7150,
+      "sha256": "5322cdabfbe9290a36f882977d7da4b91d9228b43431d92aad5ef3770cdd0004"
     },
     {
       "path": "roadmap/aios-backlog-20261224.md",
-      "bytes": 3355,
-      "sha256": "774531179d4c1d9e3c31233a2c9aeef2f5a16cb4dea925cb178591db278fc999"
+      "bytes": 3455,
+      "sha256": "7f6b257151eaecd212004fe3b339a126315af123ce564e4e83c26d32281e50c3"
     },
     {
       "path": "tests/test_cli_smoke.py",

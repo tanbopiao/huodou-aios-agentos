@@ -114,7 +114,7 @@ docker compose -f deploy/docker-compose.yml run --rm agentos-skeleton \
 | 通道 | 骨架内状态 | 说明 |
 |---|---|---|
 | ModelScope | 占位未接入 | 模型 / 数据集远端发布属授权后事项；骨架不发起上传。 |
-| AtomGit | PARKED-NONBLOCKING | 通道环境绑定与凭据授权就位前不接入（AIOS-15）。 |
+| AtomGit | ATOMGIT-PRIVATE-PUSHED | AgentOS 私有镜像 `zongyuangen/huodou-aios-agentos` 已推送 main；凭据不入仓。 |
 | Gitee | PARKED-NONBLOCKING | 同上；凭据不入仓、不回显明文。 |
 | GitHub | 外部体系既有通道；骨架内连接器仍为占位 | 本骨架不实现 Git 推送；通道状态以外部体系台账为准。 |
 | 官网 | 占位未接入 | 官网静态产物打包属 AIOS-3；远端发布未执行。 |
