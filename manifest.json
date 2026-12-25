@@ -1,6 +1,6 @@
 {
   "schema": "AGENTOS-STANDALONE-REPO-MANIFEST-V1",
-  "generated_at": "2026-12-25T13:01:05+08:00",
+  "generated_at": "2026-12-25T13:04:20+08:00",
   "anchor": {
     "did": "DID-BR-000002",
     "node": "ZR-NODE-DC2E51C0",
@@ -32,7 +32,7 @@
     "remote_public_publish": false
   },
   "self_excluded": true,
-  "file_count": 153,
+  "file_count": 147,
   "files": [
     {
       "path": ".gitignore",
@@ -521,8 +521,8 @@
     },
     {
       "path": "evolution/candidates.draft.jsonl",
-      "bytes": 3847,
-      "sha256": "337560f055255bb54bc0a6c456e72c7f2878625109bc2e9f3fa9074e1fcdd157"
+      "bytes": 8297,
+      "sha256": "d8a05f20ad6d40a57f5aa8302b0b15a56c1e9a21c1076f7e2fea435c4f91908d"
     },
     {
       "path": "evolution/dedup.index.json",
@@ -531,8 +531,8 @@
     },
     {
       "path": "evolution/feed-manifest.json",
-      "bytes": 2199,
-      "sha256": "43cea9915bfdb08eecc06be00a8d67bfe4f6e984dbd7c2ea0d8d0230e4e2af31"
+      "bytes": 1953,
+      "sha256": "cc8f9ee9872affab850d8298b17d95184f0e3bf16bce4acd51625b0c65435f47"
     },
     {
       "path": "evolution/reject-ledger.jsonl",
@@ -543,36 +543,6 @@
       "path": "examples/run_pipeline.py",
       "bytes": 2427,
       "sha256": "7db2a4f17e8c2de28fd2b1977e52d51d187a3bbd6aac662581f839d917dbae80"
-    },
-    {
-      "path": "huodou_aios_agentos.egg-info/PKG-INFO",
-      "bytes": 3503,
-      "sha256": "27e02b23c2ec58f910fc81888da8436aeb9f8da252eeb4f7e1106ad112b0fd33"
-    },
-    {
-      "path": "huodou_aios_agentos.egg-info/SOURCES.txt",
-      "bytes": 3627,
-      "sha256": "13d1487f0f71619b411115bdb866b49c20c70eaac7091138f7fc18bab40e1c96"
-    },
-    {
-      "path": "huodou_aios_agentos.egg-info/dependency_links.txt",
-      "bytes": 1,
-      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
-    },
-    {
-      "path": "huodou_aios_agentos.egg-info/entry_points.txt",
-      "bytes": 45,
-      "sha256": "ddea84555f6febdbfa9d583ee0eab8e0573a173e33e815b56adfed66cf226354"
-    },
-    {
-      "path": "huodou_aios_agentos.egg-info/requires.txt",
-      "bytes": 35,
-      "sha256": "25f89fb7a329c95249e06c42b61fc47884d234385c86dcd1c400f62b1743ebcb"
-    },
-    {
-      "path": "huodou_aios_agentos.egg-info/top_level.txt",
-      "bytes": 8,
-      "sha256": "dff129715587dca2558bb19d698398da478260d95b596275fc457fcc263705ee"
     },
     {
       "path": "pyproject.toml",
@@ -651,18 +621,18 @@
     },
     {
       "path": "roadmap/aios-backlog-20261224.json",
-      "bytes": 14167,
-      "sha256": "8ec2933521800e7d2a8060d96a62c8777c59e9d7877830f5a1e085673bfad39c"
+      "bytes": 14116,
+      "sha256": "98de908cd1218383e04e5309aa17149ec775b08fa49df783130f366d15254982"
     },
     {
       "path": "roadmap/aios-backlog-20261224.md",
-      "bytes": 4615,
-      "sha256": "bdde4524cacc9ea041e83110ce052a11858ee268a58bf65050248baa6b089a22"
+      "bytes": 4784,
+      "sha256": "4c5fc6cd74272277644c70df823c051cb80a1a849d11b8d5c0a83b0d62b6baba"
     },
     {
       "path": "roadmap/evolution-direction-zr-20261225.md",
-      "bytes": 8817,
-      "sha256": "6e9a1eb49267a6ca185d90a90c3943e0c67621800dcbcad01bc3c4806d3f8038"
+      "bytes": 8897,
+      "sha256": "a91dc359a9992dd969d32d9416b96bb1a7a1f4b92b497909dc6d748659f4f97c"
     },
     {
       "path": "roadmap/evolution-feed-plan-20261225.md",
@@ -802,13 +772,13 @@
   ],
   "evolution_feed": {
     "status": "present",
-    "candidates": 4,
+    "candidates": 8,
     "rejected": 4,
     "status_counts": {
-      "needs_review": 4
+      "needs_review": 8
     },
     "layer_counts": {
-      "S0": 4
+      "S0": 8
     },
     "boundary": {
       "no_network": true,
@@ -819,8 +789,5 @@
       "merge_converge": false
     }
   },
-  "repo_head": "9ddb409dbe633cda2aa86168cbab3052e121d1bd",
-  "test_command": "python3 -m pytest -q",
-  "test_returncode": 0,
-  "test_tail": "........................................................................ [ 55%]\n.........................................................                [100%]\n"
+  "repo_head": "9ddb409dbe633cda2aa86168cbab3052e121d1bd"
 }
