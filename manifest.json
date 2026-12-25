@@ -15,7 +15,7 @@
     "url": "https://atomgit.com/zongyuangen/huodou-aios-agentos",
     "api_url": "https://api.atomgit.com/api/v5/repos/zongyuangen/huodou-aios-agentos",
     "branch": "main",
-    "commit": "b374f885432209d5fa5efb79e9460e5ecdd3d813",
+    "commit": "9ddb409dbe633cda2aa86168cbab3052e121d1bd",
     "visibility": "public",
     "repository_type": "code",
     "remote_push": true,
@@ -819,7 +819,7 @@
       "merge_converge": false
     }
   },
-  "repo_head": "f17578a71ed827727cec0d89e637472f4539db5c",
+  "repo_head": "9ddb409dbe633cda2aa86168cbab3052e121d1bd",
   "test_command": "python3 -m pytest -q",
   "test_returncode": 0,
   "test_tail": "........................................................................ [ 55%]\n.........................................................                [100%]\n"
