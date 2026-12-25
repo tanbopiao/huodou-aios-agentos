@@ -6,7 +6,7 @@
 
 ## 基线状态
 
-- 测试：`python3 -m pytest -q`，106 passed、0 failed、0 errors。
+- 测试：`python3 -m pytest -q` 全绿，0 failed、0 errors。
 - 算子台账：27 条，ACTIVE-LOCAL 17、PREACTIVE 2、PARKED-NONBLOCKING 8。
 - 成熟度：`0.1.0+local` / `local-skeleton`；`production_ready=false`、`offline=true`、`network_access=false`。
 - 外部数据库、向量 RAG、远端账本、MCP/A2A、RBAC、监控大盘、HA 均为占位契约，未建立网络连接。

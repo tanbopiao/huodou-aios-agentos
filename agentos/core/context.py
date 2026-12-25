@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
 
 from .base import Artifact, OperatorResult
+from ..constants import DEFAULT_MODE
 
 
 @dataclass
@@ -85,6 +86,54 @@ class Context:
     @property
     def degradations(self) -> Dict[int, List[str]]:
         return {k: list(v) for k, v in self._degradations.items()}
+
+    def export_state(self) -> Dict[str, Any]:
+        """导出可 JSON 序列化的上下文状态，供本地快照恢复。"""
+        return {
+            "mode": self.mode,
+            "config": copy.deepcopy(self.config),
+            "outputs": {str(op_id): copy.deepcopy(outputs) for op_id, outputs in self._outputs.items()},
+            "results": [result.to_dict() for result in self._results],
+            "artifacts": [artifact.to_dict() for artifact in self._artifacts],
+            "degradations": self.degradations,
+            "runtime_state": copy.deepcopy(self._runtime_state),
+        }
+
+    @classmethod
+    def restore_state(cls, raw: Dict[str, Any]) -> "Context":
+        """从本地快照恢复上下文；无法恢复的非 JSON 对象不进入运行时。"""
+        context = cls(
+            mode=str(raw.get("mode") or DEFAULT_MODE),
+            config=copy.deepcopy(raw.get("config") or {}),
+        )
+        restored_outputs = {
+            int(op_id): copy.deepcopy(outputs)
+            for op_id, outputs in (raw.get("outputs") or {}).items()
+        }
+        for result_raw in raw.get("results") or []:
+            artifact_raws = result_raw.get("artifacts") or []
+            artifacts = [Artifact(**artifact) for artifact in artifact_raws]
+            result = OperatorResult(
+                operator_id=int(result_raw["operator_id"]),
+                code=str(result_raw["code"]),
+                status=str(result_raw["status"]),
+                outputs=copy.deepcopy(result_raw.get("outputs") or {}),
+                artifacts=artifacts,
+                warnings=list(result_raw.get("warnings") or []),
+                degraded=bool(result_raw.get("degraded", False)),
+                blocking_reason=result_raw.get("blocking_reason"),
+                evolution_state=result_raw.get("evolution_state"),
+                extra=copy.deepcopy(result_raw.get("extra") or {}),
+            )
+            context.record_result(result)
+        context._outputs = restored_outputs
+
+        context._degradations = {
+            int(op_id): list(warnings)
+            for op_id, warnings in (raw.get("degradations") or {}).items()
+        }
+        context.record_runtime_state(raw.get("runtime_state"))
+        return context
 
     def snapshot(self) -> Dict[str, Any]:
         return {

@@ -1,6 +1,6 @@
 {
   "schema": "AIOS-BACKLOG-V1",
-  "generated_at": "2026-12-25T12:19:01+08:00",
+  "generated_at": "2026-12-25T12:33:14+08:00",
   "anchor": {
     "did": "DID-BR-000002",
     "node": "ZR-NODE-DC2E51C0",
@@ -155,26 +155,24 @@
       "id": "RUNTIME-GATES",
       "title": "运行时预算闸门与完成判定器",
       "priority": "P1-LOCAL",
-      "status": "IN-PROGRESS-LOCAL",
+      "status": "COMPLETED-LOCAL",
       "depends_on": [
         "E2-EVIDENCE-BINDING"
       ],
       "acceptance": "最大轮次、超时、输出/产物大小上限；完成与否由证据清单和运行时记录判定。",
       "last_run": {
-        "at": "2026-12-25T12:19:52+08:00",
-        "result": "PIPELINE-BUDGET-WIRED; COMPLETION-VERDICT-AUDITED; STATE ROUNDTRIP TESTED; file-backed restore pending",
+        "at": "2026-12-25T12:33:14+08:00",
+        "result": "RUNTIME-SNAPSHOT-PERSISTED; BUDGET/CONTEXT/AUDIT-HEIGHT/STOP-REASON RESTORED; HASH VERIFIED",
         "implemented": [
           "RuntimeBudget round/timeout/output/artifact/tool admission gates",
           "CompletionJudge evidence-based completion verdict; model self-completed claim excluded",
           "Budget state to_dict/from_dict round-trip preserves local runtime counts in tests",
           "Pipeline reserves a round per operator and stops on timeout or round exhaustion",
           "Per-operator output byte budget is recorded; blocked reason enters result extra and audit",
-          "Completion verdict can be evaluated through Pipeline and appended to the audit log"
+          "Completion verdict can be evaluated through Pipeline and appended to the audit log",
+          "File-backed snapshot restores budget, context results/artifacts, audit height, stop reason and completion verdict; state hash is recomputed and verified"
         ],
-        "pending": [
-          "File-backed runtime budget and context state persistence with restart restore",
-          "Persisted termination reason linked to audit height in the E2E evidence record"
-        ]
+        "pending": []
       }
     },
     {

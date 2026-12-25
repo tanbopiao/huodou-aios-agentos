@@ -17,6 +17,7 @@ from .base import Operator, OperatorResult
 from .context import Context
 from .registry import Registry, get_registry
 from .runtime_gate import CompletionJudge, RuntimeBudget
+from .runtime_snapshot import RuntimeSnapshotStore
 
 
 class PipelineConfigError(ValueError):
@@ -31,6 +32,7 @@ class Pipeline:
         mode: str = "light",
         config: Optional[Dict[str, Any]] = None,
         budget: Optional[RuntimeBudget] = None,
+        snapshot_store: Optional[RuntimeSnapshotStore] = None,
     ) -> None:
         if mode not in VALID_MODES:
             raise PipelineConfigError(f"非法运行模式: {mode}（允许 {sorted(VALID_MODES)}）")
@@ -39,6 +41,7 @@ class Pipeline:
         self.mode = mode
         self.config = config or {}
         self.budget = budget
+        self.snapshot_store = snapshot_store or RuntimeSnapshotStore()
         runtime = self.config.get("runtime", {}) if isinstance(self.config, dict) else {}
         if runtime.get("network_access") is True:
             raise PipelineConfigError(
@@ -235,6 +238,48 @@ class Pipeline:
             },
         )
         return result
+
+    def save_runtime_snapshot(
+        self,
+        context: Context,
+        *,
+        verdict: Optional[CompletionVerdict] = None,
+        snapshot_id: Optional[str] = None,
+        metadata: Optional[Dict[str, Any]] = None,
+    ) -> Dict[str, Any]:
+        saved = self.snapshot_store.save(
+            context=context,
+            budget=self.budget,
+            audit=self.audit,
+            verdict=verdict,
+            snapshot_id=snapshot_id,
+            metadata=metadata,
+        )
+        self.audit.append(
+            subject="pipeline",
+            action="runtime_snapshot_save",
+            obj="context",
+            result="saved",
+            evidence=saved,
+        )
+        return saved
+
+    def restore_runtime_snapshot(self, path: Any) -> Dict[str, Any]:
+        loaded = self.snapshot_store.load(path)
+        self.budget = loaded["budget"]
+        self.audit.append(
+            subject="pipeline",
+            action="runtime_snapshot_restore",
+            obj="context",
+            result="restored",
+            evidence={
+                "state_hash": loaded["state_hash"],
+                "audit_event_count": (loaded["audit"] or {}).get("event_count"),
+                "result_count": len(loaded["context"].results),
+                "budget_stop_reason": (loaded["budget"].stop_reason if loaded["budget"] else None),
+            },
+        )
+        return loaded
 
     def evaluate_completion(
         self,
