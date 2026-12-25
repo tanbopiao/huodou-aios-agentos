@@ -18,6 +18,7 @@ from typing import Any, Dict, List, Optional
 from .audit import AuditLog
 from .base import Artifact
 from .context import Context
+from .iteration import RoundIteration
 from .pipeline import Pipeline
 from .registry import Registry, get_registry
 from .repair_round import RepairRound
@@ -531,12 +532,21 @@ class MetaLoop:
             action.get("proposed_fix") or action.get("action")
             for action in state["repair_actions"]
         ] or ["继续按既有定时补齐队列推进"]
+        round_selection = None
+        round_state = inputs.get("round_state")
+        if isinstance(round_state, dict):
+            selection_result = RoundIteration(round_state, audit=self.audit).select()
+            round_selection = selection_result.to_dict()
+            selected = selection_result.selected
+            if selected is not None:
+                open_tasks = [f"{selected.round_id}: {selected.task}"]
         iteration = {
             "next_round": self.cycle + 1,
             "next_stage": MetaStage.PERCEIVE.value,
             "open_tasks": list(open_tasks),
             "loop_closed": True,
-            "schedule_binding": "existing_cron_<internal-cron-id>; no second scheduled task",
+            "schedule_binding": "existing_cron; no second scheduled task",
+            "round_selection": round_selection,
         }
         state["iteration"] = iteration
         return self._result(

@@ -1,6 +1,6 @@
 {
   "schema": "AIOS-BACKLOG-V1",
-  "generated_at": "2026-12-25T14:01:49+08:00",
+  "generated_at": "2026-12-25T21:16:08+08:00",
   "anchor": {
     "did": "DID-BR-000002",
     "node": "ZR-NODE-DC2E51C0",
@@ -291,6 +291,30 @@
         ],
         "test_file": "tests/test_repair_round.py",
         "test_baseline": "179 passed",
+        "pending": []
+      }
+    },
+    {
+      "id": "ROUND-ITERATION-A9",
+      "title": "A9 轮次自驱认领编排器",
+      "priority": "P0-LOCAL",
+      "status": "COMPLETED-LOCAL",
+      "depends_on": [
+        "REPAIR-ROUND-A8"
+      ],
+      "acceptance": "依赖完成后才可选；needs_authoring 闸门轮保持待补齐；BLOCKED 重试上限；确定性选择、证据哈希、审计留痕；不新增定时任务或业务算子。",
+      "last_run": {
+        "at": "2026-12-25T21:16:08+08:00",
+        "result": "ROUND-ITERATION-A9-LOCAL",
+        "implemented": [
+          "RoundIteration reads local round state and selects the first eligible round in deterministic ledger order",
+          "Unsatisfied dependencies, authoring-pending GATES-PASS rounds, and blocked retry-cap rounds are skipped with reasons",
+          "Selected round, dependency results, evidence hash, offline boundary and A1 closure are exported",
+          "MetaLoop A9 attaches the selected round to the next open task; CLI iterate exports structured JSON",
+          "Module source has no runtime network imports and no 28th business operator"
+        ],
+        "test_file": "tests/test_iteration.py",
+        "test_baseline": "186 passed",
         "pending": []
       }
     },

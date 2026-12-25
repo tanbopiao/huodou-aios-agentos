@@ -42,12 +42,12 @@ pip install --no-index --find-links wheels/ pytest jsonschema
 PYTHONPATH=. python -m agentos.cli health
 ```
 
-验收：`agentos --help` 或 `PYTHONPATH=. python -m agentos.cli --help` 正常输出子命令 `registry/validate/run/meta-loop/repair-round/health/status`。
+验收：`agentos --help` 或 `PYTHONPATH=. python -m agentos.cli --help` 正常输出子命令 `registry/validate/run/meta-loop/repair-round/iterate/health/status`。
 
 ## 3. 部署前四项核验
 
 ```bash
-python3 -m pytest -q                                   # 1) 测试全绿（基线：179 passed）
+python3 -m pytest -q                                   # 1) 测试全绿（基线：186 passed）
 PYTHONPATH=. python -m agentos.cli validate            # 2) 拓扑校验 ok=true
 PYTHONPATH=. python -m agentos.cli health | tail -20    # 3) 健康 ok=true；离线口径见 release.offline / release.network_access / release.production_ready
 PYTHONPATH=. python -m agentos.cli run 2>&1 | tail -5    # 4) 合成夹具跑通（可选）

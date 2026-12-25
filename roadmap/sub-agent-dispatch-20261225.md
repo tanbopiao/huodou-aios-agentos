@@ -1,6 +1,6 @@
 # 通用子智能体派发（R15 · 特例升维）
 
-- 状态：PENDING（needs_authoring，实质内容随 R15 轮补齐）
+- 状态：GATES-PASS（needs_authoring，实质内容随 R15 轮补齐；闸门通过不等于 DONE）
 - 归属：AgentOS 路线台账 round-state R15；方法归类：特例升维法（从专用场景的 fan-out 设计提炼通用原语）
 - 锚点：DID-BR-000002 / ZR-NODE-DC2E51C0 / Ω₀⊂⊙∞⊂Ω
 

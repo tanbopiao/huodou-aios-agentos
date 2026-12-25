@@ -20,6 +20,7 @@ import hashlib
 
 from .core.audit import AuditLog
 from .core.health import export_health
+from .core.iteration import RoundIteration
 from .core.meta_loop import MetaLoop
 from .core.pipeline import Pipeline
 from .core.repair_round import RepairRound
@@ -231,6 +232,18 @@ def cmd_repair_round(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_iterate(args: argparse.Namespace) -> int:
+    repo_root = Path(__file__).resolve().parents[1]
+    state_path = Path(args.state) if args.state else repo_root / "roadmap" / "round-state.json"
+    if state_path.exists():
+        state = json.loads(state_path.read_text(encoding="utf-8"))
+    else:
+        state = {"rounds": []}
+    result = RoundIteration(state).select()
+    print(json.dumps(result.to_dict(), ensure_ascii=False, indent=2))
+    return 0
+
+
 def cmd_health(args: argparse.Namespace) -> int:
     registry = _build_registry()
     audit = AuditLog()
@@ -270,6 +283,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_repair = sub.add_parser("repair-round", help="运行 A8 闸门红本地修复轮并导出 JSON")
     p_repair.add_argument("--budget-seconds", type=float, default=180.0, help="运行时预算：超时秒数")
+    p_iterate = sub.add_parser("iterate", help="按依赖与重试上限自驱认领下一轮并导出 JSON")
+    p_iterate.add_argument("--state", help="轮次状态 JSON 路径；缺省使用仓库 roadmap/round-state.json")
     sub.add_parser("health", help="导出 JSON 健康状态")
     sub.add_parser("status", help="导出 JSON 状态（health 别名）")
     return parser
@@ -289,6 +304,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         return cmd_meta_loop(args)
     if args.command == "repair-round":
         return cmd_repair_round(args)
+    if args.command == "iterate":
+        return cmd_iterate(args)
     if args.command in ("health", "status"):
         return cmd_health(args)
     parser.print_help()

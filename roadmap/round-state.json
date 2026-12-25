@@ -1,6 +1,6 @@
 {
   "schema": "AGENTOS-ROUND-STATE-V1",
-  "generated_at": "2026-12-25T21:15:43+08:00",
+  "generated_at": "2026-12-25T21:16:08+08:00",
   "anchor": {
     "did": "DID-BR-000002",
     "node": "ZR-NODE-DC2E51C0",
@@ -185,10 +185,10 @@
       "dep": [
         "R13"
       ],
-      "status": "GATES-PASS",
-      "needs_authoring": true,
-      "last_run": "2026-12-25T18:15:46+08:00",
-      "last_receipt": "receipts/AIOS-ROUND-R14-20261225.json"
+      "status": "DONE",
+      "last_run": "2026-12-25T21:16:08+08:00",
+      "last_receipt": "receipts/AIOS-ROUND-R14-20261225.json",
+      "evidence": "agentos/core/iteration.py + tests/test_iteration.py；RoundIteration 依赖/作者补齐/重试上限确定性选择；receipts/AIOS-ROUND-R14-20261225.json"
     },
     {
       "id": "R15",

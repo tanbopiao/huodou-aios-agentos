@@ -12,6 +12,7 @@ from agentos.core.pipeline import Pipeline
 from agentos.core.meta_loop import MetaLoop, MetaStage, MetaStageResult, MetaLoopResult
 from agentos.core.lessons import LessonsLedger, LessonRecord, SCHEMA
 from agentos.core.repair_round import RepairRound, RepairAction, RepairRoundResult
+from agentos.core.iteration import RoundIteration, RoundSelection, IterationResult
 from agentos.core.context import Context
 from agentos.core.config import load_config, config_isolated_from_credentials, ConfigError
 from agentos.core.storage import (
@@ -138,6 +139,14 @@ from agentos.core.health import export_health
   - 动作按 issue 哈希去重并受 `max_actions` 上限约束；超出上限的 issue key 进入 `omitted_issue_keys`。
 - `RepairRoundResult`：导出 `schema`、`round_id`、`triggered`、`gate_pass`、`failure_count`、`action_count`、`actions`、`omitted_issue_keys`、`gate_runs`、`audit_height`、`evidence_hash` 与边界。
 - 边界：修复动作不代表已完成；模块不修改源码、不触发外部写入、不新增业务算子；运行时仅使用 Python 标准库。
+
+## 4.4 core.iteration
+
+- `SCHEMA`：轮次迭代选择 schema 版本 `AGENTOS-ROUND-ITERATION-V1`。
+- `RoundIteration(state, audit=None, max_blocked_attempts=2)`：读取本地轮次状态；依赖未完成、`needs_authoring` 闸门待补齐、BLOCKED 重试超限的轮次不会被选中。
+- `select() -> IterationResult`：按台账顺序确定性选择首个可执行轮次；导出 `selected`、`skipped`、`round_count`、`eligible_count`、`audit_height`、`evidence_hash`、离线边界与 `next_stage=A1`。
+- `RoundSelection`：导出轮次 id、代码、任务、状态、作者补齐标记、可执行性、跳过原因、依赖结果与证据哈希。
+- 边界：只做本地状态编排；不新增定时任务、不新增业务算子、不触网；BLOCKED 轮次受重试上限约束，避免失败轮次无限抢占队列。
 
 ## 5. core.context
 
@@ -329,6 +338,7 @@ from agentos.core.health import export_health
 | `run` | `--mode {light,deep}`，默认 `light` | `0` | 运行汇总 JSON（见 13.2）。 |
 | `meta-loop` | `--budget-seconds`、`--tests-green` | `0` | A1–A9 元循环结果 JSON。 |
 | `repair-round` | `--budget-seconds` | `0` | A8 闸门红本地修复轮结果 JSON。 |
+| `iterate` | `--state` | `0` | 按依赖、作者补齐标记与重试上限自驱认领下一轮的 JSON。 |
 | `health` | 无 | `0` 当 `ok=true`；否则 `1` | 健康状态 JSON（见 13.3）。 |
 | `status` | 无 | 同 `health` | `health` 的别名。 |
 | 未识别命令 | — | `2` | 打印帮助。 |

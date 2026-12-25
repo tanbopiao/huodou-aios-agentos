@@ -25,6 +25,13 @@ import shutil
 import subprocess
 import tempfile
 import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from agentos.core.iteration import RoundIteration
 
 TZ = dt.timezone(dt.timedelta(hours=8))
 STATE_REL = "roadmap/round-state.json"
@@ -302,10 +309,12 @@ def pick_round(state, want=None):
             if r["id"] == want:
                 return r
         raise SystemExit("未找到轮次 %s" % want)
+    selection = RoundIteration(state).select()
+    if selection.selected is None:
+        return None
+    selected_id = selection.selected.round_id
     for r in rounds:
-        if r.get("needs_authoring") and r["status"] == "GATES-PASS":
-            continue  # 等实质内容补齐，不重复刷闸
-        if r["status"] in ("PENDING", "GATES-PASS"):
+        if r["id"] == selected_id:
             return r
     return None
 
