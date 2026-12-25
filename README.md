@@ -45,6 +45,28 @@ python3 tools/feed_s0_collect.py --cap 12 --json
 python3 tools/refresh_manifest.py --with-tests
 ```
 
+## 一键安装（pip / CLI）
+
+仓库可打包为 wheel 安装，装好即得 `agentos` 命令行工具（离线骨架 local-skeleton，非生产系统）：
+
+```bash
+# 本地构建并安装
+python3 -m pip wheel --no-deps -w dist .
+python3 -m pip install dist/huodou_aios_agentos-0.1.0+local-py3-none-any.whl
+
+# 安装后可用命令（全部离线运行）
+agentos status          # 品牌与版本信息
+agentos health          # 健康检查
+agentos registry list   # 27 算子台账
+agentos validate        # 注册表校验
+```
+
+安装布局下，种子台账与离线配置随包分发；仓库布局优先，包内副本兜底。数据目录缺省回退 `~/.agentos/data`，可用 `AGENTOS_SEED_PATH` 环境变量覆盖种子路径。
+
+## 授权
+
+本作品采用「火斗云智AIOS 公共许可 V1.0」（见 LICENSE 文件）：以 Apache License 2.0 为基础许可，叠加品牌保护附加条款——再分发必须保留品牌标识与 DID 锚点，禁止去标/白标，禁止冒名多租户 SaaS 转售。品牌合作与去标部署授权请联系版权方。
+
 ## 待办优先级
 
 详见 `roadmap/aios-backlog-20261224.md`：

@@ -6,17 +6,37 @@
 
 from __future__ import annotations
 
+import os
 from enum import Enum
 from pathlib import Path
 
 # ---------------------------------------------------------------------------
 # 项目路径
 # ---------------------------------------------------------------------------
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-SEED_PATH = PROJECT_ROOT / "registry_seed" / "operators_27.json"
-CONFIG_DIR = PROJECT_ROOT / "config"
-DATA_DIR = PROJECT_ROOT / "data"
-FIXTURE_DIR = PROJECT_ROOT / "dataset" / "fixtures"
+# 仓库布局（源码运行）与安装布局（pip 安装后 site-packages）双兼容：
+# 优先仓库路径，缺失时回退到包内随附副本；SEED_PATH 支持 AGENTOS_SEED_PATH 覆盖。
+_PROJECT_ROOT = Path(__file__).resolve().parent.parent
+_PKG_ROOT = Path(__file__).resolve().parent
+
+
+def _resolve_repo_or_pkg(repo_path: Path, pkg_path: Path) -> Path:
+    return repo_path if repo_path.exists() else pkg_path
+
+
+_env_seed = os.environ.get("AGENTOS_SEED_PATH", "").strip()
+SEED_PATH = (
+    Path(_env_seed)
+    if _env_seed
+    else _resolve_repo_or_pkg(
+        _PROJECT_ROOT / "registry_seed" / "operators_27.json",
+        _PKG_ROOT / "registry_seed" / "operators_27.json",
+    )
+)
+CONFIG_DIR = _resolve_repo_or_pkg(_PROJECT_ROOT / "config", _PKG_ROOT / "config")
+DATA_DIR = _resolve_repo_or_pkg(_PROJECT_ROOT / "data", Path.home() / ".agentos" / "data")
+FIXTURE_DIR = _resolve_repo_or_pkg(
+    _PROJECT_ROOT / "dataset" / "fixtures", _PKG_ROOT / "dataset" / "fixtures"
+)
 
 # ---------------------------------------------------------------------------
 # 品牌常量（镜像 seed brand 块，禁止在业务代码里二次硬编码品牌名）
