@@ -83,6 +83,8 @@ class H(BaseHTTPRequestHandler):
 
     def _send(self, code, body="", headers=()):
         self.send_response(code)
+        if body and not any(k.lower() == "content-type" for k, _ in headers):
+            self.send_header("Content-Type", "text/html; charset=utf-8")
         for k, v in headers:
             self.send_header(k, v)
         self.send_header("Content-Length", str(len(body.encode())))

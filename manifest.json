@@ -1,6 +1,6 @@
 {
   "schema": "AGENTOS-STANDALONE-REPO-MANIFEST-V1",
-  "generated_at": "2026-12-25T21:22:47+08:00",
+  "generated_at": "2026-12-26T00:26:49+08:00",
   "anchor": {
     "did": "DID-BR-000002",
     "node": "ZR-NODE-DC2E51C0",
@@ -37,7 +37,7 @@
     "remote_public_publish": false
   },
   "self_excluded": true,
-  "file_count": 201,
+  "file_count": 215,
   "files": [
     {
       "path": ".gitignore",
@@ -581,8 +581,8 @@
     },
     {
       "path": "evolution/candidates.draft.jsonl",
-      "bytes": 11329,
-      "sha256": "e2f5903d7bbf7dfabe8abc54f56b733e1aad251c75cb32d3f0db1739b7046f6d"
+      "bytes": 18664,
+      "sha256": "adf83e12380ff2cd5eab4b05a414e75663ddc3a3aaa87865a6dee6afa29bca3c"
     },
     {
       "path": "evolution/candidates.s1.jsonl",
@@ -620,6 +620,36 @@
       "sha256": "7db2a4f17e8c2de28fd2b1977e52d51d187a3bbd6aac662581f839d917dbae80"
     },
     {
+      "path": "huodou_aios_agentos.egg-info/PKG-INFO",
+      "bytes": 22096,
+      "sha256": "d48e7ae46cb4697f3c1c40bf66d86e8cbaf5b9123944147905649af1f217011f"
+    },
+    {
+      "path": "huodou_aios_agentos.egg-info/SOURCES.txt",
+      "bytes": 4039,
+      "sha256": "6dd02190c5685378f79e501252d51e9ae59222827ee70283082f50a15e93b170"
+    },
+    {
+      "path": "huodou_aios_agentos.egg-info/dependency_links.txt",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "huodou_aios_agentos.egg-info/entry_points.txt",
+      "bytes": 45,
+      "sha256": "ddea84555f6febdbfa9d583ee0eab8e0573a173e33e815b56adfed66cf226354"
+    },
+    {
+      "path": "huodou_aios_agentos.egg-info/requires.txt",
+      "bytes": 35,
+      "sha256": "25f89fb7a329c95249e06c42b61fc47884d234385c86dcd1c400f62b1743ebcb"
+    },
+    {
+      "path": "huodou_aios_agentos.egg-info/top_level.txt",
+      "bytes": 8,
+      "sha256": "dff129715587dca2558bb19d698398da478260d95b596275fc457fcc263705ee"
+    },
+    {
       "path": "products/zrcode/README.md",
       "bytes": 3655,
       "sha256": "bdf863b13d5d2a689ab89016397f8631c89bd259d60522f8090f6db61c4fa7fe"
@@ -630,9 +660,49 @@
       "sha256": "edc59a7bfb821c3248d7c1c6587d848bfcca85d83e5162d33388ab76b6d6f213"
     },
     {
+      "path": "products/zrcode/deploy/.nfs0000000026339e730153a275",
+      "bytes": 415,
+      "sha256": "c523f199f3ab586a6ddd4aec4677746615a3c2de4a73be69620db732b452a0d9"
+    },
+    {
+      "path": "products/zrcode/deploy/.nfs0000000026339f0c0153a276",
+      "bytes": 2685,
+      "sha256": "1e25ff06cf71b099700f51d10f6cc3cc9826da2c5253e8a16c0e19fd496ebf45"
+    },
+    {
+      "path": "products/zrcode/deploy/.nfs000000002633a0c20153a27a",
+      "bytes": 512,
+      "sha256": "bad1c5f546d716bedfe9fc72f9a8a88e24f3ce2e82fec5ebb2f2b2cacd7b96f4"
+    },
+    {
+      "path": "products/zrcode/deploy/.nfs000000002633a10a0153a27b",
+      "bytes": 1752,
+      "sha256": "366b9057c80e644ced2ad457a3e776422d3d0f43a1eafa956dccfaa7d7b169ca"
+    },
+    {
+      "path": "products/zrcode/deploy/README.md",
+      "bytes": 1752,
+      "sha256": "366b9057c80e644ced2ad457a3e776422d3d0f43a1eafa956dccfaa7d7b169ca"
+    },
+    {
+      "path": "products/zrcode/deploy/install.sh",
+      "bytes": 2685,
+      "sha256": "1e25ff06cf71b099700f51d10f6cc3cc9826da2c5253e8a16c0e19fd496ebf45"
+    },
+    {
+      "path": "products/zrcode/deploy/opencode.json.example",
+      "bytes": 415,
+      "sha256": "c523f199f3ab586a6ddd4aec4677746615a3c2de4a73be69620db732b452a0d9"
+    },
+    {
+      "path": "products/zrcode/deploy/zrcode.service.example",
+      "bytes": 512,
+      "sha256": "bad1c5f546d716bedfe9fc72f9a8a88e24f3ce2e82fec5ebb2f2b2cacd7b96f4"
+    },
+    {
       "path": "products/zrcode/gate/gate.py",
-      "bytes": 5535,
-      "sha256": "d742d49e7293cd9b5fb42cc2c8775e1c77948e82fcbcac952007aeed08807814"
+      "bytes": 5686,
+      "sha256": "f7fe444e01ed73200f99d3009c3b243c865b382c45454455e370ac1008707d26"
     },
     {
       "path": "products/zrcode/gate/gate_check.lua",
@@ -826,8 +896,8 @@
     },
     {
       "path": "roadmap/lingguang-seed-feed-20261225.md",
-      "bytes": 2655,
-      "sha256": "dfa37f6bf8574307076fbb6f4c2d3488859a611afe36594f4b1ca52da280a896"
+      "bytes": 3018,
+      "sha256": "e3cb86fae87864af422eb8ce700822341f7eb6d38943b975ad4db4bdf7006224"
     },
     {
       "path": "roadmap/nine-ring-absorption-20261225.md",
@@ -1064,8 +1134,5 @@
       "merge_converge": false
     }
   },
-  "repo_head": "779c480b9567b2d2de5124422f16a82a6b6f765d",
-  "test_command": "python3 -m pytest -q",
-  "test_returncode": 0,
-  "test_tail": "........................................................................ [ 38%]\n........................................................................ [ 77%]\n..........................................                               [100%]\n"
+  "repo_head": "779c480b9567b2d2de5124422f16a82a6b6f765d"
 }

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "mymodel": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "我的模型",
+      "options": {
+        "baseURL": "https://api.example.com/v1",
+        "apiKey": "sk-你的密钥"
+      },
+      "models": {
+        "your-model-id": {
+          "name": "你的模型名"
+        }
+      }
+    }
+  },
+  "model": "mymodel/your-model-id"
+}
