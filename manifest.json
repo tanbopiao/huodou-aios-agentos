@@ -1,6 +1,6 @@
 {
   "schema": "AGENTOS-STANDALONE-REPO-MANIFEST-V1",
-  "generated_at": "2026-12-26T00:26:49+08:00",
+  "generated_at": "2026-12-26T07:55:43+08:00",
   "anchor": {
     "did": "DID-BR-000002",
     "node": "ZR-NODE-DC2E51C0",
@@ -37,7 +37,7 @@
     "remote_public_publish": false
   },
   "self_excluded": true,
-  "file_count": 215,
+  "file_count": 219,
   "files": [
     {
       "path": ".gitignore",
@@ -66,8 +66,8 @@
     },
     {
       "path": "agentos/cli.py",
-      "bytes": 11704,
-      "sha256": "c55a4831a7e0cc0cf3b8286c0448ab45e18b85258b48c9118d39dd7a24516845"
+      "bytes": 12896,
+      "sha256": "5c71937ca3aa49c145c92333b4a36c479783f48ed428522cd88214c6bcf8faa9"
     },
     {
       "path": "agentos/config/agentos.json",
@@ -105,9 +105,19 @@
       "sha256": "e17e0be8fa115aaaef4dba2cb6f8e36b4a8168735e91769089cb51efb5c0d01e"
     },
     {
+      "path": "agentos/core/connectors/.nfs00000000266ee2f0015a51a8",
+      "bytes": 7541,
+      "sha256": "de5f422b6f51563a3938c6f56835dfebc2f8b3223b35e93b3dd6aacfdd736c1e"
+    },
+    {
       "path": "agentos/core/connectors/__init__.py",
       "bytes": 2280,
       "sha256": "51ced7ff262cc7ef6ce81645e08a01985e64e16aa73fefb130c5cf92d5e563fc"
+    },
+    {
+      "path": "agentos/core/connectors/byom.py",
+      "bytes": 7541,
+      "sha256": "de5f422b6f51563a3938c6f56835dfebc2f8b3223b35e93b3dd6aacfdd736c1e"
     },
     {
       "path": "agentos/core/context.py",
@@ -405,9 +415,19 @@
       "sha256": "425b7d1c7c1d694eb77c1e0d5ff177486937a151debed86028ab5602e4988bad"
     },
     {
+      "path": "config/.nfs00000000266ee478015a51b1",
+      "bytes": 427,
+      "sha256": "d1452f5f5d489d113e781d4d24934d3de0ddb2e6617ab3ef5b98cf589fdc9364"
+    },
+    {
       "path": "config/agentos.json",
       "bytes": 712,
       "sha256": "3a8780d5b7be46cc2c8cabcf271bedaeac78553346a081e8738379f4fc055367"
+    },
+    {
+      "path": "config/model_plugin.json",
+      "bytes": 427,
+      "sha256": "d1452f5f5d489d113e781d4d24934d3de0ddb2e6617ab3ef5b98cf589fdc9364"
     },
     {
       "path": "config/security.json",
@@ -520,6 +540,11 @@
       "sha256": "28b0d583e855798a44bae9d4e7a70b4ea542a131f67a8d7f9e051ec42fcf691a"
     },
     {
+      "path": "docs/.nfs00000000266ef22f015a52f5",
+      "bytes": 2147,
+      "sha256": "6bebc63a8f6f8bc7085637a612173de40e8209dffedca875e2f639f970eb1503"
+    },
+    {
       "path": "docs/API-REFERENCE.md",
       "bytes": 25156,
       "sha256": "7d00165dcc948431d5cd97783e767f9aea0ae420a5843a91c2c37a5643a4e43d"
@@ -538,6 +563,11 @@
       "path": "docs/LOCAL-DEPLOY-CHECKLIST.md",
       "bytes": 5510,
       "sha256": "a60220fa0464c28a8e50a5bdc578e684fb17db8946a98834917c7ad1b88284a4"
+    },
+    {
+      "path": "docs/MODEL-PLUGIN.md",
+      "bytes": 2147,
+      "sha256": "6bebc63a8f6f8bc7085637a612173de40e8209dffedca875e2f639f970eb1503"
     },
     {
       "path": "docs/OPERATOR-CATALOG.md",
@@ -658,26 +688,6 @@
       "path": "products/zrcode/clients/README.md",
       "bytes": 2646,
       "sha256": "edc59a7bfb821c3248d7c1c6587d848bfcca85d83e5162d33388ab76b6d6f213"
-    },
-    {
-      "path": "products/zrcode/deploy/.nfs0000000026339e730153a275",
-      "bytes": 415,
-      "sha256": "c523f199f3ab586a6ddd4aec4677746615a3c2de4a73be69620db732b452a0d9"
-    },
-    {
-      "path": "products/zrcode/deploy/.nfs0000000026339f0c0153a276",
-      "bytes": 2685,
-      "sha256": "1e25ff06cf71b099700f51d10f6cc3cc9826da2c5253e8a16c0e19fd496ebf45"
-    },
-    {
-      "path": "products/zrcode/deploy/.nfs000000002633a0c20153a27a",
-      "bytes": 512,
-      "sha256": "bad1c5f546d716bedfe9fc72f9a8a88e24f3ce2e82fec5ebb2f2b2cacd7b96f4"
-    },
-    {
-      "path": "products/zrcode/deploy/.nfs000000002633a10a0153a27b",
-      "bytes": 1752,
-      "sha256": "366b9057c80e644ced2ad457a3e776422d3d0f43a1eafa956dccfaa7d7b169ca"
     },
     {
       "path": "products/zrcode/deploy/README.md",
@@ -920,6 +930,11 @@
       "sha256": "f67143c266c37cbc26e5efda0a88ff24f74dbe0775c1756e1de90b49a537ed6c"
     },
     {
+      "path": "tests/.nfs00000000266ee7f4015a5209",
+      "bytes": 5525,
+      "sha256": "0d90509c9dd4601dec840aec90f073407f1d0d903a28ff0c52fcf2687ce65692"
+    },
+    {
       "path": "tests/test_audit_integrity.py",
       "bytes": 2534,
       "sha256": "0209533eaed5fdede83a2945680dd7844c7437a4c01d2660362bc1ca4a1d027f"
@@ -928,6 +943,11 @@
       "path": "tests/test_audit_replay.py",
       "bytes": 4193,
       "sha256": "5467fab1921eac3fe130b026ea4e755ccb2d69056cac8f4e5d8aa601ebf3e598"
+    },
+    {
+      "path": "tests/test_byom_plugin.py",
+      "bytes": 5525,
+      "sha256": "0d90509c9dd4601dec840aec90f073407f1d0d903a28ff0c52fcf2687ce65692"
     },
     {
       "path": "tests/test_cli_smoke.py",
@@ -1134,5 +1154,8 @@
       "merge_converge": false
     }
   },
-  "repo_head": "779c480b9567b2d2de5124422f16a82a6b6f765d"
+  "repo_head": "779c480b9567b2d2de5124422f16a82a6b6f765d",
+  "test_command": "python3 -m pytest -q",
+  "test_returncode": 1,
+  "test_tail": "c', 'candidate_id': 'EVOL-FEED-20261225-001', 'category': 'engineering_practice', 'conf...cal-public', 'candidate_id': 'EVOL-FEED-20261225-006', 'category': 'runtime_evidence', 'confidence': 'high', ...}, ...])\n\ntests/test_feed_layer.py:137: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_feed_layer.py::test_candidate_contract_fields - AssertionEr...\nFAILED tests/test_feed_layer.py::test_manifest_matches_draft - AssertionError...\n"
 }
