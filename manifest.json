@@ -1,6 +1,6 @@
 {
   "schema": "AGENTOS-STANDALONE-REPO-MANIFEST-V1",
-  "generated_at": "2026-12-25T14:14:11+08:00",
+  "generated_at": "2026-12-25T14:15:09+08:00",
   "anchor": {
     "did": "DID-BR-000002",
     "node": "ZR-NODE-DC2E51C0",
@@ -37,7 +37,7 @@
     "remote_public_publish": false
   },
   "self_excluded": true,
-  "file_count": 189,
+  "file_count": 182,
   "files": [
     {
       "path": ".gitignore",
@@ -605,36 +605,6 @@
       "sha256": "7db2a4f17e8c2de28fd2b1977e52d51d187a3bbd6aac662581f839d917dbae80"
     },
     {
-      "path": "huodou_aios_agentos.egg-info/PKG-INFO",
-      "bytes": 22096,
-      "sha256": "d48e7ae46cb4697f3c1c40bf66d86e8cbaf5b9123944147905649af1f217011f"
-    },
-    {
-      "path": "huodou_aios_agentos.egg-info/SOURCES.txt",
-      "bytes": 4039,
-      "sha256": "6dd02190c5685378f79e501252d51e9ae59222827ee70283082f50a15e93b170"
-    },
-    {
-      "path": "huodou_aios_agentos.egg-info/dependency_links.txt",
-      "bytes": 1,
-      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
-    },
-    {
-      "path": "huodou_aios_agentos.egg-info/entry_points.txt",
-      "bytes": 45,
-      "sha256": "ddea84555f6febdbfa9d583ee0eab8e0573a173e33e815b56adfed66cf226354"
-    },
-    {
-      "path": "huodou_aios_agentos.egg-info/requires.txt",
-      "bytes": 35,
-      "sha256": "25f89fb7a329c95249e06c42b61fc47884d234385c86dcd1c400f62b1743ebcb"
-    },
-    {
-      "path": "huodou_aios_agentos.egg-info/top_level.txt",
-      "bytes": 8,
-      "sha256": "dff129715587dca2558bb19d698398da478260d95b596275fc457fcc263705ee"
-    },
-    {
       "path": "pyproject.toml",
       "bytes": 1483,
       "sha256": "5b99423947af935ec8aa827fe1cf9f165729548ac99c7b6603cfcbf5fda7aa07"
@@ -753,11 +723,6 @@
       "path": "requirements-dev.txt",
       "bytes": 132,
       "sha256": "e73ec75cef61220911b8adf8228afbf638277ec352b2b9bea10aa9326bbbe39d"
-    },
-    {
-      "path": "roadmap/.nfs0000000025a8d6ac01326dd1",
-      "bytes": 3066,
-      "sha256": "e643856dea3a75bcb7cc35f6b2f0af48e4198461166440b0332fcf2fb2b33d6f"
     },
     {
       "path": "roadmap/aios-agentos-packaging-roadmap-20261224.json",
@@ -1004,7 +969,7 @@
       "merge_converge": false
     }
   },
-  "repo_head": "df783fc2b13822d7732f835cb088750f26fe4027",
+  "repo_head": "779c480b9567b2d2de5124422f16a82a6b6f765d",
   "test_command": "python3 -m pytest -q",
   "test_returncode": 0,
   "test_tail": "........................................................................ [ 43%]\n........................................................................ [ 86%]\n.......................                                                  [100%]\n"
