@@ -1,6 +1,6 @@
 {
   "schema": "AGENTOS-STANDALONE-REPO-MANIFEST-V1",
-  "generated_at": "2026-12-25T14:10:22+08:00",
+  "generated_at": "2026-12-25T14:14:11+08:00",
   "anchor": {
     "did": "DID-BR-000002",
     "node": "ZR-NODE-DC2E51C0",
@@ -37,7 +37,7 @@
     "remote_public_publish": false
   },
   "self_excluded": true,
-  "file_count": 187,
+  "file_count": 189,
   "files": [
     {
       "path": ".gitignore",
@@ -606,13 +606,13 @@
     },
     {
       "path": "huodou_aios_agentos.egg-info/PKG-INFO",
-      "bytes": 20873,
-      "sha256": "56d63f55aeb02f61d52400ea4ac5a58dd22ef3d807a0ecf28d33382ba24f4fb4"
+      "bytes": 22096,
+      "sha256": "d48e7ae46cb4697f3c1c40bf66d86e8cbaf5b9123944147905649af1f217011f"
     },
     {
       "path": "huodou_aios_agentos.egg-info/SOURCES.txt",
-      "bytes": 3965,
-      "sha256": "8445516afba8c39bf3f9b6ea9e0a4be8bc7003f4eb3b18fe6196675f45ba17e1"
+      "bytes": 4039,
+      "sha256": "6dd02190c5685378f79e501252d51e9ae59222827ee70283082f50a15e93b170"
     },
     {
       "path": "huodou_aios_agentos.egg-info/dependency_links.txt",
@@ -755,6 +755,11 @@
       "sha256": "e73ec75cef61220911b8adf8228afbf638277ec352b2b9bea10aa9326bbbe39d"
     },
     {
+      "path": "roadmap/.nfs0000000025a8d6ac01326dd1",
+      "bytes": 3066,
+      "sha256": "e643856dea3a75bcb7cc35f6b2f0af48e4198461166440b0332fcf2fb2b33d6f"
+    },
+    {
       "path": "roadmap/aios-agentos-packaging-roadmap-20261224.json",
       "bytes": 5891,
       "sha256": "807d221d8827c0fc531d254db4ae5e58546bf4fcee12a0c0d9dc7fbd900bf551"
@@ -785,9 +790,14 @@
       "sha256": "a1a78b3a7275fd47c683bb5f354f6d2c4134286fd9a711c9da21132b535e37a1"
     },
     {
+      "path": "roadmap/nine-ring-absorption-20261225.md",
+      "bytes": 3545,
+      "sha256": "566c898fd6b32681e5a88347c92b3aa4dc9ad0043c957977dc6f8fbfe61a5af2"
+    },
+    {
       "path": "roadmap/round-state.json",
-      "bytes": 4611,
-      "sha256": "bdce594bcddc667424852a2b737caea77ea3130f247d134943d21a8c521bde4f"
+      "bytes": 5396,
+      "sha256": "9003866c95122eb7bf081ee329045bf2c086029f6af2d569e232288872d462f5"
     },
     {
       "path": "roadmap/scheduled-completion-plan-20261225.md",

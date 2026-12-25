@@ -151,6 +151,36 @@
       "evidence": "tools/feed_s1_collect.py + evolution/feed-manifest-s1.json",
       "last_run": "2026-12-25T13:23:13+08:00",
       "last_receipt": "receipts/AIOS-ROUND-R11-20261225.json"
+    },
+    {
+      "id": "R12",
+      "code": "A2",
+      "task": "元学习：审计回放自动提炼教训写入教训账本（九环吸收，见 roadmap/nine-ring-absorption-20261225.md）",
+      "dep": [
+        "R11"
+      ],
+      "status": "PENDING",
+      "needs_authoring": true
+    },
+    {
+      "id": "R13",
+      "code": "A8",
+      "task": "元修复：闸门红自动开修复轮，替代人工触发热修（九环吸收）",
+      "dep": [
+        "R12"
+      ],
+      "status": "PENDING",
+      "needs_authoring": true
+    },
+    {
+      "id": "R14",
+      "code": "A9",
+      "task": "元迭代：轮次认领改循环自驱，九环闭环全自动（九环吸收）",
+      "dep": [
+        "R13"
+      ],
+      "status": "PENDING",
+      "needs_authoring": true
     }
   ],
   "boundary": {
