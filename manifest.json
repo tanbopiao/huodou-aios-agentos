@@ -1,6 +1,6 @@
 {
   "schema": "AGENTOS-STANDALONE-REPO-MANIFEST-V1",
-  "generated_at": "2026-12-25T13:04:20+08:00",
+  "generated_at": "2026-12-25T13:09:15+08:00",
   "anchor": {
     "did": "DID-BR-000002",
     "node": "ZR-NODE-DC2E51C0",
@@ -516,8 +516,8 @@
     },
     {
       "path": "evolution/README.md",
-      "bytes": 4421,
-      "sha256": "b3cc9fbdce624ecf860a04f3e4c3e5396450475b726d38e1c125951f1b084ca3"
+      "bytes": 5135,
+      "sha256": "54bf5d55516448d2f66860ef6b8efd04dbfb78e059decd962fb37ba046fe9c0f"
     },
     {
       "path": "evolution/candidates.draft.jsonl",
@@ -641,8 +641,8 @@
     },
     {
       "path": "roadmap/scheduled-completion-plan-20261225.md",
-      "bytes": 6153,
-      "sha256": "311f37c8186aec791ee094f359144c4f5389dc81d769a813f0e350720d294fe6"
+      "bytes": 7365,
+      "sha256": "443f438982713ef482d12a5447db8082af4df9cbe701b2df1de347f53117013e"
     },
     {
       "path": "tests/test_cli_smoke.py",
@@ -666,8 +666,8 @@
     },
     {
       "path": "tests/test_feed_layer.py",
-      "bytes": 6876,
-      "sha256": "7001bdc7e2b61da17759692e3187f90db6e9e5e0693fd0b0425d44f0f46adc18"
+      "bytes": 7487,
+      "sha256": "e30b0e13a2d2591ed3c9c29f37c0b9947f52e8e4a3c988d282cdc0d07184e478"
     },
     {
       "path": "tests/test_merkle_chain.py",
@@ -761,8 +761,8 @@
     },
     {
       "path": "tools/feed_s0_collect.py",
-      "bytes": 19583,
-      "sha256": "501839ec47136a21075731dc1a4b37b3559076f4959750e37f9228da2b9a2e35"
+      "bytes": 19766,
+      "sha256": "f65a284860beb1058fde9f4c7ac8a9d5a129ff9adb8b376f6647acfd0213f8d1"
     },
     {
       "path": "tools/refresh_manifest.py",
@@ -789,5 +789,8 @@
       "merge_converge": false
     }
   },
-  "repo_head": "9ddb409dbe633cda2aa86168cbab3052e121d1bd"
+  "repo_head": "60085de17fcb2c7658aba7168bf0e1aee0877a3e",
+  "test_command": "python3 -m pytest -q",
+  "test_returncode": 0,
+  "test_tail": "........................................................................ [ 55%]\n..........................................................               [100%]\n"
 }
