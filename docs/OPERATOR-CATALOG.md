@@ -47,7 +47,7 @@
 |---|---|---|---|---|---|---|
 | 10 | `op10_causal_traceback` | 因果链溯源回溯 | `ACTIVE-LOCAL` | 9 | light | — |
 | 11 | `op11_singularity_probability` | 奇点概率预测 | `ACTIVE-LOCAL` | 10 | light | 概率预测模型待训练资源授权；当前为规则启发式分级。 |
-| 12 | `op12_causal_intervention_sim` | 因果干预模拟 | `PARKED-NONBLOCKING` | 10,11 | light | 因果仿真引擎与外部因果数据未授权；本地仅登记干预变量，反事实 / 溯因结果保持占位空值。 |
+| 12 | `op12_causal_intervention_sim` | 因果干预模拟 | `PARKED-NONBLOCKING` | 10,11 | light | 因果仿真引擎与外部因果数据未授权；仅保留 do-calculus 输入输出契约。 |
 
 ### 第 5 层 · CTE 三位一体适配器
 

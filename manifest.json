@@ -1,6 +1,6 @@
 {
   "schema": "AGENTOS-STANDALONE-REPO-MANIFEST-V1",
-  "generated_at": "2026-12-25T12:58:42+08:00",
+  "generated_at": "2026-12-25T13:01:05+08:00",
   "anchor": {
     "did": "DID-BR-000002",
     "node": "ZR-NODE-DC2E51C0",
@@ -32,7 +32,7 @@
     "remote_public_publish": false
   },
   "self_excluded": true,
-  "file_count": 146,
+  "file_count": 153,
   "files": [
     {
       "path": ".gitignore",
@@ -41,8 +41,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 3283,
-      "sha256": "0b7fca369da021073387458aaa9d16fc1374d9faafd0ce5d19db268be8e2fa2d"
+      "bytes": 3542,
+      "sha256": "dac1e36172bfc906c1e805cf28490709657a478cd7d098cb4a6919c752763a2a"
     },
     {
       "path": "agentos/__init__.py",
@@ -51,8 +51,8 @@
     },
     {
       "path": "agentos/cli.py",
-      "bytes": 5541,
-      "sha256": "1c49739b9d18283e6e7f23dffd7bb50ad90ad652ee4e04e13c44ce8631d67398"
+      "bytes": 8444,
+      "sha256": "f97674459e1a1b9b07aa554e3ed09d17381cbae6649eea5a9a619e7fb5595d0b"
     },
     {
       "path": "agentos/constants.py",
@@ -71,8 +71,8 @@
     },
     {
       "path": "agentos/core/base.py",
-      "bytes": 4737,
-      "sha256": "8bb18f89eba5391c3168d76f3d3a28164c9046e141d2ac4c9274c79b3f015e8d"
+      "bytes": 4834,
+      "sha256": "a435bd2c0f8a59184de2f71369babc3f2ded260a924fc3c7e11b88e4110aaceb"
     },
     {
       "path": "agentos/core/config.py",
@@ -246,8 +246,8 @@
     },
     {
       "path": "agentos/operators/layer06_archive/op18_merkle_dag_chain.py",
-      "bytes": 1366,
-      "sha256": "001358997d2d0ac4f1bb9d08af42245eef74266c7595f15f47a7119ade8e31c7"
+      "bytes": 2162,
+      "sha256": "5caebe9aef26b4a428ac5350fb7e538dcf35b0533272b11170038ed0ff55d0e6"
     },
     {
       "path": "agentos/operators/layer07_reconcile/__init__.py",
@@ -481,8 +481,8 @@
     },
     {
       "path": "docs/OPERATOR-CATALOG.md",
-      "bytes": 7476,
-      "sha256": "cbceb5ea6196fd6cc80332c46731deb2f0c83746a7ee5d8d079f1f270c15e6b4"
+      "bytes": 7444,
+      "sha256": "3ceaed37bc68cf01e629b67703b30da67057f1caadbff78dd74ea4d5a5cbc585"
     },
     {
       "path": "docs/RISK-MATRIX.md",
@@ -543,6 +543,36 @@
       "path": "examples/run_pipeline.py",
       "bytes": 2427,
       "sha256": "7db2a4f17e8c2de28fd2b1977e52d51d187a3bbd6aac662581f839d917dbae80"
+    },
+    {
+      "path": "huodou_aios_agentos.egg-info/PKG-INFO",
+      "bytes": 3503,
+      "sha256": "27e02b23c2ec58f910fc81888da8436aeb9f8da252eeb4f7e1106ad112b0fd33"
+    },
+    {
+      "path": "huodou_aios_agentos.egg-info/SOURCES.txt",
+      "bytes": 3627,
+      "sha256": "13d1487f0f71619b411115bdb866b49c20c70eaac7091138f7fc18bab40e1c96"
+    },
+    {
+      "path": "huodou_aios_agentos.egg-info/dependency_links.txt",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "huodou_aios_agentos.egg-info/entry_points.txt",
+      "bytes": 45,
+      "sha256": "ddea84555f6febdbfa9d583ee0eab8e0573a173e33e815b56adfed66cf226354"
+    },
+    {
+      "path": "huodou_aios_agentos.egg-info/requires.txt",
+      "bytes": 35,
+      "sha256": "25f89fb7a329c95249e06c42b61fc47884d234385c86dcd1c400f62b1743ebcb"
+    },
+    {
+      "path": "huodou_aios_agentos.egg-info/top_level.txt",
+      "bytes": 8,
+      "sha256": "dff129715587dca2558bb19d698398da478260d95b596275fc457fcc263705ee"
     },
     {
       "path": "pyproject.toml",
@@ -715,6 +745,11 @@
       "sha256": "db71f5c300e22f3199b373b07071e5264eaedd582693e43b2fb61433289a9d5a"
     },
     {
+      "path": "tests/test_runtime_evidence_binding.py",
+      "bytes": 2610,
+      "sha256": "f41d32c4da668050c59a5f8d8c30a1e69c44165a56fadefa34cd75ad0e782f82"
+    },
+    {
       "path": "tests/test_runtime_gate.py",
       "bytes": 5219,
       "sha256": "820e9d06b107039b87fb9b3607462be856ecafa05af83be595838dba7af3d0eb"
@@ -787,5 +822,5 @@
   "repo_head": "f17578a71ed827727cec0d89e637472f4539db5c",
   "test_command": "python3 -m pytest -q",
   "test_returncode": 0,
-  "test_tail": "........................................................................ [ 58%]\n...................................................                      [100%]\n"
+  "test_tail": "........................................................................ [ 55%]\n.........................................................                [100%]\n"
 }
