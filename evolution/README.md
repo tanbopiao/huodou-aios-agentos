@@ -93,3 +93,16 @@ git status --porcelain -- evolution tools tests      # 只增不改旧行
 
 令牌/密钥/凭据正文、PII、未授权数据库与远端账本正文、版权全文与原始媒体、付费 API 结果、
 需登录或绕过限制的页面、无来源断言、任何会覆盖根锚规则的外部主张——一律进 `reject-ledger.jsonl` 并写明边界。
+
+## 七、S1 层（本地档案，2026-12-25 起）
+
+S0 只覆盖本仓运行证据；S1 补的是**仓外可复算的本地档案**（轮次决策、部署/架构强制约束、既有台账摘要）。
+
+```bash
+python3 tools/feed_s1_collect.py --dry-run --json   # 只看会采什么
+python3 tools/feed_s1_collect.py --cap 8 --json     # 实际追加（只增不改）
+```
+
+- 落盘：`evolution/candidates.s1.jsonl` + `feed-manifest-s1.json` + `dedup.index.s1.json`（与 S0 三件套互不覆盖）。
+- 边界：构造上无网络调用；`--include-archive` 才采仓外私有档案，且默认 `archive_deferred`，public 仓不落私有内容。
+- 消费：候选仍为 `needs_review`，被采用后回写 `consumed_by.{commit,test,audit_event,outcome}`。

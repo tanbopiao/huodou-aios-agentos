@@ -122,6 +122,73 @@ def gate_doc_consistency(repo):
             "tail": "operators=%s issues=%d" % (decl, len(issues))}
 
 
+def gate_metadata_consistency(repo):
+    """R10：CHANGELOG / 版本号 / 清单指纹 / 轮次回执 四处交叉校验。
+
+    防的是"闸门空转即绿灯"：没有这层校验，R10 只要 pytest 绿就会被判 DONE，
+    而版本、清单、回执可以互相矛盾。
+    """
+    import hashlib
+
+    issues = []
+
+    def read(p):
+        return open(os.path.join(repo, p), encoding="utf-8").read()
+
+    # 1) 版本口径：pyproject 与包内 __version__ 必须一致
+    m = re.search(r'^version\s*=\s*"([^"]+)"', read("pyproject.toml"), re.MULTILINE)
+    ver = m.group(1) if m else None
+    m2 = re.search(r'__version__\s*=\s*"([^"]+)"', read("agentos/__init__.py"))
+    ver2 = m2.group(1) if m2 else None
+    if not ver or ver != ver2:
+        issues.append("版本不一致 pyproject=%s init=%s" % (ver, ver2))
+
+    # 2) CHANGELOG 必须存在且包含当前版本段落
+    if not os.path.exists(os.path.join(repo, "CHANGELOG.md")):
+        issues.append("缺 CHANGELOG.md")
+    elif ver and ("## %s" % ver) not in read("CHANGELOG.md"):
+        issues.append("CHANGELOG 缺当前版本段：%s" % ver)
+
+    # 3) 清单：文件数与抽样指纹必须与实际一致（清单自身不计入）
+    try:
+        man = json.load(open(os.path.join(repo, "manifest.json"), encoding="utf-8"))
+        # -z：非 ASCII 路径不做转义，避免中文文件名比对失败
+        rc, out = run(["git", "ls-files", "-z"], repo, 60)
+        tracked = [p for p in out.split("\0") if p.strip() and p.strip() != "manifest.json"]
+        entries = {e["path"]: e for e in man.get("files", [])}
+        if rc != 0:
+            issues.append("git ls-files 失败")
+        else:
+            # 已跟踪文件必须全部登记在清单里（未跟踪的新文件在提交前不计为漂移）
+            unlisted = [p for p in tracked if p not in entries]
+            if unlisted:
+                issues.append("已跟踪文件未入清单 %d 个（需 refresh_manifest）：%s"
+                              % (len(unlisted), ",".join(unlisted[:3])))
+            if man.get("file_count") != len(entries):
+                issues.append("清单 file_count=%s 与条目数=%d 自相矛盾"
+                              % (man.get("file_count"), len(entries)))
+        sample = [p for p in ("README.md", "pyproject.toml", "agentos/__init__.py") if p in entries]
+        for rel in sample:
+            digest = hashlib.sha256(open(os.path.join(repo, rel), "rb").read()).hexdigest()
+            if digest != entries[rel].get("sha256"):
+                issues.append("指纹漂移 %s（需 refresh_manifest）" % rel)
+    except Exception as e:  # noqa: BLE001
+        issues.append("manifest 不可读: %s" % e)
+
+    # 4) 回执：round-state 标注 DONE 的轮次必须有 receipt 文件
+    try:
+        st = json.load(open(os.path.join(repo, STATE_REL), encoding="utf-8"))
+        for r in st.get("rounds", []):
+            ref = r.get("last_receipt") or r.get("receipt")
+            if r.get("status") == "DONE" and ref and not os.path.exists(os.path.join(repo, ref)):
+                issues.append("%s 标 DONE 但缺回执 %s" % (r["id"], ref))
+    except Exception as e:  # noqa: BLE001
+        issues.append("round-state 不可读: %s" % e)
+
+    return {"name": "metadata-consistency", "pass": not issues, "version": ver,
+            "issues": issues[:10], "tail": "version=%s issues=%d" % (ver, len(issues))}
+
+
 def gate_feed(repo, cap=12):
     tool = os.path.join(repo, "tools/feed_s0_collect.py")
     if not os.path.exists(tool):
@@ -129,6 +196,30 @@ def gate_feed(repo, cap=12):
     rc, out = run([sys.executable, tool, "--json", "--cap", str(cap)], repo, 300)
     tail = [l for l in out.strip().split("\n") if l.strip()][-1:]
     return {"name": "feed-s0", "pass": rc == 0, "rc": rc, "tail": (tail[0] if tail else "")[:180]}
+
+
+def gate_feed_s1(repo):
+    """S1 本地档案养料层：采集器可跑、离线、可按上限去重追加。"""
+    tool = os.path.join(repo, "tools/feed_s1_collect.py")
+    if not os.path.exists(tool):
+        return {"name": "feed-s1", "pass": False, "skipped": "采集器缺失", "tail": "FAIL 采集器缺失"}
+    src = open(tool, encoding="utf-8").read()
+    banned = [m for m in ("import urllib", "import requests", "import socket",
+                          "import http.client", "from urllib") if m in src]
+    if banned:
+        return {"name": "feed-s1", "pass": False, "tail": "FAIL 采集器含网络调用 %s" % banned}
+    rc, out = run([sys.executable, tool, "--dry-run", "--json", "--cap", "8"], repo, 300)
+    line = out.strip().split("\n")[-1] if out.strip() else ""
+    ok = False
+    if rc == 0 and line.startswith("{"):
+        try:
+            d = json.loads(line)
+            ok = (d.get("layer") == "S1" and d.get("boundary", {}).get("no_network") is True
+                  and (d.get("appended", 0) + d.get("duplicates", 0)) > 0)
+        except json.JSONDecodeError:
+            ok = False
+    return {"name": "feed-s1", "pass": ok, "rc": rc,
+            "tail": ("PASS " if ok else "FAIL ") + line[:140]}
 
 
 def run_git_push(repo):
@@ -261,6 +352,10 @@ def main():
              gate_doc_consistency(repo), gate_credscan(repo)]
     if rnd.get("gate") == "wheel-smoke":
         gates.append(gate_wheel_smoke(repo))
+    if rnd.get("gate") == "metadata-consistency":
+        gates.append(gate_metadata_consistency(repo))
+    if rnd.get("gate") == "feed-s1":
+        gates.append(gate_feed_s1(repo))
     if a.with_feed:
         gates.append(gate_feed(repo, a.cap))
     all_pass = all(g.get("pass") for g in gates)

@@ -1,6 +1,6 @@
 {
   "schema": "AGENTOS-STANDALONE-REPO-MANIFEST-V1",
-  "generated_at": "2026-12-25T13:14:27+08:00",
+  "generated_at": "2026-12-25T13:22:45+08:00",
   "anchor": {
     "did": "DID-BR-000002",
     "node": "ZR-NODE-DC2E51C0",
@@ -16,14 +16,19 @@
     "api_url": "https://api.atomgit.com/api/v5/repos/zongyuangen/huodou-aios-agentos",
     "branch": "main",
     "commit": "9ddb409dbe633cda2aa86168cbab3052e121d1bd",
-    "visibility": "private",
+    "visibility": "public",
     "repository_type": "code",
     "remote_push": true,
     "token_fingerprint": "PqCS",
-    "baseline_commit": "2db7ec760638af67adfc752ed19b9733bf15af52"
+    "baseline_commit": "2db7ec760638af67adfc752ed19b9733bf15af52",
+    "visibility_verified": {
+      "at": "2026-12-25",
+      "by": "AtomGit API /repos/zongyuangen/huodou-aios-agentos",
+      "result": "private=false"
+    }
   },
   "remote_push": true,
-  "visibility": "private-mirror",
+  "visibility": "public",
   "boundary": {
     "external_write": true,
     "paid_api": false,
@@ -32,7 +37,7 @@
     "remote_public_publish": false
   },
   "self_excluded": true,
-  "file_count": 166,
+  "file_count": 179,
   "files": [
     {
       "path": ".gitignore",
@@ -40,14 +45,24 @@
       "sha256": "5e0d8c890d937107ff09ab8218b8860a165ce4496f0ae6ba4a3cd232fca03a1d"
     },
     {
+      "path": "CHANGELOG.md",
+      "bytes": 4237,
+      "sha256": "c9ca9594bce08d539516a138a36d72c79ce06b598b3ae53d29b53aec2ea49b2d"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 13624,
+      "sha256": "c76c930f20f52ea6d41c49f1725c4902c389046cef94bff637be062e6087c3da"
+    },
+    {
       "path": "README.md",
-      "bytes": 3577,
-      "sha256": "e6901c7c47e06f468494d56ecdf7c280ee9e7f8242fa47923e50af275869d553"
+      "bytes": 4698,
+      "sha256": "ee43df0af381daeb0642704cdf6650a6add5fc07ddfa83e1745e9b6192510e94"
     },
     {
       "path": "agentos/__init__.py",
       "bytes": 362,
-      "sha256": "222d99a29997fcedcc7272be1ec4ba8901b507cb02ba0ae3f0f6322c913d95a1"
+      "sha256": "9e492e3864f29b340d9a9ab987d4a8825010bd03f545c2a82f98c91db04c8ee2"
     },
     {
       "path": "agentos/cli.py",
@@ -55,9 +70,19 @@
       "sha256": "f97674459e1a1b9b07aa554e3ed09d17381cbae6649eea5a9a619e7fb5595d0b"
     },
     {
+      "path": "agentos/config/agentos.json",
+      "bytes": 712,
+      "sha256": "3a8780d5b7be46cc2c8cabcf271bedaeac78553346a081e8738379f4fc055367"
+    },
+    {
+      "path": "agentos/config/security.json",
+      "bytes": 398,
+      "sha256": "3b022d4d80742f542dd9b7a7785a4beaa12f2fe524777ca6ac2005965722ccd1"
+    },
+    {
       "path": "agentos/constants.py",
-      "bytes": 2764,
-      "sha256": "4b83dd4481b2c71acec8132271fa8fd9450772d3a17f6536a8cf406c50890fa7"
+      "bytes": 3522,
+      "sha256": "799ff4933d74fca2b8f8bfad200aa5ccdb000afe94ee01d575e1977c7d33f451"
     },
     {
       "path": "agentos/core/__init__.py",
@@ -315,6 +340,11 @@
       "sha256": "9a7e34a038ad653b6c50261805f2edf6a4552acab38addbbf052d463e7f936a9"
     },
     {
+      "path": "agentos/registry_seed/operators_27.json",
+      "bytes": 22449,
+      "sha256": "ce73f4ea75f2e3babaacf8bf5027f65d6b0c5f6548aad60951566477f02f2b56"
+    },
+    {
       "path": "agentos/security/__init__.py",
       "bytes": 1055,
       "sha256": "4c63daa6cc7fd1a91d70c05862a314109921b11434d47fc1f7f007cb98d31f01"
@@ -526,8 +556,8 @@
     },
     {
       "path": "evolution/README.md",
-      "bytes": 5135,
-      "sha256": "54bf5d55516448d2f66860ef6b8efd04dbfb78e059decd962fb37ba046fe9c0f"
+      "bytes": 5899,
+      "sha256": "64bb0ff8801b50db80c41fad11e3d179f19ea578d1ff1649bc7fddc878efddf6"
     },
     {
       "path": "evolution/candidates.draft.jsonl",
@@ -535,9 +565,24 @@
       "sha256": "e2f5903d7bbf7dfabe8abc54f56b733e1aad251c75cb32d3f0db1739b7046f6d"
     },
     {
+      "path": "evolution/candidates.s1.jsonl",
+      "bytes": 6437,
+      "sha256": "07c38d62194a20eb35566c52d7287a8ad6166886cb58feafb7b6844407c26d97"
+    },
+    {
       "path": "evolution/dedup.index.json",
       "bytes": 675,
       "sha256": "cdbfcc4b4bb9004a851acd32bd50264bcc034dba6e5d4eac1fd5450516c07a6d"
+    },
+    {
+      "path": "evolution/dedup.index.s1.json",
+      "bytes": 755,
+      "sha256": "c6e6a97546ec9d9cf950496490b61ca6afc1dfc10368df9931f0d077f99ba76c"
+    },
+    {
+      "path": "evolution/feed-manifest-s1.json",
+      "bytes": 775,
+      "sha256": "0847b639d6b22b63179ecb629c3b0d06e1053a8aa650edc97fa92812af3aae9c"
     },
     {
       "path": "evolution/feed-manifest.json",
@@ -586,8 +631,8 @@
     },
     {
       "path": "pyproject.toml",
-      "bytes": 1292,
-      "sha256": "7daa98a49c9e8ec402a2645ce7f550d7c394c7b566d82647802ed5a75342ac2a"
+      "bytes": 1489,
+      "sha256": "b78fa07f84fa69aa281e6b8ef2219fa0cfd210e0fca6c28e35b1a313d8f6adf9"
     },
     {
       "path": "receipts/AIOS-AGENTOS-PROJECT-RECEIPT-20261224.json",
@@ -628,6 +673,21 @@
       "path": "receipts/AIOS-R1R2-CLOSING-RECEIPT-20261225.md",
       "bytes": 2042,
       "sha256": "ee61a8744b87812ced95aef9da5df1f9b411d03b0ae432a26eaf95fd4c58c639"
+    },
+    {
+      "path": "receipts/AIOS-ROUND-R10-20261225.json",
+      "bytes": 1769,
+      "sha256": "be6d17ac175cade34d56db36372362af69bbb781e8c447f38c4d26e3a5184713"
+    },
+    {
+      "path": "receipts/AIOS-ROUND-R3-20261225.json",
+      "bytes": 1600,
+      "sha256": "f6b1b86a179481a6dee9e521f758ab60439b7ab1aaa615aabc707ea50961f107"
+    },
+    {
+      "path": "receipts/AIOS-ROUND-R4-20261225.json",
+      "bytes": 1597,
+      "sha256": "80e9d1bc040bed7e5469ac65a62cf41de4d9511cf0f4af81a26a10ee735d0fe2"
     },
     {
       "path": "receipts/AIOS-ROUND-R5-20261225.json",
@@ -716,8 +776,8 @@
     },
     {
       "path": "roadmap/round-state.json",
-      "bytes": 3428,
-      "sha256": "c9f4bb751e2d3121c5bce511ed6ab71a59c843f7fa630f39ceb15acc6af07475"
+      "bytes": 4110,
+      "sha256": "9db97623a1b116cc8bf9c1dab598328c22b16dbac17c462ad5340433abb99460"
     },
     {
       "path": "roadmap/scheduled-completion-plan-20261225.md",
@@ -753,6 +813,11 @@
       "path": "tests/test_feed_layer.py",
       "bytes": 7835,
       "sha256": "53a0d8cb70819d58f4d30b4d0b29f4dc4568a2622f7ee930deaf53aab7726782"
+    },
+    {
+      "path": "tests/test_feed_s1.py",
+      "bytes": 4102,
+      "sha256": "4efc0fdfe6a08c59d5317e5f42cc5bb5897425143810d0463ac96bcb80a792f3"
     },
     {
       "path": "tests/test_injection_guard.py",
@@ -855,14 +920,19 @@
       "sha256": "4c547863a44c8c4ae761bcd2802bdc6f7211e54efabd09c7486374719bed88ab"
     },
     {
+      "path": "tools/feed_s1_collect.py",
+      "bytes": 10331,
+      "sha256": "553df43878a50335f977342a96ea207471042059ff7973a6fec3f05b69ae102c"
+    },
+    {
       "path": "tools/refresh_manifest.py",
       "bytes": 7487,
       "sha256": "4af5d27cd9e6f0d879acf540fb06059a044eb86435616ceafd9c677eeac30e2c"
     },
     {
       "path": "tools/round_runner.py",
-      "bytes": 13767,
-      "sha256": "5f69d2cf2dba941815a7e8e14b81532c8b6cc2b5f1499fb9c8dfafb597ce298a"
+      "bytes": 18608,
+      "sha256": "a53b4e09c715280b54119f6ccd42d27306bb847be78db66abce5123764ddc70c"
     }
   ],
   "evolution_feed": {
@@ -884,5 +954,8 @@
       "merge_converge": false
     }
   },
-  "repo_head": "60085de17fcb2c7658aba7168bf0e1aee0877a3e"
+  "repo_head": "60085de17fcb2c7658aba7168bf0e1aee0877a3e",
+  "test_command": "python3 -m pytest -q",
+  "test_returncode": 0,
+  "test_tail": "........................................................................ [ 50%]\n.......................................................................  [100%]\n"
 }

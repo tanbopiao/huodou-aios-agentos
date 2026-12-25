@@ -1,0 +1,75 @@
+{
+  "schema": "AGENTOS-ROUND-RECEIPT-V1",
+  "anchor": {
+    "did": "DID-BR-000002",
+    "node": "ZR-NODE-DC2E51C0",
+    "axiom": "Ω₀⊂⊙∞⊂Ω",
+    "brand": "火斗云智AIOS"
+  },
+  "round": {
+    "id": "R10",
+    "code": "C5",
+    "task": "交付物元数据治理"
+  },
+  "run_at": "2026-12-25T13:20:36+08:00",
+  "scheduler": {
+    "kind": "existing-3h-自治循环",
+    "cron_expr": "0 */3 * * *",
+    "stage": "STAGE_AO",
+    "no_new_cron": true,
+    "rounds_per_run": 1,
+    "runner": "tools/round_runner.py"
+  },
+  "gates": [
+    {
+      "name": "pytest",
+      "pass": true,
+      "rc": 0,
+      "tail": "..................................................................       [100%]"
+    },
+    {
+      "name": "cli-validate",
+      "pass": true,
+      "rc": 0,
+      "tail": "\"ok\": true, "
+    },
+    {
+      "name": "cli-health",
+      "pass": true,
+      "rc": 0,
+      "tail": "\"offline\": true, \"network_access\": false \"ok\": true, \"ok\": true "
+    },
+    {
+      "name": "doc-consistency",
+      "pass": true,
+      "issues": [],
+      "tail": "operators=27 issues=0"
+    },
+    {
+      "name": "cred-scan",
+      "pass": true,
+      "scanned": 170,
+      "hits": [],
+      "tail": "scanned=170 hits=0"
+    },
+    {
+      "name": "metadata-consistency",
+      "pass": true,
+      "version": "0.1.1+local",
+      "issues": [],
+      "tail": "version=0.1.1+local issues=0"
+    }
+  ],
+  "all_pass": true,
+  "status_after": "DONE",
+  "attempts": 1,
+  "boundary": {
+    "offline_first": true,
+    "paid_api": false,
+    "credentials_in_repo": false,
+    "remote_write": false,
+    "append_only": true,
+    "merge_converge": false
+  },
+  "notes": "闸门类轮次自动判定；needs_authoring 轮次需实质内容补齐后才置 DONE。"
+}
