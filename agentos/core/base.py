@@ -143,12 +143,14 @@ class Operator(abc.ABC):
         warnings: Optional[List[str]] = None,
         evolution_state: Optional[str] = None,
         extra: Optional[Dict[str, Any]] = None,
+        artifacts: Optional[List[Artifact]] = None,
     ) -> OperatorResult:
         return OperatorResult(
             operator_id=self.meta.id,
             code=self.meta.code,
             status=self.meta.status,
             outputs=outputs,
+            artifacts=list(artifacts or []),
             degraded=degraded,
             warnings=list(warnings or []),
             blocking_reason=self.meta.blocking_reason,
