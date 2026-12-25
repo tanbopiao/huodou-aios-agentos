@@ -1,6 +1,6 @@
 {
   "schema": "AGENTOS-EVOLUTION-FEED-MANIFEST-S1-V1",
-  "generated_at": "2026-12-25T14:45:41+08:00",
+  "generated_at": "2026-12-25T17:38:25+08:00",
   "layer": "S1",
   "anchor": {
     "did": "DID-BR-000002",
@@ -15,8 +15,8 @@
     "append_only": true
   },
   "round_cap": 8,
-  "collected": 14,
-  "appended": 14,
+  "collected": 16,
+  "appended": 16,
   "duplicates": 8,
   "skipped_sources": [],
   "archive_deferred": [
