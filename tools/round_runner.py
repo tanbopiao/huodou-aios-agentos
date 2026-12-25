@@ -150,7 +150,7 @@ def run_git_push(repo):
     with open(helper, "w", encoding="utf-8") as fh:
         fh.write("#!/bin/sh\ntest \"$1\" = get || exit 0\necho username=oauth2\n"
                  "echo password=%s\n" % token)
-    os.chmod(helper, 0o600)
+    os.chmod(helper, 0o700)
     try:
         p = subprocess.run(
             ["git", "-c", "credential.helper=", "-c", "credential.helper=!%s" % helper,
@@ -225,7 +225,8 @@ def main():
     ap.add_argument("--round", default=None)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--push", action="store_true")
-    ap.add_argument("--no-feed", action="store_true")
+    ap.add_argument("--with-feed", action="store_true",
+                    help="顺带跑 S0 养料主账采集（默认关：运行期累积走 scripts/agentos_feed_round.py）")
     ap.add_argument("--cap", type=int, default=12)
     a = ap.parse_args()
 
@@ -247,7 +248,7 @@ def main():
              gate_doc_consistency(repo), gate_credscan(repo)]
     if rnd.get("gate") == "wheel-smoke":
         gates.append(gate_wheel_smoke(repo))
-    if not a.no_feed:
+    if a.with_feed:
         gates.append(gate_feed(repo, a.cap))
     all_pass = all(g.get("pass") for g in gates)
 
