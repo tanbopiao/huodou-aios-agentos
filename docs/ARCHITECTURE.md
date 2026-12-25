@@ -39,6 +39,7 @@ AgentOS 采用**底座内核层 + 用户态控制平面**两段式结构。控�
 | `base.py` | 算子抽象基类、元数据载体、结果与产物模型；定义算子运行契约（输入 `Context`，输出 `OperatorResult`）。 | `Artifact`、`OperatorResult`、`OperatorMetadata`、`Operator`（抽象基类） |
 | `registry.py` | 从种子 JSON 运行时加载算子元数据；注册算子实现类与 id 的绑定；执行数量、id 连续性、上游依赖、层级一致、无环、状态与模式合法、schema 存在等拓扑校验；导出拓扑顺序与外部适配器占位契约。 | `Registry`、`RegistryError`、`get_registry` |
 | `pipeline.py` | 十层流水线编排：按 layer 升序、层内按 id 升序执行；上游产物写入上下文供下游读取；PARKED / PREACTIVE 不阻断；缺失上游产物时降级记录并写审计；`plan()` 导出与执行一致的调度计划；非法模式或网络访问配置拒绝构造。 | `Pipeline`、`PipelineConfigError` |
+| `meta_loop.py` | A1–A9 元自治循环编排：感知、学习、吸收、创造、自治验证、校验、存储、修复、迭代；映射到现有运行时模块与算子，不新增第 28 个业务算子。 | `MetaLoop`、`MetaStage`、`MetaStageResult`、`MetaLoopResult` |
 | `context.py` | 运行上下文：算子输出存取、产物登记、结果列表、降级记录与可序列化快照；支持按 id 取结果与降级算子清单。 | `Context` |
 | `config.py` | 运行配置加载与凭据隔离判定；加载前扫描敏感键，配置域不得写入凭据原文；提供配置是否与凭据分离的布尔判定与离线口径断言。 | `load_config`、`config_isolated_from_credentials`、`assert_offline_config`、`ConfigError` |
 | `storage.py` | 本地 JSON / JSONL 文件存储；外部数据库、向量检索、远端账本适配器为占位实现，被调用时抛 `StorageUnavailableError`（非静默降级）；各适配器提供 `contract()` 占位契约。 | `LocalJsonStore`、`LocalJsonlStore`、`ExternalDatabaseAdapter`、`VectorStoreAdapter`、`RemoteLedgerAdapter`、`StorageUnavailableError` |
@@ -70,6 +71,24 @@ AgentOS 采用**底座内核层 + 用户态控制平面**两段式结构。控�
 3. **降级而非中断**：某算子所需上游产物缺失时，上下文记录降级项（operator_id → 缺失键列表），流水线继续；审计日志记录对应事件。
 4. **模式约定**：默认 `light`（轻量模式，本地最小计算）；`deep`（深度模式）为高消耗算子保留周度运行，骨架仅声明接口。
 5. **分层产出**：算子产出覆盖算子状态、真值纯度、漂移率、图谱指标、奇点预警、DAG 完整性、风险矩阵、冲突标记、确权状态与异常告警；具体字段以各算子 `output_schema` 为准。
+
+### 3.3 A1–A9 元自治循环
+
+`core/meta_loop.py` 是流水线之上的本地控制平面循环，负责把每轮运行后的观测、候选养料、提案、验收、存储、修复和下一轮任务串成闭环。它只编排现有 `Context`、`AuditLog`、`Pipeline`、`Registry`、快照与 backlog 能力；27 个业务算子台账仍由种子 JSON 唯一维护，元循环阶段不计入算子编号。
+
+| 阶段 | 名称 | AgentOS 落点 | 输出要点 |
+|---|---|---|---|
+| A1 | 元感知 | `Context` 快照、`AuditLog` 高度、`RuntimeBudget`、`Registry` 拓扑计划、养料候选 | 观测基线与观测哈希 |
+| A2 | 元学习 | 降级记录、候选状态、审计证据、真值/漂移/关系/因果算子经验 | 可回溯学习结论 |
+| A3 | 元吸收 | 养料候选准入闸门；仅 `queued / approved / absorbed` 进入吸收队列 | 吸收清单、待审/拒绝/挂起清单 |
+| A4 | 元创造 | 上下文产物、决策与风险算子经验 | 本地提案草案与可复算产物哈希 |
+| A5 | 元自治验证 | `CompletionJudge` 口径、离线边界、预算、测试与配置证据 | 验收缺项清单与通过/阻塞状态 |
+| A6 | 元校验 | `Registry.validate()`、审计完整性、候选来源/哈希、敏感键扫描 | 拓扑、证据与凭据策略校验结果 |
+| A7 | 元存储 | `RuntimeSnapshotStore`、本地 JSON/JSONL、审计链、Merkle-DAG 清单 | 本地快照或可序列化状态字典、状态哈希 |
+| A8 | 元修复 | 降级路径、eFuse 隔离思路、快照恢复、阻塞队列 | 有界修复动作与严重级别 |
+| A9 | 元迭代 | 既有定时补齐队列、快照状态、backlog | 下一轮开放任务；闭环指回 A1，不新增第二条调度任务 |
+
+边界：元循环只做本地状态编排与证据留存；外部数据库、RAG、RBAC、HA、生产监控和远端账本仍按第 5 节占位，不通过元循环绕过授权边界。
 
 ## 4. 安全模块
 

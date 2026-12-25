@@ -6,7 +6,7 @@
 
 ## 基线状态
 
-- 测试：`python3 -m pytest -q` → **160 passed**，0 failed、0 errors。
+- 测试：`python3 -m pytest -q` → **167 passed**，0 failed、0 errors。
 - 算子台账：27 条，ACTIVE-LOCAL 17、PREACTIVE 2、PARKED-NONBLOCKING 8。
 - 成熟度：`0.1.3` / `local-skeleton`；`production_ready=false`、`offline=true`、`network_access=false`。
 - 外部数据库、向量 RAG、远端账本、MCP/A2A、RBAC、监控大盘、HA 均为占位契约，未建立网络连接。
@@ -59,6 +59,7 @@ agentos status          # 品牌与版本信息
 agentos health          # 健康检查
 agentos registry list   # 27 算子台账
 agentos validate        # 注册表校验
+agentos meta-loop       # A1–A9 元自治循环结果 JSON
 ```
 
 安装布局下，种子台账与离线配置随包分发；仓库布局优先，包内副本兜底。数据目录缺省回退 `~/.agentos/data`，可用 `AGENTOS_SEED_PATH` 环境变量覆盖种子路径。

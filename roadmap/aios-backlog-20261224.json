@@ -1,6 +1,6 @@
 {
   "schema": "AIOS-BACKLOG-V1",
-  "generated_at": "2026-12-25T12:33:14+08:00",
+  "generated_at": "2026-12-25T14:01:49+08:00",
   "anchor": {
     "did": "DID-BR-000002",
     "node": "ZR-NODE-DC2E51C0",
@@ -196,6 +196,31 @@
           "File-backed snapshot restores budget, context results/artifacts, audit height, stop reason and completion verdict; state hash is recomputed and verified"
         ],
         "pending": []
+      }
+    },
+    {
+      "id": "META-LOOP-A1-A9",
+      "title": "A1–A9 元自治循环吸收进 AgentOS",
+      "priority": "P0-LOCAL",
+      "status": "COMPLETED-LOCAL",
+      "depends_on": [
+        "RUNTIME-GATES"
+      ],
+      "acceptance": "九阶段顺序闭环；候选吸收闸门；自治验收缺项进入修复；注册表保持 27 算子；本地快照/状态哈希与审计留痕；离线无网络导入；CLI 可导出 JSON。",
+      "last_run": {
+        "at": "2026-12-25T14:01:49+08:00",
+        "result": "META-LOOP-ABSORBED-LOCAL",
+        "implemented": [
+          "MetaLoop runs A1 perceive, A2 learn, A3 absorb, A4 create, A5 autonomy verify, A6 check, A7 store, A8 repair, A9 iterate",
+          "Absorption admits only queued/approved/absorbed candidates; needs_review/rejected/parked remain pending",
+          "Autonomy missing items and registry/evidence failures produce bounded repair actions",
+          "Meta loop maps to existing Context, AuditLog, Pipeline, Registry, snapshot and backlog; no 28th business operator",
+          "CLI meta-loop exports structured JSON; regression tests cover order, closure, evidence hash, audit events and offline imports"
+        ],
+        "test_file": "tests/test_meta_loop.py",
+        "pending": [
+          "CTE evolution-domain measured closure remains parked until TRU-2 proposal/adjudication/applied/measured state machine is ready"
+        ]
       }
     },
     {

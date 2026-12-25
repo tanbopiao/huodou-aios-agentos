@@ -21,7 +21,7 @@
 | R9 | C4 | 离线合成场景扩充 | QUEUED | E2E-SAMPLE |
 | R10 | C5 | 交付物元数据治理 | QUEUED | AIOS-3 / AIOS-5 |
 
-当前轮次：**R3 / B2 本地部署清单深化**；R1、R2、R4 已于 2026-12-25 完成验收（pytest 110 项全绿、validate/health ok、27 算子 parity 一致、文档偏差清零），R3 验收通过后按 R5 → R10 顺序推进。
+当前轮次：**R3 / B2 本地部署清单深化**；R1、R2、R4 已于 2026-12-25 完成验收（pytest 167 项全绿、validate/health ok、27 算子 parity 一致、文档偏差清零），R3 验收通过后按 R5 → R10 顺序推进。
 
 ## 一、本地可推进队列
 
@@ -36,6 +36,7 @@
 | P1-LOCAL | TRU-3-LOCAL | 本地实体/别名/冲突巡检续跑 | QUEUED | 维持实体 27、别名 14、冲突 0；远端回填待授权 |
 | P1-LOCAL | RUNTIME-GATES | 运行时预算闸门与完成判定器 | COMPLETED-LOCAL | 轮次、超时、输出大小上限；完成由证据清单判定；本地快照恢复预算、上下文、审计高度与终止原因 |
 | P1-LOCAL | E2E-SAMPLE | 离线端到端场景样例与 pytest | COMPLETED-LOCAL | 真值→决策→产物→证据归档链路纳入测试 |
+| P0-LOCAL | META-LOOP-A1-A9 | A1–A9 元自治循环吸收进 AgentOS | COMPLETED-LOCAL | 九阶段顺序闭环；候选吸收闸门；修复动作有界；保持 27 算子；快照/哈希/审计留痕；CLI 导出 JSON |
 | P2-LOCAL | REC-2/REC-3 | 竞品与风险矩阵 | QUEUED | 仅用已核验公开材料；不补造定价或风险分值 |
 | P2-LOCAL | RECEIPT-VERIFY | 白皮书提炼版推送回执核验 | QUEUED | 以实际命令结果为准；未核验前不记为已发布 |
 

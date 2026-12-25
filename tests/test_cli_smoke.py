@@ -31,3 +31,11 @@ def test_cli_status_alias(capsys):
     assert cli.main(["status"]) == 0
     health = json.loads(capsys.readouterr().out)
     assert health["audit"]["chain_height"] >= 0
+
+
+def test_cli_meta_loop_valid_json(capsys):
+    assert cli.main(["meta-loop", "--tests-green"]) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["closed_loop"] is True
+    assert len(result["stages"]) == 9
+    assert result["state"]["registry_check"]["registry_ok"] is True

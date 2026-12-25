@@ -20,6 +20,7 @@ import hashlib
 
 from .core.audit import AuditLog
 from .core.health import export_health
+from .core.meta_loop import MetaLoop
 from .core.pipeline import Pipeline
 from .core.registry import Registry, get_registry
 from .core.runtime_gate import BudgetConfig, CompletionJudge, RuntimeBudget
@@ -179,6 +180,29 @@ def cmd_run(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_meta_loop(args: argparse.Namespace) -> int:
+    audit = AuditLog()
+    registry = _build_registry()
+    op_count = sum(len(v) for v in registry.by_layer().values())
+    budget = RuntimeBudget(
+        BudgetConfig(
+            max_rounds=max(12, op_count + 2),
+            timeout_seconds=args.budget_seconds,
+        )
+    )
+    pipeline = Pipeline(registry=registry, audit=audit, budget=budget)
+    context = pipeline.run(_synthetic_inputs())
+    loop = MetaLoop(
+        pipeline=pipeline,
+        audit=audit,
+        context=context,
+        config={"runtime": {"network_access": False}},
+    )
+    result = loop.run({**_synthetic_inputs(), "tests_green": args.tests_green})
+    print(json.dumps(result.to_dict(), ensure_ascii=False, indent=2))
+    return 0
+
+
 def cmd_health(args: argparse.Namespace) -> int:
     registry = _build_registry()
     audit = AuditLog()
@@ -209,6 +233,13 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="调用方已确认 pytest 全绿时传入；缺省不假定测试通过（完成判定会列出该缺项）",
     )
+    p_meta = sub.add_parser("meta-loop", help="运行 A1–A9 元自治循环并导出 JSON")
+    p_meta.add_argument("--budget-seconds", type=float, default=180.0, help="运行时预算：超时秒数")
+    p_meta.add_argument(
+        "--tests-green",
+        action="store_true",
+        help="调用方已确认 pytest 全绿时传入；缺省不假定测试通过",
+    )
     sub.add_parser("health", help="导出 JSON 健康状态")
     sub.add_parser("status", help="导出 JSON 状态（health 别名）")
     return parser
@@ -224,6 +255,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         return cmd_validate(args)
     if args.command == "run":
         return cmd_run(args)
+    if args.command == "meta-loop":
+        return cmd_meta_loop(args)
     if args.command in ("health", "status"):
         return cmd_health(args)
     parser.print_help()

@@ -12,10 +12,14 @@
 - **R8 本地实体/别名/冲突巡检**：`tools/entity_alias_audit.py` 离线纯标准库 CLI——别名撞车（同一别名映射多个实体 id）与属性冲突（同一实体 id 属性取值不一致）检出，干净输入零冲突退出码 0，输出确定性可复算，支持 `--out` 写回执。`tests/test_entity_alias_audit.py`（4 项）。
 - **R9 离线合成场景扩充**：`tests/test_offline_scenarios.py`（4 项）——真值提炼（去重+共识）、风险分级（yellow/orange/red 有序与升级）、因果旁路（缺失上游降级继续+审计留痕）、角色隔离（白名单外工具拒绝并停机）。全部使用 `[SYNTHETIC-FICTIONAL]` 虚构夹具。
 
+### 元循环增量（A1–A9）
+- `agentos/core/meta_loop.py`：A1 元感知 → A2 元学习 → A3 元吸收 → A4 元创造 → A5 元自治验证 → A6 元校验 → A7 元存储 → A8 元修复 → A9 元迭代闭环；映射到现有 Context、AuditLog、Pipeline、Registry、快照与 backlog，不新增第 28 个业务算子。
+- `meta-loop` CLI 与 `tests/test_meta_loop.py`：闭环顺序、候选吸收闸门、修复动作、状态/产物哈希、审计留痕与离线导入回归。
+
 ### 台账
 - `roadmap/round-state.json`：R6–R9 置 DONE、移除 `needs_authoring`，R1–R11 全部 DONE。
 - `receipts/AIOS-ROUND-R6..R9-20261225.json`：补 `authoring` 记录，`status_after` 置 DONE。
-- 测试基线：**160 passed**（0.1.2 的 143 + 新增 17）。
+- 测试基线：**160 passed**（0.1.2 的 143 + 新增 17）；元循环增量后当前基线 **167 passed**。
 
 ## 0.1.2+local — 2026-12-25
 

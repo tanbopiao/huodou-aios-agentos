@@ -9,6 +9,7 @@
 from agentos.core.base import Artifact, OperatorResult, OperatorMetadata, Operator
 from agentos.core.registry import Registry, RegistryError, get_registry
 from agentos.core.pipeline import Pipeline
+from agentos.core.meta_loop import MetaLoop, MetaStage, MetaStageResult, MetaLoopResult
 from agentos.core.context import Context
 from agentos.core.config import load_config, config_isolated_from_credentials, ConfigError
 from agentos.core.storage import (
@@ -102,6 +103,14 @@ from agentos.core.health import export_health
 - 离线边界：模式非 `light / deep` 或 `runtime.network_access=True` 时构造抛 `PipelineConfigError`；不发起网络连接。
 
 异常：`PipelineConfigError(Exception)`。
+
+## 4.1 core.meta_loop
+
+- `MetaStage`：枚举 `A1` 元感知、`A2` 元学习、`A3` 元吸收、`A4` 元创造、`A5` 元自治验证、`A6` 元校验、`A7` 元存储、`A8` 元修复、`A9` 元迭代。
+- `MetaLoop(pipeline, audit, context, registry=None, config=None, cycle=1)`：挂载现有流水线、审计、上下文与注册表；`run(inputs) -> MetaLoopResult` 按 `STAGE_ORDER` 执行九阶段循环。
+- `MetaStageResult`：导出 `stage`、`name_zh`、`status`、`summary`、`module_refs`、`operator_refs`、`outputs`、`warnings`、`evidence`、`next_stage`。
+- `MetaLoopResult`：导出 `cycle`、`closed_loop`、`stages`、`state`、`audit_height`；`state` 含观测、学习、吸收/待审候选、提案、自治验收、注册表校验、存储记录、修复动作与迭代指针。
+- 边界：元循环不新增业务算子；不触网；未完成外部授权前不连接数据库、RAG、远端账本、MCP/A2A 或生产监控通道。
 
 ## 5. core.context
 
@@ -291,6 +300,7 @@ from agentos.core.health import export_health
 | `registry list` | 无 | `0` | 文本表格：ID、CODE、层、STATUS、DEP；末行汇总 `total / active / preactive / parked`。 |
 | `validate` | 无 | `0` 当 `ok=true`；否则 `1` | 校验结果 JSON（见 13.1）。 |
 | `run` | `--mode {light,deep}`，默认 `light` | `0` | 运行汇总 JSON（见 13.2）。 |
+| `meta-loop` | `--budget-seconds`、`--tests-green` | `0` | A1–A9 元循环结果 JSON。 |
 | `health` | 无 | `0` 当 `ok=true`；否则 `1` | 健康状态 JSON（见 13.3）。 |
 | `status` | 无 | 同 `health` | `health` 的别名。 |
 | 未识别命令 | — | `2` | 打印帮助。 |

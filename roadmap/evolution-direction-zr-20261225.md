@@ -10,7 +10,7 @@
 ### 1.1 已落地事实
 
 - Git HEAD：`b525cd9e53059b244305807542570688f5c3792d`（2026-12-25 刷新时点；后续提交以 `git log` 实时为准），本地与远端 `main` 一致。
-- 测试：110 项 pytest 全部通过（`python3 -m pytest -q`，0 failed、0 errors）。
+- 测试：167 项 pytest 全部通过（`python3 -m pytest -q`，0 failed、0 errors）。
 - 算子注册表：27 个算子；ACTIVE-LOCAL 17、PREACTIVE 2、PARKED-NONBLOCKING 8。
 - 打包：纯 Python any-platform wheel 可在本地构建；运行时仅依赖 Python 标准库，开发依赖为 pytest 与 jsonschema。
 - 运行时闸门：`RuntimeBudget`、`CompletionJudge` 已接入流水线实例，具备运行时快照持久化与审计恢复（提交 7f98db7）。
