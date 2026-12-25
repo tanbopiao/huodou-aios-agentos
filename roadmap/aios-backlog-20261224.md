@@ -22,10 +22,10 @@
 | R10 | C5 | 交付物元数据治理 | COMPLETED-LOCAL | AIOS-3 / AIOS-5 |
 | R11 | AIOS-2 | S1 本地档案养料采集层落地 | COMPLETED-LOCAL | 养料规划 S1 |
 | R12 | A2 | 元学习教训账本 schema、离线提炼器与回归测试 | COMPLETED-LOCAL | LESSONS-LEDGER-A2 |
-| R13 | A8 | 闸门红自动开修复轮 | PENDING | LESSONS-LEDGER-A2 |
+| R13 | A8 | 闸门红自动开修复轮 | COMPLETED-LOCAL | REPAIR-ROUND-A8 |
 | R14 | A9 | 轮次认领改循环自驱 | PENDING | R13 |
 
-当前轮次：**R13 / A8 闸门红自动修复轮**；R1–R12 已于 2026-12-25 完成验收（pytest 172 项全绿、validate/health ok、27 算子 parity 一致、清单逐字段核验、文档偏差清零），后续按 R13 → R14 顺序推进。
+当前轮次：**R14 / A9 轮次自驱认领**；R1–R13 已于 2026-12-25 完成验收（pytest 179 项全绿、validate/health ok、27 算子 parity 一致、清单逐字段核验、文档偏差清零），后续按 R14 顺序推进。
 
 ## 一、本地可推进队列
 
@@ -42,6 +42,7 @@
 | P1-LOCAL | E2E-SAMPLE | 离线端到端场景样例与 pytest | COMPLETED-LOCAL | 真值→决策→产物→证据归档链路纳入测试 |
 | P0-LOCAL | META-LOOP-A1-A9 | A1–A9 元自治循环吸收进 AgentOS | COMPLETED-LOCAL | 九阶段顺序闭环；候选吸收闸门；修复动作有界；保持 27 算子；快照/哈希/审计留痕；CLI 导出 JSON |
 | P0-LOCAL | LESSONS-LEDGER-A2 | A2 元学习教训账本与离线提炼器 | COMPLETED-LOCAL | 追加式 JSONL、证据 SHA-256 去重；审计/上下文/元循环输入提炼；坏行登记、敏感键剥离、离线导入回归 |
+| P0-LOCAL | REPAIR-ROUND-A8 | A8 闸门红本地修复轮 | COMPLETED-LOCAL | 闸门失败触发修复轮；动作去重与上限；初始/复跑闸门留痕；追加式账本、审计事件、离线导入回归；动作保持 pending，不自动外发 |
 | P2-LOCAL | REC-2/REC-3 | 竞品与风险矩阵 | QUEUED | 仅用已核验公开材料；不补造定价或风险分值 |
 | P2-LOCAL | RECEIPT-VERIFY | 白皮书提炼版推送回执核验 | QUEUED | 以实际命令结果为准；未核验前不记为已发布 |
 

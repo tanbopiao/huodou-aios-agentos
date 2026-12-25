@@ -39,3 +39,11 @@ def test_cli_meta_loop_valid_json(capsys):
     assert result["closed_loop"] is True
     assert len(result["stages"]) == 9
     assert result["state"]["registry_check"]["registry_ok"] is True
+
+
+def test_cli_repair_round_valid_json(capsys):
+    assert cli.main(["repair-round"]) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["schema"] == "AGENTOS-REPAIR-ROUND-V1"
+    assert result["boundary"]["offline"] is True
+    assert result["boundary"]["business_operator_delta"] == 0

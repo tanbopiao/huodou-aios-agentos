@@ -41,6 +41,7 @@ AgentOS 采用**底座内核层 + 用户态控制平面**两段式结构。控�
 | `pipeline.py` | 十层流水线编排：按 layer 升序、层内按 id 升序执行；上游产物写入上下文供下游读取；PARKED / PREACTIVE 不阻断；缺失上游产物时降级记录并写审计；`plan()` 导出与执行一致的调度计划；非法模式或网络访问配置拒绝构造。 | `Pipeline`、`PipelineConfigError` |
 | `meta_loop.py` | A1–A9 元自治循环编排：感知、学习、吸收、创造、自治验证、校验、存储、修复、迭代；映射到现有运行时模块与算子，不新增第 28 个业务算子。 | `MetaLoop`、`MetaStage`、`MetaStageResult`、`MetaLoopResult` |
 | `lessons.py` | A2 元学习教训账本：本地追加式 JSONL、证据 SHA-256 去重、审计回放/上下文降级/元循环学习结论离线提炼；敏感键写入前剥离，不触网。 | `LessonsLedger`、`LessonRecord`、`SCHEMA` |
+| `repair_round.py` | A8 元修复：闸门红触发本地修复轮，定位失败闸门与上下文降级，生成有界 `pending` 修复动作，记录初始闸门与复跑闸门结果；不自动改源码、不外发。 | `RepairRound`、`RepairAction`、`RepairRoundResult`、`SCHEMA` |
 | `context.py` | 运行上下文：算子输出存取、产物登记、结果列表、降级记录与可序列化快照；支持按 id 取结果与降级算子清单。 | `Context` |
 | `config.py` | 运行配置加载与凭据隔离判定；加载前扫描敏感键，配置域不得写入凭据原文；提供配置是否与凭据分离的布尔判定与离线口径断言。 | `load_config`、`config_isolated_from_credentials`、`assert_offline_config`、`ConfigError` |
 | `storage.py` | 本地 JSON / JSONL 文件存储；外部数据库、向量检索、远端账本适配器为占位实现，被调用时抛 `StorageUnavailableError`（非静默降级）；各适配器提供 `contract()` 占位契约。 | `LocalJsonStore`、`LocalJsonlStore`、`ExternalDatabaseAdapter`、`VectorStoreAdapter`、`RemoteLedgerAdapter`、`StorageUnavailableError` |
@@ -86,7 +87,7 @@ AgentOS 采用**底座内核层 + 用户态控制平面**两段式结构。控�
 | A5 | 元自治验证 | `CompletionJudge` 口径、离线边界、预算、测试与配置证据 | 验收缺项清单与通过/阻塞状态 |
 | A6 | 元校验 | `Registry.validate()`、审计完整性、候选来源/哈希、敏感键扫描 | 拓扑、证据与凭据策略校验结果 |
 | A7 | 元存储 | `RuntimeSnapshotStore`、本地 JSON/JSONL、审计链、Merkle-DAG 清单 | 本地快照或可序列化状态字典、状态哈希 |
-| A8 | 元修复 | 降级路径、eFuse 隔离思路、快照恢复、阻塞队列 | 有界修复动作与严重级别 |
+| A8 | 元修复 | `RepairRound` 闸门红修复轮、降级路径、eFuse 隔离思路、快照恢复、阻塞队列 | 有界 `pending` 修复动作、初始/复跑闸门记录与证据哈希 |
 | A9 | 元迭代 | 既有定时补齐队列、快照状态、backlog | 下一轮开放任务；闭环指回 A1，不新增第二条调度任务 |
 
 边界：元循环只做本地状态编排与证据留存；外部数据库、RAG、RBAC、HA、生产监控和远端账本仍按第 5 节占位，不通过元循环绕过授权边界。

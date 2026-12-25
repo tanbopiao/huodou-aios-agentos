@@ -172,10 +172,11 @@
       "dep": [
         "R12"
       ],
-      "status": "GATES-PASS",
-      "needs_authoring": true,
-      "last_run": "2026-12-25T15:20:39+08:00",
-      "last_receipt": "receipts/AIOS-ROUND-R13-20261225.json"
+      "status": "DONE",
+      "evidence": "agentos/core/repair_round.py + tests/test_repair_round.py；receipts/AIOS-ROUND-R13-20261225.json",
+      "last_run": "2026-12-25T18:21:19+08:00",
+      "last_receipt": "receipts/AIOS-ROUND-R13-20261225.json",
+      "receipt": "receipts/AIOS-ROUND-R13-20261225.json"
     },
     {
       "id": "R14",
@@ -192,7 +193,7 @@
     {
       "id": "R15",
       "code": "DISPATCH",
-      "task": "通用子智能体派发：独立派发原语（默认只读、工具白名单、预算上限、结构化回传），第28算子，先接代码审查与多源调研两用例（特例升维）",
+      "task": "通用子智能体派发：独立控制平面派发原语（默认只读、工具白名单、预算上限、结构化回传），不新增第 28 个业务算子；先接代码审查与多源调研两用例（特例升维）",
       "dep": [
         "R14"
       ],

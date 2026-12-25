@@ -16,11 +16,12 @@
 - `agentos/core/meta_loop.py`：A1 元感知 → A2 元学习 → A3 元吸收 → A4 元创造 → A5 元自治验证 → A6 元校验 → A7 元存储 → A8 元修复 → A9 元迭代闭环；映射到现有 Context、AuditLog、Pipeline、Registry、快照与 backlog，不新增第 28 个业务算子。
 - `meta-loop` CLI 与 `tests/test_meta_loop.py`：闭环顺序、候选吸收闸门、修复动作、状态/产物哈希、审计留痕与离线导入回归。
 - `agentos/core/lessons.py` 与 `tests/test_lessons.py`：A2 教训账本（追加式 JSONL、证据 SHA-256 去重、审计/上下文/元循环离线提炼、坏行登记与敏感键剥离）；不新增第 28 个业务算子。
+- `agentos/core/repair_round.py` 与 `tests/test_repair_round.py`：A8 闸门红本地修复轮；失败闸门与上下文降级生成有界 `pending` 动作，动作按 issue 哈希去重并受上限约束，初始/复跑闸门结果、证据哈希与审计事件写入追加式账本；`repair-round` CLI 导出结构化 JSON；不自动改源码、不外发、不新增业务算子。
 
 ### 台账
 - `roadmap/round-state.json`：R6–R9 置 DONE、移除 `needs_authoring`，R1–R12 全部 DONE。
 - `receipts/AIOS-ROUND-R6..R12-20261225.json`：补 `authoring` 记录，`status_after` 置 DONE。
-- 测试基线：**172 passed**（元循环 167 + 教训账本 5）。
+- 测试基线：**179 passed**（元循环/教训账本既有回归 + A8 修复轮 6 项与 CLI 冒烟 1 项）。
 
 ## 0.1.2+local — 2026-12-25
 

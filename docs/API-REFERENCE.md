@@ -11,6 +11,7 @@ from agentos.core.registry import Registry, RegistryError, get_registry
 from agentos.core.pipeline import Pipeline
 from agentos.core.meta_loop import MetaLoop, MetaStage, MetaStageResult, MetaLoopResult
 from agentos.core.lessons import LessonsLedger, LessonRecord, SCHEMA
+from agentos.core.repair_round import RepairRound, RepairAction, RepairRoundResult
 from agentos.core.context import Context
 from agentos.core.config import load_config, config_isolated_from_credentials, ConfigError
 from agentos.core.storage import (
@@ -124,6 +125,19 @@ from agentos.core.health import export_health
 - `extract_from_meta_result(result)`：把 `MetaLoopResult.state["learnings"]` 固化为 `meta_loop` 来源记录。
 - `extract_all(audit=None, context=None, meta_result=None)`：组合三类离线输入；`export()` 导出 schema、路径、记录数、追加/离线边界、坏行完整性与记录列表。
 - 边界：只使用本地 `AuditLog`、`Context`、`MetaLoopResult`；不发起网络连接，不调用付费模型；敏感键写入前剥离。
+
+## 4.3 core.repair_round
+
+- `SCHEMA`：修复轮记录 schema 版本 `AGENTOS-REPAIR-ROUND-V1`。
+- `RepairAction`：字段含 `action_id`、`severity`、`scope`、`issue_key`、`diagnosis`、`proposed_fix`、`evidence_hash`、`status`（默认 `pending`）与离线边界；`to_dict() -> Dict[str, Any]`。
+- `RepairRound(path=None, audit=None, max_actions=12)`：默认账本落在 `data/repair/repair-rounds.jsonl`；追加写、`fcntl` 排他锁、`fsync`，坏行登记不抛出。
+- `run(checks=None, *, gate_check=None, context=None) -> RepairRoundResult`：
+  - `checks` 为闸门报告列表，每项含 `name`、`pass/ok`、`reason/message`、`blockers`、`evidence`；
+  - `gate_check` 可选可调用对象，返回闸门报告列表；模块先记录初始闸门结果，生成修复动作后再次调用作为复跑闸门；
+  - `context` 可选，上下文降级算子会生成 `operator:<id>` 范围动作；
+  - 动作按 issue 哈希去重并受 `max_actions` 上限约束；超出上限的 issue key 进入 `omitted_issue_keys`。
+- `RepairRoundResult`：导出 `schema`、`round_id`、`triggered`、`gate_pass`、`failure_count`、`action_count`、`actions`、`omitted_issue_keys`、`gate_runs`、`audit_height`、`evidence_hash` 与边界。
+- 边界：修复动作不代表已完成；模块不修改源码、不触发外部写入、不新增业务算子；运行时仅使用 Python 标准库。
 
 ## 5. core.context
 
@@ -314,6 +328,7 @@ from agentos.core.health import export_health
 | `validate` | 无 | `0` 当 `ok=true`；否则 `1` | 校验结果 JSON（见 13.1）。 |
 | `run` | `--mode {light,deep}`，默认 `light` | `0` | 运行汇总 JSON（见 13.2）。 |
 | `meta-loop` | `--budget-seconds`、`--tests-green` | `0` | A1–A9 元循环结果 JSON。 |
+| `repair-round` | `--budget-seconds` | `0` | A8 闸门红本地修复轮结果 JSON。 |
 | `health` | 无 | `0` 当 `ok=true`；否则 `1` | 健康状态 JSON（见 13.3）。 |
 | `status` | 无 | 同 `health` | `health` 的别名。 |
 | 未识别命令 | — | `2` | 打印帮助。 |

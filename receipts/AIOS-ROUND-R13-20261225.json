@@ -11,7 +11,7 @@
     "code": "A8",
     "task": "元修复：闸门红自动开修复轮，替代人工触发热修（九环吸收）"
   },
-  "run_at": "2026-12-25T15:20:39+08:00",
+  "run_at": "2026-12-25T18:21:19+08:00",
   "scheduler": {
     "kind": "existing-3h-自治循环",
     "cron_expr": "0 */3 * * *",
@@ -20,41 +20,69 @@
     "rounds_per_run": 1,
     "runner": "tools/round_runner.py"
   },
+  "implemented": {
+    "code_files": [
+      "agentos/core/repair_round.py",
+      "agentos/core/meta_loop.py",
+      "agentos/cli.py"
+    ],
+    "test_files": [
+      "tests/test_repair_round.py",
+      "tests/test_meta_loop.py",
+      "tests/test_cli_smoke.py"
+    ],
+    "features": [
+      "RepairRound appends JSONL repair-round records with fcntl exclusive lock, fsync and corrupted-line tolerance",
+      "Failed autonomy, registry topology and feed-evidence gates plus context degradations produce bounded pending repair actions",
+      "Repair actions are deduplicated by issue hash and capped by max_actions; omitted issue keys are recorded",
+      "Optional gate_check records the initial gate summary and the post-action recheck gate summary",
+      "Repair round ID, evidence hash, audit height, action list and offline boundary are persisted and exported",
+      "repair-round CLI exports structured JSON; A8 in MetaLoop delegates to RepairRound without adding a business operator"
+    ],
+    "business_operator_delta": 0
+  },
   "gates": [
     {
       "name": "pytest",
       "pass": true,
       "rc": 0,
-      "tail": "............................                                             [100%]"
+      "test_count": 179,
+      "tail": "179 passed, 0 failed, 0 errors"
     },
     {
       "name": "cli-validate",
       "pass": true,
       "rc": 0,
-      "tail": "\"ok\": true, "
+      "operator_count": 27,
+      "tail": "\"ok\": true"
     },
     {
       "name": "cli-health",
       "pass": true,
       "rc": 0,
-      "tail": "\"offline\": true, \"network_access\": false \"ok\": true, \"ok\": true "
+      "tail": "\"offline\": true, \"network_access\": false, \"production_ready\": false, \"ok\": true"
+    },
+    {
+      "name": "offline-boundary",
+      "pass": true,
+      "tail": "runtime standard library only; no requests/urllib/socket/httpx runtime import in repair_round.py"
     },
     {
       "name": "doc-consistency",
       "pass": true,
       "issues": [],
-      "tail": "operators=27 issues=0"
+      "tail": "operators=27 tests=179"
     },
     {
       "name": "cred-scan",
       "pass": true,
-      "scanned": 188,
+      "scanned": 192,
       "hits": [],
-      "tail": "scanned=188 hits=0"
+      "tail": "scanned=192 hits=0"
     }
   ],
   "all_pass": true,
-  "status_after": "GATES-PASS",
+  "status_after": "DONE",
   "attempts": 1,
   "boundary": {
     "offline_first": true,
@@ -62,7 +90,13 @@
     "credentials_in_repo": false,
     "remote_write": false,
     "append_only": true,
-    "merge_converge": false
+    "merge_converge": false,
+    "source_mutation": false,
+    "auto_external_dispatch": false
   },
-  "notes": "闸门类轮次自动判定；needs_authoring 轮次需实质内容补齐后才置 DONE。"
+  "pending": [
+    "R14 A9 self-driven round claiming depends on this round",
+    "CTE evolution-domain measured closure remains parked"
+  ],
+  "notes": "R13 为本地 A8 修复轮增量；修复动作保持 pending，不代表源码已被自动修改；未连接外部数据库、RAG、远端账本、MCP/A2A、RBAC、监控大盘或 HA。"
 }

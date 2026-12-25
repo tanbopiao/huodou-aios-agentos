@@ -10,12 +10,13 @@
 ### 1.1 已落地事实
 
 - Git HEAD：`b525cd9e53059b244305807542570688f5c3792d`（2026-12-25 刷新时点；后续提交以 `git log` 实时为准），本地与远端 `main` 一致。
-- 测试：172 项 pytest 全部通过（`python3 -m pytest -q`，0 failed、0 errors）。
+- 测试：179 项 pytest 全部通过（`python3 -m pytest -q`，0 failed、0 errors）。
 - 算子注册表：27 个算子；ACTIVE-LOCAL 17、PREACTIVE 2、PARKED-NONBLOCKING 8。
 - 打包：纯 Python any-platform wheel 可在本地构建；运行时仅依赖 Python 标准库，开发依赖为 pytest 与 jsonschema。
 - 运行时闸门：`RuntimeBudget`、`CompletionJudge` 已接入流水线实例，具备运行时快照持久化与审计恢复（提交 7f98db7）。
 - E2E 样例：`tests/test_offline_e2e_sample.py` 已纳入跟踪并跑通，覆盖真值对账 → 决策评估 → 产物归档 → 证据完成判定。
 - A2 教训账本：`agentos/core/lessons.py` 提供追加式 JSONL 账本、证据哈希去重、审计/上下文/元循环离线提炼；`tests/test_lessons.py` 覆盖 schema、去重、坏行、降级与离线导入边界。
+- A8 修复轮：`agentos/core/repair_round.py` 在闸门红时生成有界 `pending` 修复动作并记录初始/复跑闸门结果；`tests/test_repair_round.py` 覆盖触发、去重、上限、上下文降级、账本与离线边界。
 
 ### 1.2 体系本体约束
 

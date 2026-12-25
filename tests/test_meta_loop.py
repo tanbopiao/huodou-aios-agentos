@@ -81,7 +81,7 @@ def test_repair_records_autonomy_missing_items(tmp_path):
     autonomy = result.state["autonomy_check"]
     assert "tests_green" in autonomy["missing"]
     repair = result.state["repair_actions"]
-    assert any(action["scope"] == "autonomy_verify" for action in repair)
+    assert any(action["scope"] == "gate:autonomy_verify" for action in repair)
 
     a8 = next(stage for stage in result.stages if stage.stage == "A8")
     assert a8.status == "REPAIR_PENDING"

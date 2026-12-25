@@ -22,6 +22,7 @@ from .core.audit import AuditLog
 from .core.health import export_health
 from .core.meta_loop import MetaLoop
 from .core.pipeline import Pipeline
+from .core.repair_round import RepairRound
 from .core.registry import Registry, get_registry
 from .core.runtime_gate import BudgetConfig, CompletionJudge, RuntimeBudget
 
@@ -203,6 +204,33 @@ def cmd_meta_loop(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_repair_round(args: argparse.Namespace) -> int:
+    audit = AuditLog()
+    registry = _build_registry()
+    op_count = sum(len(v) for v in registry.by_layer().values())
+    budget = RuntimeBudget(
+        BudgetConfig(
+            max_rounds=max(12, op_count + 2),
+            timeout_seconds=args.budget_seconds,
+        )
+    )
+    pipeline = Pipeline(registry=registry, audit=audit, budget=budget)
+    context = pipeline.run(_synthetic_inputs())
+    validation = registry.validate()
+    checks = [
+        {
+            "name": "registry_topology",
+            "pass": validation["ok"],
+            "blockers": validation["errors"],
+            "evidence": validation,
+        }
+    ]
+    repair = RepairRound(audit=audit)
+    result = repair.run(checks, context=context)
+    print(json.dumps(result.to_dict(), ensure_ascii=False, indent=2))
+    return 0
+
+
 def cmd_health(args: argparse.Namespace) -> int:
     registry = _build_registry()
     audit = AuditLog()
@@ -240,6 +268,8 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="调用方已确认 pytest 全绿时传入；缺省不假定测试通过",
     )
+    p_repair = sub.add_parser("repair-round", help="运行 A8 闸门红本地修复轮并导出 JSON")
+    p_repair.add_argument("--budget-seconds", type=float, default=180.0, help="运行时预算：超时秒数")
     sub.add_parser("health", help="导出 JSON 健康状态")
     sub.add_parser("status", help="导出 JSON 状态（health 别名）")
     return parser
@@ -257,6 +287,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         return cmd_run(args)
     if args.command == "meta-loop":
         return cmd_meta_loop(args)
+    if args.command == "repair-round":
+        return cmd_repair_round(args)
     if args.command in ("health", "status"):
         return cmd_health(args)
     parser.print_help()

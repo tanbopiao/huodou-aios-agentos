@@ -20,6 +20,7 @@ from .base import Artifact
 from .context import Context
 from .pipeline import Pipeline
 from .registry import Registry, get_registry
+from .repair_round import RepairRound
 
 
 class MetaStage(str, Enum):
@@ -484,52 +485,51 @@ class MetaLoop:
 
     # -- A8 修复 ------------------------------------------------------------
     def _a8(self, state: Dict[str, Any], inputs: Dict[str, Any]) -> MetaStageResult:
-        actions: List[Dict[str, Any]] = []
-        for op_id in self.context.degraded_operator_ids():
-            actions.append(
-                {
-                    "severity": "medium",
-                    "scope": f"operator:{op_id}",
-                    "action": "复核上游产物、降级原因和对应回归测试；修复前保持降级标注。",
-                }
-            )
-        for missing in state["autonomy_check"].get("missing", []):
-            actions.append(
-                {
-                    "severity": "high",
-                    "scope": "autonomy_verify",
-                    "action": f"补齐自治验收缺项: {missing}",
-                }
-            )
-        if state["registry_check"].get("registry_errors"):
-            actions.append(
-                {
-                    "severity": "high",
-                    "scope": "registry",
-                    "action": "修复注册表拓扑、状态或 schema 错误后再进入下一轮生产增量。",
-                }
-            )
-        if state["registry_check"].get("absorbed_missing_evidence"):
-            actions.append(
-                {
-                    "severity": "medium",
-                    "scope": "feed_candidate",
-                    "action": "为已吸收候选补全来源引用与原文/摘录哈希。",
-                }
-            )
+        autonomy = state["autonomy_check"]
+        registry = state["registry_check"]
+        checks = [
+            {
+                "name": "autonomy_verify",
+                "pass": not autonomy.get("missing"),
+                "blockers": autonomy.get("missing", []),
+                "evidence": autonomy,
+            },
+            {
+                "name": "registry_topology",
+                "pass": registry.get("registry_ok", False),
+                "blockers": registry.get("registry_errors", []),
+                "evidence": registry,
+            },
+            {
+                "name": "feed_candidate",
+                "pass": not registry.get("absorbed_missing_evidence"),
+                "blockers": registry.get("absorbed_missing_evidence", []),
+                "evidence": registry,
+            },
+        ]
+        repair = RepairRound(audit=self.audit)
+        repair_result = repair.run(checks, context=self.context)
+        actions = [action.to_dict() for action in repair_result.actions]
         state["repair_actions"] = actions
         status = "OK" if not actions else "REPAIR_PENDING"
         return self._result(
             MetaStage.REPAIR,
             status=status,
-            outputs={"repair_action_count": len(actions)},
-            evidence={"actions": copy.deepcopy(actions)},
+            outputs={
+                "repair_round_id": repair_result.round_id,
+                "triggered": repair_result.triggered,
+                "repair_action_count": len(actions),
+                "gate_pass": repair_result.gate_pass,
+                "omitted_issue_keys": repair_result.omitted_issue_keys,
+            },
+            evidence={"repair_round": repair_result.to_dict()},
         )
 
     # -- A9 迭代 ------------------------------------------------------------
     def _a9(self, state: Dict[str, Any], inputs: Dict[str, Any]) -> MetaStageResult:
         open_tasks = inputs.get("open_tasks") or [
-            action["action"] for action in state["repair_actions"]
+            action.get("proposed_fix") or action.get("action")
+            for action in state["repair_actions"]
         ] or ["继续按既有定时补齐队列推进"]
         iteration = {
             "next_round": self.cycle + 1,

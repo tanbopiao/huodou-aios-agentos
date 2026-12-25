@@ -115,7 +115,7 @@
             "requirements-dev.txt",
             "docs/DEPLOYMENT.md"
           ],
-          "cli_subcommands": "registry/validate/run/meta-loop/health/status",
+          "cli_subcommands": "registry/validate/run/meta-loop/repair-round/health/status",
           "health_offline_fields": "release.offline / release.network_access / release.production_ready",
           "audit_height_field": "audit.chain_height",
           "python": ">=3.10",
@@ -266,7 +266,31 @@
           "Sensitive keys are scrubbed before write; module source has no runtime network imports"
         ],
         "test_file": "tests/test_lessons.py",
-        "test_baseline": "172 passed",
+        "test_baseline": "179 passed",
+        "pending": []
+      }
+    },
+    {
+      "id": "REPAIR-ROUND-A8",
+      "title": "A8 闸门红本地修复轮",
+      "priority": "P0-LOCAL",
+      "status": "COMPLETED-LOCAL",
+      "depends_on": [
+        "LESSONS-LEDGER-A2"
+      ],
+      "acceptance": "闸门失败触发本地修复轮；定位失败闸门与上下文降级；修复动作去重并受上限约束；初始/复跑闸门结果、证据哈希与审计事件可回溯；动作保持 pending，不自动改源码、不外发、不新增业务算子。",
+      "last_run": {
+        "at": "2026-12-25T18:21:19+08:00",
+        "result": "REPAIR-ROUND-A8-LOCAL",
+        "implemented": [
+          "RepairRound appends JSONL repair-round records with fcntl lock, fsync and corrupted-line tolerance",
+          "Failed autonomy, registry and feed gates plus context degradations produce bounded pending repair actions",
+          "Actions are deduplicated by issue hash and capped by max_actions; omitted issue keys are recorded",
+          "Optional gate_check records initial and recheck gate summaries; audit event and evidence hash are persisted",
+          "CLI repair-round exports structured JSON; module source has no runtime network imports"
+        ],
+        "test_file": "tests/test_repair_round.py",
+        "test_baseline": "179 passed",
         "pending": []
       }
     },

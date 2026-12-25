@@ -1,7 +1,7 @@
 # 九环元循环吸收方案（A1–A9 → AgentOS）
 
 > 锚定：Ω₀⊂⊙∞⊂Ω ｜ DID-BR-000002 ｜ ZR-NODE-DC2E51C0 ｜ 品牌：火斗云智AIOS
-> 日期：2026-12-25 ｜ 状态：R12 DONE；R13–R14 待续（round-state.json）
+> 日期：2026-12-25 ｜ 状态：R12–R13 DONE；R14 待续（round-state.json）
 
 ## 一、总纲
 
@@ -30,7 +30,7 @@
 | 轮次 | 环 | 有界目标 | 验收口径 |
 |---|---|---|---|
 | R12 | A2 元学习 | 从审计回放自动提炼「这轮学到了什么」，写入教训账本（lessons ledger，只追加） | DONE：`agentos/core/lessons.py` + `tests/test_lessons.py`；schema、证据哈希去重、审计/上下文/元循环提炼与离线导入回归 |
-| R13 | A8 元修复 | 闸门红（BLOCKED/闸门失败）自动开修复轮：定位 → 最小修复 → 重跑闸门，全程留痕 | 修复轮触发器 + 回执 + pytest 覆盖；不自动外发 |
+| R13 | A8 元修复 | 闸门红（BLOCKED/闸门失败）自动开修复轮：定位 → 最小修复提案 → 重跑闸门，全程留痕 | DONE：`agentos/core/repair_round.py` + `tests/test_repair_round.py`；触发判定、动作去重/上限、初始/复跑闸门、追加账本、审计留痕与离线导入回归；动作保持 `pending`，不自动外发 |
 | R14 | A9 元迭代 | 轮次认领改循环自驱：3 小时循环无需班次认领即按依赖链推进 R12→R13→R14 闭环 | round_runner 自驱路径 + 幂等与重试上限不变 |
 
 约束：R12 已交付；R13/R14 仍为 needs_authoring 轮次，闸门先过、实质内容逐轮补齐；离线优先、零网络、凭据不入仓、不新增定时任务（沿用既有 3 小时循环）。
