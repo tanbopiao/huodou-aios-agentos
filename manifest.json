@@ -1,6 +1,6 @@
 {
   "schema": "AGENTOS-STANDALONE-REPO-MANIFEST-V1",
-  "generated_at": "2026-12-25T13:14:27+08:00",
+  "generated_at": "2026-12-25T13:20:12+08:00",
   "anchor": {
     "did": "DID-BR-000002",
     "node": "ZR-NODE-DC2E51C0",
@@ -16,14 +16,19 @@
     "api_url": "https://api.atomgit.com/api/v5/repos/zongyuangen/huodou-aios-agentos",
     "branch": "main",
     "commit": "9ddb409dbe633cda2aa86168cbab3052e121d1bd",
-    "visibility": "private",
+    "visibility": "public",
     "repository_type": "code",
     "remote_push": true,
     "token_fingerprint": "PqCS",
-    "baseline_commit": "2db7ec760638af67adfc752ed19b9733bf15af52"
+    "baseline_commit": "2db7ec760638af67adfc752ed19b9733bf15af52",
+    "visibility_verified": {
+      "at": "2026-12-25",
+      "by": "AtomGit API /repos/zongyuangen/huodou-aios-agentos",
+      "result": "private=false"
+    }
   },
   "remote_push": true,
-  "visibility": "private-mirror",
+  "visibility": "public",
   "boundary": {
     "external_write": true,
     "paid_api": false,
@@ -32,7 +37,7 @@
     "remote_public_publish": false
   },
   "self_excluded": true,
-  "file_count": 166,
+  "file_count": 169,
   "files": [
     {
       "path": ".gitignore",
@@ -40,14 +45,19 @@
       "sha256": "5e0d8c890d937107ff09ab8218b8860a165ce4496f0ae6ba4a3cd232fca03a1d"
     },
     {
+      "path": "CHANGELOG.md",
+      "bytes": 3122,
+      "sha256": "62ea1d7280deb42786252c04689c5f208c9adbd57201f28a6d0c924a98d09b3b"
+    },
+    {
       "path": "README.md",
-      "bytes": 3577,
-      "sha256": "e6901c7c47e06f468494d56ecdf7c280ee9e7f8242fa47923e50af275869d553"
+      "bytes": 3620,
+      "sha256": "e9e4f6afe68f7a22390783fed1d543ff4a567907b050807d6a231841ee0dd709"
     },
     {
       "path": "agentos/__init__.py",
       "bytes": 362,
-      "sha256": "222d99a29997fcedcc7272be1ec4ba8901b507cb02ba0ae3f0f6322c913d95a1"
+      "sha256": "b2a576e2093056e4db94e29e4be9a4ef86ba73584fe33b71762c733f50ce32a9"
     },
     {
       "path": "agentos/cli.py",
@@ -587,7 +597,7 @@
     {
       "path": "pyproject.toml",
       "bytes": 1292,
-      "sha256": "7daa98a49c9e8ec402a2645ce7f550d7c394c7b566d82647802ed5a75342ac2a"
+      "sha256": "144f844a7ebb108e19cc50a42fc2468c28e26f943c08aa5e3081d878f88db4b3"
     },
     {
       "path": "receipts/AIOS-AGENTOS-PROJECT-RECEIPT-20261224.json",
@@ -628,6 +638,16 @@
       "path": "receipts/AIOS-R1R2-CLOSING-RECEIPT-20261225.md",
       "bytes": 2042,
       "sha256": "ee61a8744b87812ced95aef9da5df1f9b411d03b0ae432a26eaf95fd4c58c639"
+    },
+    {
+      "path": "receipts/AIOS-ROUND-R3-20261225.json",
+      "bytes": 1600,
+      "sha256": "f6b1b86a179481a6dee9e521f758ab60439b7ab1aaa615aabc707ea50961f107"
+    },
+    {
+      "path": "receipts/AIOS-ROUND-R4-20261225.json",
+      "bytes": 1597,
+      "sha256": "80e9d1bc040bed7e5469ac65a62cf41de4d9511cf0f4af81a26a10ee735d0fe2"
     },
     {
       "path": "receipts/AIOS-ROUND-R5-20261225.json",
@@ -716,8 +736,8 @@
     },
     {
       "path": "roadmap/round-state.json",
-      "bytes": 3428,
-      "sha256": "c9f4bb751e2d3121c5bce511ed6ab71a59c843f7fa630f39ceb15acc6af07475"
+      "bytes": 3675,
+      "sha256": "780c25f8eece5d9226b7ce1645b630561941bafb5fcbe76c107347e17cba3eae"
     },
     {
       "path": "roadmap/scheduled-completion-plan-20261225.md",
@@ -861,8 +881,8 @@
     },
     {
       "path": "tools/round_runner.py",
-      "bytes": 13767,
-      "sha256": "5f69d2cf2dba941815a7e8e14b81532c8b6cc2b5f1499fb9c8dfafb597ce298a"
+      "bytes": 17292,
+      "sha256": "3d716ffbfb71bc9fcd09386d3a2ac04983e1ca0eefe036b36efab13a37f60fab"
     }
   ],
   "evolution_feed": {
@@ -884,5 +904,8 @@
       "merge_converge": false
     }
   },
-  "repo_head": "60085de17fcb2c7658aba7168bf0e1aee0877a3e"
+  "repo_head": "60085de17fcb2c7658aba7168bf0e1aee0877a3e",
+  "test_command": "python3 -m pytest -q",
+  "test_returncode": 0,
+  "test_tail": "........................................................................ [ 52%]\n..................................................................       [100%]\n"
 }
