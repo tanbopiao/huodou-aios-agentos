@@ -330,5 +330,86 @@
     "synthetic_metrics": false,
     "credentials_in_repo": false,
     "note": "本轮本地离线闭环；无远端推送、无付费 API、无新增定时任务、无公开仓发布。"
+  },
+  "completion_schedule": {
+    "plan_file": "roadmap/scheduled-completion-plan-20261225.md",
+    "existing_cron_id": "18806994481666",
+    "schedule": "0 */3 * * *",
+    "timezone": "Asia/Shanghai",
+    "new_cron_created": false,
+    "current_round": "R1",
+    "current_task": "A4 E2E 证据绑定收口",
+    "rounds": [
+      {
+        "round": "R1",
+        "wave": "A4",
+        "title": "E2E 证据绑定收口",
+        "status": "QUEUED",
+        "linked_task": "E2E-SAMPLE / E2-EVIDENCE-BINDING"
+      },
+      {
+        "round": "R2",
+        "wave": "B1",
+        "title": "算子台账与注册表 parity",
+        "status": "QUEUED",
+        "linked_task": "AIOS-4"
+      },
+      {
+        "round": "R3",
+        "wave": "B2",
+        "title": "本地部署清单深化",
+        "status": "QUEUED",
+        "linked_task": "AIOS-2"
+      },
+      {
+        "round": "R4",
+        "wave": "B3",
+        "title": "文档一致性自检",
+        "status": "QUEUED",
+        "linked_task": "AIOS-5"
+      },
+      {
+        "round": "R5",
+        "wave": "B4",
+        "title": "干净环境 wheel 安装冒烟",
+        "status": "QUEUED",
+        "linked_task": "打包基线增强"
+      },
+      {
+        "round": "R6",
+        "wave": "C1",
+        "title": "降级与异常路径加固",
+        "status": "QUEUED",
+        "linked_task": "RUNTIME-GATES / AIOS-4"
+      },
+      {
+        "round": "R7",
+        "wave": "C2",
+        "title": "审计回放与快照恢复加固",
+        "status": "QUEUED",
+        "linked_task": "PROV-1-NEXT-BATCH"
+      },
+      {
+        "round": "R8",
+        "wave": "C3",
+        "title": "本地实体/别名/冲突巡检续跑",
+        "status": "QUEUED",
+        "linked_task": "TRU-3-LOCAL"
+      },
+      {
+        "round": "R9",
+        "wave": "C4",
+        "title": "离线合成场景扩充",
+        "status": "QUEUED",
+        "linked_task": "E2E-SAMPLE"
+      },
+      {
+        "round": "R10",
+        "wave": "C5",
+        "title": "交付物元数据治理",
+        "status": "QUEUED",
+        "linked_task": "AIOS-3 / AIOS-5"
+      }
+    ]
   }
 }

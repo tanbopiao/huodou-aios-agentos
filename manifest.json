@@ -1,6 +1,6 @@
 {
   "schema": "AGENTOS-STANDALONE-REPO-MANIFEST-V1",
-  "generated_at": "2026-12-25T12:35:36+08:00",
+  "generated_at": "2026-12-25T12:52:38+08:00",
   "anchor": {
     "did": "DID-BR-000002",
     "node": "ZR-NODE-DC2E51C0",
@@ -31,7 +31,7 @@
     "credentials_in_repo": false,
     "remote_public_publish": false
   },
-  "file_count": 136,
+  "file_count": 137,
   "files": [
     {
       "path": ".gitignore",
@@ -520,8 +520,8 @@
     },
     {
       "path": "manifest.json",
-      "bytes": 24486,
-      "sha256": "31ba36ae0c3ba0960dbca5ebae02d50ee6a8901d38c8ec260006cca67c8c1f2d"
+      "bytes": 24819,
+      "sha256": "6efa674c5493afa1f688bdf7a3b8d9d4ae73ab5e5524fc4fdd98f5b64ad46e5a"
     },
     {
       "path": "pyproject.toml",
@@ -590,13 +590,13 @@
     },
     {
       "path": "roadmap/aios-backlog-20261224.json",
-      "bytes": 12046,
-      "sha256": "19a7f2f76c39d79f2937abefbe6932c4da1818f95c9c8c73a737e1cdeb697ace"
+      "bytes": 14167,
+      "sha256": "8ec2933521800e7d2a8060d96a62c8777c59e9d7877830f5a1e085673bfad39c"
     },
     {
       "path": "roadmap/aios-backlog-20261224.md",
-      "bytes": 3577,
-      "sha256": "5529b86f8f12ad75ad587625e999ec6a1351fd2968f3021865aeb19c465b961c"
+      "bytes": 4615,
+      "sha256": "bdde4524cacc9ea041e83110ce052a11858ee268a58bf65050248baa6b089a22"
     },
     {
       "path": "roadmap/evolution-direction-zr-20261225.md",
@@ -607,6 +607,11 @@
       "path": "roadmap/evolution-feed-plan-20261225.md",
       "bytes": 12127,
       "sha256": "c1f6b7371c93612f0652c218172fc92da1be729102e7a740130fec2d5f44d72d"
+    },
+    {
+      "path": "roadmap/scheduled-completion-plan-20261225.md",
+      "bytes": 6153,
+      "sha256": "311f37c8186aec791ee094f359144c4f5389dc81d769a813f0e350720d294fe6"
     },
     {
       "path": "tests/test_cli_smoke.py",

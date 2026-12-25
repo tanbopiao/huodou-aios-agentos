@@ -4,6 +4,25 @@
 > 调度：并入既有 3 小时自治循环（`0 */3 * * *`，Asia/Shanghai）；**不新增第二条定时任务**，不改既有周期。
 > 仓库：`/home/user/Doubao/chats/38460135910755330/agentos-standalone-repo`；AtomGit 私有仓 `zongyuangen/huodou-aios-agentos` 分支 `main`。
 
+## 一·补 定时补齐轮次队列
+
+计划卷宗：`roadmap/scheduled-completion-plan-20261225.md`；沿用既有 3 小时循环，不新增第二条定时任务。
+
+| 轮次 | 阶段 | 补齐项 | 状态 | 关联待办 |
+|---|---|---|---|---|
+| R1 | A4 | E2E 证据绑定收口 | QUEUED | E2E-SAMPLE / E2-EVIDENCE-BINDING |
+| R2 | B1 | 算子台账与注册表 parity | QUEUED | AIOS-4 |
+| R3 | B2 | 本地部署清单深化 | QUEUED | AIOS-2 |
+| R4 | B3 | 文档一致性自检 | QUEUED | AIOS-5 |
+| R5 | B4 | 干净环境 wheel 安装冒烟 | QUEUED | 打包基线增强 |
+| R6 | C1 | 降级与异常路径加固 | QUEUED | RUNTIME-GATES / AIOS-4 |
+| R7 | C2 | 审计回放与快照恢复加固 | QUEUED | PROV-1-NEXT-BATCH |
+| R8 | C3 | 本地实体/别名/冲突巡检续跑 | QUEUED | TRU-3-LOCAL |
+| R9 | C4 | 离线合成场景扩充 | QUEUED | E2E-SAMPLE |
+| R10 | C5 | 交付物元数据治理 | QUEUED | AIOS-3 / AIOS-5 |
+
+当前轮次：**R1 / A4 E2E 证据绑定收口**；R1 验收通过后按 R2 → R10 顺序推进。
+
 ## 一、本地可推进队列
 
 | 优先级 | 编号 | 待办 | 状态 | 验收要点 |
