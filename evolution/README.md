@@ -89,6 +89,10 @@ git status --porcelain -- evolution tools tests      # 只增不改旧行
 
 采集结果在补齐回执里记：`collected / added / skipped / candidates_total`，并把被采用候选的 `consumed_by` 回写。
 
+## 七·补 灵光节点种子投喂通道（2026-12-25 起）
+
+仓外种子（灵光侧每日扫描素材、跨节点工程实践）经 `roadmap/lingguang-seed-feed-20261225.md` 通道按本契约转换后追加进 `candidates.draft.jsonl`，状态一律 `needs_review`；云端中枢 3 小时循环继续负责 S0，两通道互不覆盖。
+
 ## 六、不采集（重申）
 
 令牌/密钥/凭据正文、PII、未授权数据库与远端账本正文、版权全文与原始媒体、付费 API 结果、
