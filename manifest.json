@@ -1,6 +1,6 @@
 {
   "schema": "AGENTOS-STANDALONE-REPO-MANIFEST-V1",
-  "generated_at": "2026-12-25T13:22:45+08:00",
+  "generated_at": "2026-12-25T13:32:31+08:00",
   "anchor": {
     "did": "DID-BR-000002",
     "node": "ZR-NODE-DC2E51C0",
@@ -37,7 +37,7 @@
     "remote_public_publish": false
   },
   "self_excluded": true,
-  "file_count": 179,
+  "file_count": 180,
   "files": [
     {
       "path": ".gitignore",
@@ -51,13 +51,13 @@
     },
     {
       "path": "LICENSE",
-      "bytes": 13624,
-      "sha256": "c76c930f20f52ea6d41c49f1725c4902c389046cef94bff637be062e6087c3da"
+      "bytes": 14686,
+      "sha256": "a01c179c301dc43e8d34c47432dd1191909a18d829a3593eb3cec24f3686ca0a"
     },
     {
       "path": "README.md",
       "bytes": 4698,
-      "sha256": "ee43df0af381daeb0642704cdf6650a6add5fc07ddfa83e1745e9b6192510e94"
+      "sha256": "3e26fc018420582855afaed8b7e95480da304f363a542df1a8b8e9721ac8c40f"
     },
     {
       "path": "agentos/__init__.py",
@@ -81,8 +81,8 @@
     },
     {
       "path": "agentos/constants.py",
-      "bytes": 3522,
-      "sha256": "799ff4933d74fca2b8f8bfad200aa5ccdb000afe94ee01d575e1977c7d33f451"
+      "bytes": 3641,
+      "sha256": "3e3242b281346982b7b76ac90e83db74db2ebf7c79efdb722167e7a0f9265afb"
     },
     {
       "path": "agentos/core/__init__.py",
@@ -601,13 +601,13 @@
     },
     {
       "path": "huodou_aios_agentos.egg-info/PKG-INFO",
-      "bytes": 3503,
-      "sha256": "27e02b23c2ec58f910fc81888da8436aeb9f8da252eeb4f7e1106ad112b0fd33"
+      "bytes": 20769,
+      "sha256": "7281be7b8161cda96ee8114366e518f8450a76490a310868e34ce20ec909fae3"
     },
     {
       "path": "huodou_aios_agentos.egg-info/SOURCES.txt",
-      "bytes": 3627,
-      "sha256": "13d1487f0f71619b411115bdb866b49c20c70eaac7091138f7fc18bab40e1c96"
+      "bytes": 3893,
+      "sha256": "7e593f6b61077b4dc34807158c66d9da8fae012bfa162da1eb05751d29c99f32"
     },
     {
       "path": "huodou_aios_agentos.egg-info/dependency_links.txt",
@@ -678,6 +678,11 @@
       "path": "receipts/AIOS-ROUND-R10-20261225.json",
       "bytes": 1769,
       "sha256": "be6d17ac175cade34d56db36372362af69bbb781e8c447f38c4d26e3a5184713"
+    },
+    {
+      "path": "receipts/AIOS-ROUND-R11-20261225.json",
+      "bytes": 1918,
+      "sha256": "a2c47fe5772b4a35af6004f811d096e22a381e51099ceeb4e2b36ae76921cea0"
     },
     {
       "path": "receipts/AIOS-ROUND-R3-20261225.json",
@@ -776,8 +781,8 @@
     },
     {
       "path": "roadmap/round-state.json",
-      "bytes": 4110,
-      "sha256": "9db97623a1b116cc8bf9c1dab598328c22b16dbac17c462ad5340433abb99460"
+      "bytes": 4217,
+      "sha256": "e322ed2b37d78bc20b744621492a077f41abf4fbf81dec8cae278cd78a2048d1"
     },
     {
       "path": "roadmap/scheduled-completion-plan-20261225.md",
