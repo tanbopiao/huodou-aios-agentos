@@ -1,6 +1,6 @@
 {
   "schema": "AGENTOS-STANDALONE-REPO-MANIFEST-V1",
-  "generated_at": "2026-12-25T14:45:43+08:00",
+  "generated_at": "2026-12-25T15:11:50+08:00",
   "anchor": {
     "did": "DID-BR-000002",
     "node": "ZR-NODE-DC2E51C0",
@@ -37,7 +37,7 @@
     "remote_public_publish": false
   },
   "self_excluded": true,
-  "file_count": 183,
+  "file_count": 186,
   "files": [
     {
       "path": ".gitignore",
@@ -46,8 +46,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 6617,
-      "sha256": "3f1887210d898765227a9e36b65f84d7f94cc4cc945f143d62e78d7d2a9846ed"
+      "bytes": 6805,
+      "sha256": "a6a1542dbc7bf9d45f311685cfaa0d9034bb34780361eabbda6677c959d88cdc"
     },
     {
       "path": "LICENSE",
@@ -56,8 +56,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 4963,
-      "sha256": "ae9e2069c138fc47c1113408dffc850a7855f0c6e761dc9f900e6f940f796908"
+      "bytes": 4989,
+      "sha256": "3d8a27b6fa71168df2258f03c662130c179f03369c845aa3803240671bb99cc3"
     },
     {
       "path": "agentos/__init__.py",
@@ -118,6 +118,11 @@
       "path": "agentos/core/health.py",
       "bytes": 2701,
       "sha256": "bccae43371859dbe4f4b8955aa3c794e2469c76f844a7e2d662e2b0619684e56"
+    },
+    {
+      "path": "agentos/core/lessons.py",
+      "bytes": 11256,
+      "sha256": "27a556fbdd1a4a92e37de296c536b9128936d41c04b448e5dead4f76781d78c5"
     },
     {
       "path": "agentos/core/meta_loop.py",
@@ -506,13 +511,13 @@
     },
     {
       "path": "docs/API-REFERENCE.md",
-      "bytes": 21179,
-      "sha256": "8c1253aa04d6ee505be81dec5008746499783c7569207c53b2df78021f165af4"
+      "bytes": 22525,
+      "sha256": "63776c6ead22125e0376ffa346894458b1b81bec37a1ccc415a63e27966906d9"
     },
     {
       "path": "docs/ARCHITECTURE.md",
-      "bytes": 15568,
-      "sha256": "0c77245a836034067bf6fda6b4a2f1835162e6e8b9026055e46b32a2090ca47f"
+      "bytes": 15877,
+      "sha256": "e82624f4247a4998427b5ff97fb2ebe0218391c2160b2a8801080abb90e9c4f2"
     },
     {
       "path": "docs/DEPLOYMENT.md",
@@ -522,7 +527,7 @@
     {
       "path": "docs/LOCAL-DEPLOY-CHECKLIST.md",
       "bytes": 5489,
-      "sha256": "2a4e9bb455fe55c02eeeced3e6064eb1021fd6da99e6b916b4fb3e8e73689847"
+      "sha256": "cfe7cb68a6c95468d656854dc41b29f33d52d6d15be6935721ddc8896ae79fab"
     },
     {
       "path": "docs/OPERATOR-CATALOG.md",
@@ -660,6 +665,11 @@
       "sha256": "a2c47fe5772b4a35af6004f811d096e22a381e51099ceeb4e2b36ae76921cea0"
     },
     {
+      "path": "receipts/AIOS-ROUND-R12-20261225.json",
+      "bytes": 2913,
+      "sha256": "71951515425770b6130e2cadd2306a8f52e7af27889e7989ed490374471b349e"
+    },
+    {
       "path": "receipts/AIOS-ROUND-R3-20261225.json",
       "bytes": 1600,
       "sha256": "f6b1b86a179481a6dee9e521f758ab60439b7ab1aaa615aabc707ea50961f107"
@@ -736,18 +746,18 @@
     },
     {
       "path": "roadmap/aios-backlog-20261224.json",
-      "bytes": 17966,
-      "sha256": "674e31c65adda825bd130709810b04ed9a9d74f3f5460c993f8ffebc84986c57"
+      "bytes": 19118,
+      "sha256": "8cc0f65daf0331c4d756befaf97e6f8788d20647482b52da7c632ccb7c1db1c1"
     },
     {
       "path": "roadmap/aios-backlog-20261224.md",
-      "bytes": 5292,
-      "sha256": "b37e1f8e7c02ee4a691ace2382eee65544f104d870ef568656ad8026cbb24d4e"
+      "bytes": 5904,
+      "sha256": "921ede8d5d09155fa564d8028988cb7f06218361e44d0381604830d3461eb32e"
     },
     {
       "path": "roadmap/evolution-direction-zr-20261225.md",
-      "bytes": 8873,
-      "sha256": "ef2b42389ff01b58083058cfaedc89f3847872ea91e946de41811511fd3c12e4"
+      "bytes": 9101,
+      "sha256": "9507878a9e73020cbd1231754cd3753881dada097584ed54306eb2c23039baff"
     },
     {
       "path": "roadmap/evolution-feed-plan-20261225.md",
@@ -761,13 +771,13 @@
     },
     {
       "path": "roadmap/nine-ring-absorption-20261225.md",
-      "bytes": 3545,
-      "sha256": "566c898fd6b32681e5a88347c92b3aa4dc9ad0043c957977dc6f8fbfe61a5af2"
+      "bytes": 3636,
+      "sha256": "0b01346c409e528e150da7558446de922bc4fdbd1345f65328c05d59090da6d4"
     },
     {
       "path": "roadmap/round-state.json",
-      "bytes": 5396,
-      "sha256": "9003866c95122eb7bf081ee329045bf2c086029f6af2d569e232288872d462f5"
+      "bytes": 5682,
+      "sha256": "087aa7c78878676536a2e9dae3f304090c2339fff636550b03e740c82f5d1a76"
     },
     {
       "path": "roadmap/scheduled-completion-plan-20261225.md",
@@ -828,6 +838,11 @@
       "path": "tests/test_injection_guard.py",
       "bytes": 1958,
       "sha256": "db5ca36d3aa14a2b6c42e073914b9b26066b30c0afd1a01e88f27349f1a6c91c"
+    },
+    {
+      "path": "tests/test_lessons.py",
+      "bytes": 4639,
+      "sha256": "7ce217179790c09d72a355d71f1714b20a816fa821e8c370512f80779aa6213b"
     },
     {
       "path": "tests/test_merkle_chain.py",
@@ -977,5 +992,5 @@
   "repo_head": "779c480b9567b2d2de5124422f16a82a6b6f765d",
   "test_command": "python3 -m pytest -q",
   "test_returncode": 0,
-  "test_tail": "........................................................................ [ 43%]\n........................................................................ [ 86%]\n.......................                                                  [100%]\n"
+  "test_tail": "........................................................................ [ 41%]\n........................................................................ [ 83%]\n............................                                             [100%]\n"
 }

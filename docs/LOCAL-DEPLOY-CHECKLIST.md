@@ -47,7 +47,7 @@ PYTHONPATH=. python -m agentos.cli health
 ## 3. 部署前四项核验
 
 ```bash
-python3 -m pytest -q                                   # 1) 测试全绿（基线：167 passed）
+python3 -m pytest -q                                   # 1) 测试全绿（基线：172 passed）
 PYTHONPATH=. python -m agentos.cli validate            # 2) 拓扑校验 ok=true
 PYTHONPATH=. python -m agentos.cli health | tail -20    # 3) 健康 ok=true；离线口径见 release.offline / release.network_access / release.production_ready
 PYTHONPATH=. python -m agentos.cli run 2>&1 | tail -5    # 4) 合成夹具跑通（可选）

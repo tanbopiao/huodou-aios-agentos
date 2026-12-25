@@ -124,12 +124,12 @@
         "fixes_applied": [
           "上位文档路径补 docs/ 前缀（DEPLOYMENT.md -> docs/DEPLOYMENT.md）",
           "健康离线口径字段标注位于 release 子对象",
-          "测试基线更新为 167 passed",
+          "测试基线更新为 172 passed",
           "备份快照范围对齐 RUNBOOK §1.5/§6（config data registry_seed dataset receipts deploy docs）",
           "CLI 子命令补 meta-loop；审计高度字段更正为 audit.chain_height"
         ],
         "pending": [],
-        "test_baseline": "167 passed",
+        "test_baseline": "172 passed",
         "validate_ok": true,
         "operator_count": 27,
         "health_ok": true
@@ -245,6 +245,29 @@
         "pending": [
           "CTE evolution-domain measured closure remains parked until TRU-2 proposal/adjudication/applied/measured state machine is ready"
         ]
+      }
+    },
+    {
+      "id": "LESSONS-LEDGER-A2",
+      "title": "A2 元学习教训账本与离线提炼器",
+      "priority": "P0-LOCAL",
+      "status": "COMPLETED-LOCAL",
+      "depends_on": [
+        "META-LOOP-A1-A9"
+      ],
+      "acceptance": "追加式 JSONL 账本、证据 SHA-256 去重；审计回放、上下文降级、元循环 learnings 三类离线输入提炼；坏行登记、敏感键剥离、离线导入回归；不新增第 28 个业务算子。",
+      "last_run": {
+        "at": "2026-12-25T15:09:07+08:00",
+        "result": "LESSONS-LEDGER-A2-LOCAL",
+        "implemented": [
+          "LessonsLedger appends JSONL records with fcntl lock, fsync and evidence-hash dedup",
+          "Audit timestamp regressions and corrupted lines are extracted into traceable lessons",
+          "Context degradations produce operator-boundary lessons; MetaLoop learnings are persisted as meta_loop source records",
+          "Sensitive keys are scrubbed before write; module source has no runtime network imports"
+        ],
+        "test_file": "tests/test_lessons.py",
+        "test_baseline": "172 passed",
+        "pending": []
       }
     },
     {

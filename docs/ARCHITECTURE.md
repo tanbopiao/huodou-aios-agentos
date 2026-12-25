@@ -40,6 +40,7 @@ AgentOS 采用**底座内核层 + 用户态控制平面**两段式结构。控�
 | `registry.py` | 从种子 JSON 运行时加载算子元数据；注册算子实现类与 id 的绑定；执行数量、id 连续性、上游依赖、层级一致、无环、状态与模式合法、schema 存在等拓扑校验；导出拓扑顺序与外部适配器占位契约。 | `Registry`、`RegistryError`、`get_registry` |
 | `pipeline.py` | 十层流水线编排：按 layer 升序、层内按 id 升序执行；上游产物写入上下文供下游读取；PARKED / PREACTIVE 不阻断；缺失上游产物时降级记录并写审计；`plan()` 导出与执行一致的调度计划；非法模式或网络访问配置拒绝构造。 | `Pipeline`、`PipelineConfigError` |
 | `meta_loop.py` | A1–A9 元自治循环编排：感知、学习、吸收、创造、自治验证、校验、存储、修复、迭代；映射到现有运行时模块与算子，不新增第 28 个业务算子。 | `MetaLoop`、`MetaStage`、`MetaStageResult`、`MetaLoopResult` |
+| `lessons.py` | A2 元学习教训账本：本地追加式 JSONL、证据 SHA-256 去重、审计回放/上下文降级/元循环学习结论离线提炼；敏感键写入前剥离，不触网。 | `LessonsLedger`、`LessonRecord`、`SCHEMA` |
 | `context.py` | 运行上下文：算子输出存取、产物登记、结果列表、降级记录与可序列化快照；支持按 id 取结果与降级算子清单。 | `Context` |
 | `config.py` | 运行配置加载与凭据隔离判定；加载前扫描敏感键，配置域不得写入凭据原文；提供配置是否与凭据分离的布尔判定与离线口径断言。 | `load_config`、`config_isolated_from_credentials`、`assert_offline_config`、`ConfigError` |
 | `storage.py` | 本地 JSON / JSONL 文件存储；外部数据库、向量检索、远端账本适配器为占位实现，被调用时抛 `StorageUnavailableError`（非静默降级）；各适配器提供 `contract()` 占位契约。 | `LocalJsonStore`、`LocalJsonlStore`、`ExternalDatabaseAdapter`、`VectorStoreAdapter`、`RemoteLedgerAdapter`、`StorageUnavailableError` |
@@ -79,7 +80,7 @@ AgentOS 采用**底座内核层 + 用户态控制平面**两段式结构。控�
 | 阶段 | 名称 | AgentOS 落点 | 输出要点 |
 |---|---|---|---|
 | A1 | 元感知 | `Context` 快照、`AuditLog` 高度、`RuntimeBudget`、`Registry` 拓扑计划、养料候选 | 观测基线与观测哈希 |
-| A2 | 元学习 | 降级记录、候选状态、审计证据、真值/漂移/关系/因果算子经验 | 可回溯学习结论 |
+| A2 | 元学习 | 降级记录、候选状态、审计证据、真值/漂移/关系/因果算子经验；`LessonsLedger` 固化可回溯教训 | 带证据哈希与来源引用的学习结论 |
 | A3 | 元吸收 | 养料候选准入闸门；仅 `queued / approved / absorbed` 进入吸收队列 | 吸收清单、待审/拒绝/挂起清单 |
 | A4 | 元创造 | 上下文产物、决策与风险算子经验 | 本地提案草案与可复算产物哈希 |
 | A5 | 元自治验证 | `CompletionJudge` 口径、离线边界、预算、测试与配置证据 | 验收缺项清单与通过/阻塞状态 |

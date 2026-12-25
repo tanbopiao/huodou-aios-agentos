@@ -15,11 +15,12 @@
 ### 元循环增量（A1–A9）
 - `agentos/core/meta_loop.py`：A1 元感知 → A2 元学习 → A3 元吸收 → A4 元创造 → A5 元自治验证 → A6 元校验 → A7 元存储 → A8 元修复 → A9 元迭代闭环；映射到现有 Context、AuditLog、Pipeline、Registry、快照与 backlog，不新增第 28 个业务算子。
 - `meta-loop` CLI 与 `tests/test_meta_loop.py`：闭环顺序、候选吸收闸门、修复动作、状态/产物哈希、审计留痕与离线导入回归。
+- `agentos/core/lessons.py` 与 `tests/test_lessons.py`：A2 教训账本（追加式 JSONL、证据 SHA-256 去重、审计/上下文/元循环离线提炼、坏行登记与敏感键剥离）；不新增第 28 个业务算子。
 
 ### 台账
-- `roadmap/round-state.json`：R6–R9 置 DONE、移除 `needs_authoring`，R1–R11 全部 DONE。
-- `receipts/AIOS-ROUND-R6..R9-20261225.json`：补 `authoring` 记录，`status_after` 置 DONE。
-- 测试基线：**160 passed**（0.1.2 的 143 + 新增 17）；元循环增量后当前基线 **167 passed**。
+- `roadmap/round-state.json`：R6–R9 置 DONE、移除 `needs_authoring`，R1–R12 全部 DONE。
+- `receipts/AIOS-ROUND-R6..R12-20261225.json`：补 `authoring` 记录，`status_after` 置 DONE。
+- 测试基线：**172 passed**（元循环 167 + 教训账本 5）。
 
 ## 0.1.2+local — 2026-12-25
 

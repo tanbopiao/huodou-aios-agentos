@@ -10,6 +10,7 @@ from agentos.core.base import Artifact, OperatorResult, OperatorMetadata, Operat
 from agentos.core.registry import Registry, RegistryError, get_registry
 from agentos.core.pipeline import Pipeline
 from agentos.core.meta_loop import MetaLoop, MetaStage, MetaStageResult, MetaLoopResult
+from agentos.core.lessons import LessonsLedger, LessonRecord, SCHEMA
 from agentos.core.context import Context
 from agentos.core.config import load_config, config_isolated_from_credentials, ConfigError
 from agentos.core.storage import (
@@ -111,6 +112,18 @@ from agentos.core.health import export_health
 - `MetaStageResult`：导出 `stage`、`name_zh`、`status`、`summary`、`module_refs`、`operator_refs`、`outputs`、`warnings`、`evidence`、`next_stage`。
 - `MetaLoopResult`：导出 `cycle`、`closed_loop`、`stages`、`state`、`audit_height`；`state` 含观测、学习、吸收/待审候选、提案、自治验收、注册表校验、存储记录、修复动作与迭代指针。
 - 边界：元循环不新增业务算子；不触网；未完成外部授权前不连接数据库、RAG、远端账本、MCP/A2A 或生产监控通道。
+
+## 4.2 core.lessons
+
+- `SCHEMA`：账本记录 schema 版本 `AGENTOS-LESSON-LEDGER-V1`。
+- `LessonRecord`：记录字段含 `lesson_id`、`created_at`、`source`、`source_ref`、`observation`、`lesson`、`confidence`、`evidence_hash`、`tags`、`status`、`boundary`；`to_dict() -> Dict[str, Any]`。
+- `LessonsLedger(path=None)`：默认数据目录 `lessons/lessons.jsonl`；追加写、`fcntl` 排他锁、`fsync`；读取容错并登记坏行。
+- `add(...) -> Tuple[Dict[str, Any], bool]`：规范证据载荷并计算 SHA-256；同一 `evidence_hash` 已存在时返回既有记录与 `added=False`，不重复追加。
+- `extract_from_audit(audit)`：从审计回放提炼时间戳回退与坏行教训。
+- `extract_from_context(context)`：按上下文降级算子与警告哈希提炼算子级教训。
+- `extract_from_meta_result(result)`：把 `MetaLoopResult.state["learnings"]` 固化为 `meta_loop` 来源记录。
+- `extract_all(audit=None, context=None, meta_result=None)`：组合三类离线输入；`export()` 导出 schema、路径、记录数、追加/离线边界、坏行完整性与记录列表。
+- 边界：只使用本地 `AuditLog`、`Context`、`MetaLoopResult`；不发起网络连接，不调用付费模型；敏感键写入前剥离。
 
 ## 5. core.context
 
