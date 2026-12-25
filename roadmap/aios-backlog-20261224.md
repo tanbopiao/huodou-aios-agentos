@@ -2,7 +2,7 @@
 
 > 锚定：Ω₀⊂⊙∞⊂Ω ｜ DID-BR-000002 ｜ ZR-NODE-DC2E51C0 ｜ 火斗云智AIOS
 > 调度：并入既有 3 小时自治循环（`0 */3 * * *`，Asia/Shanghai）；**不新增第二条定时任务**，不改既有周期。
-> 仓库：`/home/user/Doubao/chats/38460135910755330/agentos-standalone-repo`；AtomGit 私有仓 `zongyuangen/huodou-aios-agentos` 分支 `main`。
+> 仓库：`<local-workspace>/agentos-standalone-repo`；AtomGit 私有仓 `zongyuangen/huodou-aios-agentos` 分支 `main`。
 
 ## 一·补 定时补齐轮次队列
 

@@ -11,7 +11,7 @@
   },
   "mode": "light",
   "context": {
-    "project_root": "/home/user/Doubao/chats/38460135910755330/agentos-project",
+    "project_root": "<local-workspace>/agentos-project",
     "seed_file": "registry_seed/operators_27.json",
     "timezone": "Asia/Shanghai",
     "local_only": true,

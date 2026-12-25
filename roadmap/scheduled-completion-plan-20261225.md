@@ -1,7 +1,7 @@
 # AgentOS 定时补齐完善计划 · 20261225
 
 > 锚定：Ω₀⊂⊙∞⊂Ω ｜ DID-BR-000002 ｜ ZR-NODE-DC2E51C0 ｜ 火斗云智AIOS
-> 调度：并入既有 3 小时自治循环（cron `18806994481666`，`0 */3 * * *`，Asia/Shanghai）；**不新增第二条定时任务，不改周期**。
+> 调度：并入既有 3 小时自治循环（cron `<internal-cron-id>`，`0 */3 * * *`，Asia/Shanghai）；**不新增第二条定时任务，不改周期**。
 > 边界：本地离线优先；每轮只认领一个有界补齐项；外部数据库、RBAC、RAG、监控、HA、连接器、官网与制品发布保持授权后挂起。
 
 ## 一、编排原则
@@ -62,10 +62,10 @@ S0 采集由既有自治循环旁路调用，**不新增定时任务**：
 
 ```bash
 # 循环侧（心跳/日巡每个循环周期执行一次，超时 120s，失败不阻断主流程）
-python3 /home/user/ZONGYUAN-ROOT/scripts/agentos_feed_round.py --light
+python3 <local-kernel-root>/scripts/agentos_feed_round.py --light
    → 只读同步本仓 origin/main 到本地缓存副本
    → 在缓存上跑 tools/feed_s0_collect.py --dry-run --emit-records --cap 12
-   → 按 dedup_key 去重后追加 /home/user/ZONGYUAN-ROOT/truth/feed/candidates.jsonl
+   → 按 dedup_key 去重后追加 <local-kernel-root>/truth/feed/candidates.jsonl
    → 写 truth/feed/feed-manifest.json 与 truth/feed/rounds/FEED-ROUND-<ts>.json
    → 有新增才追加 HASH-LEDGER.csv（tag=AGENTOS-FEED）
 ```

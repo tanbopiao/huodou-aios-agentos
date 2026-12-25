@@ -10,17 +10,17 @@
     "node": "ZR-NODE-DC2E51C0",
     "anchor": "Ω₀⊂⊙∞⊂Ω"
   },
-  "project_root": "/home/user/Doubao/chats/38460135910755330/agentos-project",
+  "project_root": "<local-workspace>/agentos-project",
   "paths": {
-    "code_package": "/home/user/Doubao/chats/38460135910755330/agentos-project/agentos",
-    "dataset": "/home/user/Doubao/chats/38460135910755330/agentos-project/dataset",
-    "dataset_registry": "/home/user/Doubao/chats/38460135910755330/agentos-project/dataset/registry/operators_registry.json",
-    "registry_seed": "/home/user/Doubao/chats/38460135910755330/agentos-project/registry_seed/operators_27.json",
-    "tests": "/home/user/Doubao/chats/38460135910755330/agentos-project/tests",
-    "docs": "/home/user/Doubao/chats/38460135910755330/agentos-project/docs",
-    "deploy": "/home/user/Doubao/chats/38460135910755330/agentos-project/deploy",
-    "config": "/home/user/Doubao/chats/38460135910755330/agentos-project/config",
-    "examples": "/home/user/Doubao/chats/38460135910755330/agentos-project/examples"
+    "code_package": "<local-workspace>/agentos-project/agentos",
+    "dataset": "<local-workspace>/agentos-project/dataset",
+    "dataset_registry": "<local-workspace>/agentos-project/dataset/registry/operators_registry.json",
+    "registry_seed": "<local-workspace>/agentos-project/registry_seed/operators_27.json",
+    "tests": "<local-workspace>/agentos-project/tests",
+    "docs": "<local-workspace>/agentos-project/docs",
+    "deploy": "<local-workspace>/agentos-project/deploy",
+    "config": "<local-workspace>/agentos-project/config",
+    "examples": "<local-workspace>/agentos-project/examples"
   },
   "dataset_summary": {
     "kind": "agentos_operator_architecture",
@@ -78,7 +78,7 @@
   },
   "test_result": {
     "command": "python3 -m pytest -q",
-    "working_dir": "/home/user/Doubao/chats/38460135910755330/agentos-project",
+    "working_dir": "<local-workspace>/agentos-project",
     "passed": 92,
     "failed": 0,
     "errors": 0,
@@ -393,7 +393,7 @@
   ],
   "boundary_compliance": {
     "new_cron_created": false,
-    "existing_cron_job_id": "18806994481666",
+    "existing_cron_job_id": "<internal-cron-id>",
     "existing_cron_expression": "0 */3 * * *",
     "existing_cron_timezone": "Asia/Shanghai",
     "existing_cron_touched": false,

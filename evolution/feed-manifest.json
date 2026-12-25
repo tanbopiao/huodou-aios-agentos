@@ -1,6 +1,6 @@
 {
   "schema": "AGENTOS-EVOLUTION-FEED-MANIFEST-V1",
-  "generated_at": "2026-12-25T13:10:58+08:00",
+  "generated_at": "2026-12-25T14:43:43+08:00",
   "anchor": {
     "did": "DID-BR-000002",
     "node": "ZR-NODE-DC2E51C0",
@@ -66,27 +66,12 @@
     "dedup_index": {
       "path": "dedup.index.json",
       "exists": true,
-      "lines": 9,
-      "bytes": 675,
-      "sha256": "cdbfcc4b4bb9004a851acd32bd50264bcc034dba6e5d4eac1fd5450516c07a6d"
+      "lines": 13,
+      "bytes": 1059,
+      "sha256": "9dbc5ddbe2a10186f0475581c68f9418a01b472e53ed82a303a3e0df197969dd"
     }
   },
-  "last_run": {
-    "at": "2026-12-25T13:10:58+08:00",
-    "collected": 5,
-    "added": 1,
-    "skipped": 4,
-    "cap": 12,
-    "dry_run": false,
-    "skip_reasons": {
-      "duplicate_by_dedup_key": 4
-    },
-    "sources": [
-      "data/audit/events.jsonl",
-      "git:c3203d06527a",
-      "registry_seed/operators_27.json"
-    ]
-  },
+  "last_run": {},
   "skipped_reasons": [],
   "notes": [
     "候选默认 needs_review；进入 queued 需真值对账、外部锚定与规则校验。",

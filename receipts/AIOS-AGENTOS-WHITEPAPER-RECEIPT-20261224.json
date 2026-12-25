@@ -14,12 +14,12 @@
     "permission": "P4（L4）全域编排"
   },
   "files": [
-    { "path": "/home/user/Doubao/chats/38460135910755330/火斗云智AIOS-AgentOS-技术白皮书-V1.0.md", "mode": "644", "owner": "user:user", "size_bytes": 29661, "type": "markdown" },
-    { "path": "/home/user/Doubao/chats/38460135910755330/火斗云智AIOS-AgentOS-技术白皮书-V1.0.html", "mode": "644", "owner": "user:user", "size_bytes": 37309, "type": "html-self-contained" },
-    { "path": "/home/user/Doubao/chats/38460135910755330/进化规划/aios-agentos-packaging-roadmap-20261224.md", "mode": "644", "owner": "user:user", "size_bytes": 4997, "type": "roadmap-markdown" },
-    { "path": "/home/user/Doubao/chats/38460135910755330/进化规划/aios-agentos-packaging-roadmap-20261224.json", "mode": "644", "owner": "user:user", "size_bytes": 4970, "type": "roadmap-json" },
-    { "path": "/home/user/Doubao/chats/38460135910755330/AIOS-AGENTOS-WHITEPAPER-RECEIPT-20261224.md", "mode": "644", "owner": "user:user", "type": "receipt-markdown" },
-    { "path": "/home/user/Doubao/chats/38460135910755330/AIOS-AGENTOS-WHITEPAPER-RECEIPT-20261224.json", "mode": "644", "owner": "user:user", "type": "receipt-json" }
+    { "path": "<local-workspace>/火斗云智AIOS-AgentOS-技术白皮书-V1.0.md", "mode": "644", "owner": "user:user", "size_bytes": 29661, "type": "markdown" },
+    { "path": "<local-workspace>/火斗云智AIOS-AgentOS-技术白皮书-V1.0.html", "mode": "644", "owner": "user:user", "size_bytes": 37309, "type": "html-self-contained" },
+    { "path": "<local-workspace>/进化规划/aios-agentos-packaging-roadmap-20261224.md", "mode": "644", "owner": "user:user", "size_bytes": 4997, "type": "roadmap-markdown" },
+    { "path": "<local-workspace>/进化规划/aios-agentos-packaging-roadmap-20261224.json", "mode": "644", "owner": "user:user", "size_bytes": 4970, "type": "roadmap-json" },
+    { "path": "<local-workspace>/AIOS-AGENTOS-WHITEPAPER-RECEIPT-20261224.md", "mode": "644", "owner": "user:user", "type": "receipt-markdown" },
+    { "path": "<local-workspace>/AIOS-AGENTOS-WHITEPAPER-RECEIPT-20261224.json", "mode": "644", "owner": "user:user", "type": "receipt-json" }
   ],
   "completeness": {
     "markdown_present": true,
@@ -35,15 +35,15 @@
     "artifact_scope": "本地静态白皮书 HTML、Markdown、本地部署清单口径与路线台账；远端发布待审批后另行执行"
   },
   "evolution_loop": {
-    "existing_cron_job_id": "18806994481666",
+    "existing_cron_job_id": "<internal-cron-id>",
     "expression": "0 */3 * * *",
     "timezone": "Asia/Shanghai",
     "status": "Active",
     "cadence": "~3h per round",
     "new_cron_created": false,
     "roadmap_paths": [
-      "/home/user/Doubao/chats/38460135910755330/进化规划/aios-agentos-packaging-roadmap-20261224.md",
-      "/home/user/Doubao/chats/38460135910755330/进化规划/aios-agentos-packaging-roadmap-20261224.json"
+      "<local-workspace>/进化规划/aios-agentos-packaging-roadmap-20261224.md",
+      "<local-workspace>/进化规划/aios-agentos-packaging-roadmap-20261224.json"
     ],
     "milestones": ["M0 DONE", "M1 IN-PROGRESS", "M2 PENDING-AUTHORIZATION", "M3 PARKED-PENDING"]
   },

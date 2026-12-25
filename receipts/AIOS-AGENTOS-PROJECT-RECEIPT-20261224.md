@@ -3,23 +3,23 @@
 > 确权：DID-BR-000002 ｜ 节点 ZR-NODE-DC2E51C0 ｜ 锚点 Ω₀⊂⊙∞⊂Ω ｜ 品牌：火斗云智AIOS（Huodou Cloud AIOS）｜ 内部组件 ZONGYUAN-ROOT
 
 ## 1. 交付路径
-- 项目根目录：`/home/user/Doubao/chats/38460135910755330/agentos-project`
-- code_package：`/home/user/Doubao/chats/38460135910755330/agentos-project/agentos`
-- dataset：`/home/user/Doubao/chats/38460135910755330/agentos-project/dataset`
-- dataset_registry：`/home/user/Doubao/chats/38460135910755330/agentos-project/dataset/registry/operators_registry.json`
-- registry_seed：`/home/user/Doubao/chats/38460135910755330/agentos-project/registry_seed/operators_27.json`
-- tests：`/home/user/Doubao/chats/38460135910755330/agentos-project/tests`
-- docs：`/home/user/Doubao/chats/38460135910755330/agentos-project/docs`
-- deploy：`/home/user/Doubao/chats/38460135910755330/agentos-project/deploy`
-- config：`/home/user/Doubao/chats/38460135910755330/agentos-project/config`
-- examples：`/home/user/Doubao/chats/38460135910755330/agentos-project/examples`
+- 项目根目录：`<local-workspace>/agentos-project`
+- code_package：`<local-workspace>/agentos-project/agentos`
+- dataset：`<local-workspace>/agentos-project/dataset`
+- dataset_registry：`<local-workspace>/agentos-project/dataset/registry/operators_registry.json`
+- registry_seed：`<local-workspace>/agentos-project/registry_seed/operators_27.json`
+- tests：`<local-workspace>/agentos-project/tests`
+- docs：`<local-workspace>/agentos-project/docs`
+- deploy：`<local-workspace>/agentos-project/deploy`
+- config：`<local-workspace>/agentos-project/config`
+- examples：`<local-workspace>/agentos-project/examples`
 
 ## 2. 数据集（本地独立仓库，未发布远端）
 - 记录数：27；local_only=True；published_to_remote=False；与种子台账 parity=True
 - 结构：README.md, PROVENANCE.md, COMPLIANCE.md, LICENSE, registry/operators_registry.json, schema/operator_record.schema.json, samples/, fixtures/, REMOTE-PUBLISH-MANIFEST.md
 
 ## 3. 测试结果
-- 命令：`python3 -m pytest -q`（工作目录 `/home/user/Doubao/chats/38460135910755330/agentos-project`）
+- 命令：`python3 -m pytest -q`（工作目录 `<local-workspace>/agentos-project`）
 - 结果：**通过 51，失败 0，错误 0**，退出码 0；测试文件 12 个
 - CLI 校验：registry list, validate, run, health, status 全部退出码 0；validate `ok=true`，算子数 27
 
@@ -77,7 +77,7 @@
 - 不存在远端 commit、分支、release 或 dataset_id
 
 ## 9. 边界合规
-- 新建定时任务：False；既有循环 `18806994481666`（0 */3 * * *，Asia/Shanghai）未改动：False
+- 新建定时任务：False；既有循环 `<internal-cron-id>`（0 */3 * * *，Asia/Shanghai）未改动：False
 - 禁用工具：SSH, SCP, SFTP, rsync-ssh, sshpass, paramiko, asyncssh
 - 内核边界：自治规则全部位于用户态；未编译进 Linux 内核、未链接内核模块、未修改内核 .config。
 - 对外通道：ModelScope, AtomGit, Gitee, GitHub, 官网；排除：Hugging Face, Kaggle

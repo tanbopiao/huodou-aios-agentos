@@ -68,7 +68,7 @@ S0 采集源（全部本地可复算、零网络）：
 仓内主账 `candidates.draft.jsonl` 是**已发布基线**；运行期累积在 ZONGYUAN-ROOT 侧：
 
 ```bash
-python3 /home/user/ZONGYUAN-ROOT/scripts/agentos_feed_round.py --light     # 循环每轮一次
+python3 <local-kernel-root>/scripts/agentos_feed_round.py --light     # 循环每轮一次
 ```
 
 链路：只读同步 `origin/main` → 缓存副本上 `feed_s0_collect.py --dry-run --emit-records --cap 12`

@@ -9,7 +9,7 @@
     "brand": "火斗云智AIOS"
   },
   "existing_loop": {
-    "cron_job_id": "18806994481666",
+    "cron_job_id": "<internal-cron-id>",
     "expression": "0 */3 * * *",
     "timezone": "Asia/Shanghai",
     "status": "Active",
@@ -184,6 +184,6 @@
     "禁止 SSH/SCP/SFTP/rsync-ssh/sshpass/paramiko/asyncssh 连接中枢或官网主机（须本人逐案书面审批）；本轮仅本地静态交付",
     "云端签名凭据未就位保持 dry-run，不伪造成功回执",
     "对外通道：ModelScope、AtomGit、Gitee、GitHub、官网；Hugging Face、Kaggle 不纳入",
-    "不新增定时任务；既有循环 18806994481666 状态与表达式不变"
+    "不新增定时任务；既有循环 <internal-cron-id> 状态与表达式不变"
   ]
 }

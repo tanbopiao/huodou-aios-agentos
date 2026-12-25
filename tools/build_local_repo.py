@@ -16,7 +16,7 @@ import subprocess
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
-ROOT = Path("/home/user/Doubao/chats/38460135910755330")
+ROOT = Path("<local-workspace>")
 PROJ = ROOT / "agentos-project"
 REPO = ROOT / "agentos-standalone-repo"
 EVOLUTION = ROOT / "进化规划"

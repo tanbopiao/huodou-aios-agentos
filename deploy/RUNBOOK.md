@@ -142,7 +142,7 @@ docker compose -f deploy/docker-compose.yml run --rm agentos-skeleton \
 - 未部署 Studio / 在线服务；未配置生产环境 secrets 或环境凭据。
 - 未发起 SSH / SCP / SFTP / rsync-ssh / sshpass / paramiko / asyncssh 连接；远端操作须本人逐案书面审批。
 - 未接入生产库、SSO/RBAC、向量 RAG、监控大盘、高可用或 E3 连接器（`PENDING-AUTHORIZATION`）。
-- 未新建或修改定时任务；既有自治循环 `18806994481666`（`0 */3 * * *`，Asia/Shanghai，Active）仅被只读引用。
+- 未新建或修改定时任务；既有自治循环 `<internal-cron-id>`（`0 */3 * * *`，Asia/Shanghai，Active）仅被只读引用。
 
 ## 9. 常见问题对照
 

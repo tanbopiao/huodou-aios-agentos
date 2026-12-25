@@ -2,7 +2,7 @@
 
 > 锚定：Ω₀⊂⊙∞⊂Ω ｜ DID-BR-000002 ｜ ZR-NODE-DC2E51C0 ｜ 火斗云智AIOS
 > 内部组件名 ZONGYUAN-ROOT 保留并存；对外品牌统一为火斗云智AIOS。
-> 仓库：`/home/user/Doubao/chats/38460135910755330/agentos-standalone-repo`
+> 仓库：`<local-workspace>/agentos-standalone-repo`
 > 远端：AtomGit 私有仓 `zongyuangen/huodou-aios-agentos`，分支 `main`。
 
 ## 一、当前基线

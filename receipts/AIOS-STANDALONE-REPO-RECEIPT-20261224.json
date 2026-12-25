@@ -8,18 +8,18 @@
     "brand": "火斗云智AIOS"
   },
   "scheduling": {
-    "existing_cron_id": "18806994481666",
+    "existing_cron_id": "<internal-cron-id>",
     "schedule": "0 */3 * * *",
     "timezone": "Asia/Shanghai",
     "status": "Active",
     "new_cron_created": false,
     "backlog_paths": [
-      "/home/user/Doubao/chats/38460135910755330/进化规划/aios-backlog-20261224.json",
-      "/home/user/Doubao/chats/38460135910755330/进化规划/aios-backlog-20261224.md"
+      "<local-workspace>/进化规划/aios-backlog-20261224.json",
+      "<local-workspace>/进化规划/aios-backlog-20261224.md"
     ]
   },
   "repository": {
-    "path": "/home/user/Doubao/chats/38460135910755330/agentos-standalone-repo",
+    "path": "<local-workspace>/agentos-standalone-repo",
     "branch": "main",
     "initial_commit": "bc95994",
     "remote": {

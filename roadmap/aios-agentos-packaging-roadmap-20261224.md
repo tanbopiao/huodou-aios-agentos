@@ -1,6 +1,6 @@
 # 火斗云智AIOS AgentOS 封装 · 进化路线台账 · 20261224
 
-> 纳入既有后台自治循环（cron-job-id `18806994481666`，`0 */3 * * *`，Asia/Shanghai，Active，约 3 小时一轮）。
+> 纳入既有后台自治循环（cron-job-id `<internal-cron-id>`，`0 */3 * * *`，Asia/Shanghai，Active，约 3 小时一轮）。
 > 本台账只写规划 / 队列 / 里程碑 / 依赖阻塞；**不新建 cron**，不改动既有循环。
 > 锚定：Ω₀⊂⊙∞⊂Ω ｜ DID-BR-000002 ｜ ZR-NODE-DC2E51C0 ｜ 火斗云智AIOS
 > 配套白皮书：`../火斗云智AIOS-AgentOS-技术白皮书-V1.0.md`
@@ -66,4 +66,4 @@ AIOS-12 等 TRU-2；AIOS-13 / AIOS-14 / AIOS-15 / AIOS-16 条件自然恢复时�
 - 禁止 SSH/SCP/SFTP/rsync-ssh/sshpass/paramiko/asyncssh 连接中枢或官网主机（须谭伯漂本人逐案书面审批）；本轮仅本地静态交付。
 - 云端签名凭据未就位保持 dry-run，不伪造成功回执。
 - 对外通道：ModelScope、AtomGit、Gitee、GitHub、官网；Hugging Face、Kaggle 不可达，不纳入。
-- 不新增定时任务；既有循环 `18806994481666` 状态与表达式不变。
+- 不新增定时任务；既有循环 `<internal-cron-id>` 状态与表达式不变。

@@ -536,7 +536,7 @@ class MetaLoop:
             "next_stage": MetaStage.PERCEIVE.value,
             "open_tasks": list(open_tasks),
             "loop_closed": True,
-            "schedule_binding": "existing_cron_18806994481666; no second scheduled task",
+            "schedule_binding": "existing_cron_<internal-cron-id>; no second scheduled task",
         }
         state["iteration"] = iteration
         return self._result(

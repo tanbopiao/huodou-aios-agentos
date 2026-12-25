@@ -8,14 +8,14 @@
     "brand": "火斗云智AIOS"
   },
   "scheduling": {
-    "existing_cron_id": "18806994481666",
+    "existing_cron_id": "<internal-cron-id>",
     "schedule": "0 */3 * * *",
     "timezone": "Asia/Shanghai",
     "new_cron_created": false,
     "note": "待办并入既有 3 小时自治循环；不新增第二条定时任务，不改既有周期。"
   },
   "standalone_repo": {
-    "path": "/home/user/Doubao/chats/38460135910755330/agentos-standalone-repo",
+    "path": "<local-workspace>/agentos-standalone-repo",
     "remote": {
       "provider": "atomgit",
       "owner": "zongyuangen",
@@ -405,7 +405,7 @@
   },
   "completion_schedule": {
     "plan_file": "roadmap/scheduled-completion-plan-20261225.md",
-    "existing_cron_id": "18806994481666",
+    "existing_cron_id": "<internal-cron-id>",
     "schedule": "0 */3 * * *",
     "timezone": "Asia/Shanghai",
     "new_cron_created": false,

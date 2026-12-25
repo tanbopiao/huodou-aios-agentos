@@ -203,7 +203,7 @@
 
 | 项 | 值 |
 |---|---|
-| 后台自治循环 cron-job-id | `18806994481666` |
+| 后台自治循环 cron-job-id | `<internal-cron-id>` |
 | 调度表达式 | `0 */3 * * *` |
 | 时区 | Asia/Shanghai |
 | 状态 | Active（运行中） |
@@ -257,7 +257,7 @@
 
 ### 6.4 进化任务落盘
 
-配套里程碑与阻塞台账落盘于 `进化规划/aios-agentos-packaging-roadmap-20261224.md`（同名 `.json`），供既有每轮循环按依赖满足关系认领；本轮不新建 cron，不改动 `18806994481666`。
+配套里程碑与阻塞台账落盘于 `进化规划/aios-agentos-packaging-roadmap-20261224.md`（同名 `.json`），供既有每轮循环按依赖满足关系认领；本轮不新建 cron，不改动 `<internal-cron-id>`。
 
 ---
 

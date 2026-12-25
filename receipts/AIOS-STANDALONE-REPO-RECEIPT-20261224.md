@@ -4,13 +4,13 @@
 
 ## 1. 定时任务纳入
 
-- 既有循环：cron `18806994481666`，表达式 `0 */3 * * *`，Asia/Shanghai，Active。
+- 既有循环：cron `<internal-cron-id>`，表达式 `0 */3 * * *`，Asia/Shanghai，Active。
 - 处理方式：AIOS 待办队列并入既有循环；**未新增第二条定时任务**，周期、时区和触发环境不变。
 - 队列文件：`roadmap/aios-backlog-20261224.json`、`roadmap/aios-backlog-20261224.md`。
 
 ## 2. 独立仓库与远端
 
-- 本地路径：`/home/user/Doubao/chats/38460135910755330/agentos-standalone-repo`
+- 本地路径：`<local-workspace>/agentos-standalone-repo`
 - 分支：`main`；上游：`origin/main`。
 - AtomGit 仓库：`zongyuangen/huodou-aios-agentos`（私有代码仓）。
 - 远端地址：`https://atomgit.com/zongyuangen/huodou-aios-agentos`

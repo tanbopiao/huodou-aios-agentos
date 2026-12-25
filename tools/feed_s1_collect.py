@@ -44,9 +44,9 @@ DEFAULT_CAP = 8
 
 # 只允许本地路径；不放宽到网络
 ARCHIVE_CANDIDATES = [
-    Path("/home/user/Doubao/chats/38453940861465858/trace-engine/progress.json"),
-    Path("/home/user/Doubao/chats/38453940861465858/trace-engine/LOCK-TRACESYS-P1-V2-20261116.json"),
-    Path("/home/user/ZONGYUAN-ROOT/03_文档资产/知识库/INDEX-MAIN.md"),
+    Path("<local-workspace>/trace-engine/progress.json"),
+    Path("<local-workspace>/trace-engine/LOCK-TRACESYS-P1-V2-20261116.json"),
+    Path("<local-kernel-root>/03_文档资产/知识库/INDEX-MAIN.md"),
 ]
 
 _PII = re.compile(r"(\b1[3-9]\d{9}\b|[\w.+-]+@[\w-]+\.[\w.]+|\b\d{17}[\dXx]\b)")

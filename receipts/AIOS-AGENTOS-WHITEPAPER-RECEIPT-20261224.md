@@ -8,12 +8,12 @@
 
 | # | 绝对路径 | 权限位 | 属主 | 大小 | 类型 |
 |---|---|---|---|---|---|
-| 1 | `/home/user/Doubao/chats/38460135910755330/火斗云智AIOS-AgentOS-技术白皮书-V1.0.md` | 644 | user:user | 29,661 bytes | 纯文本 / Markdown 主源稿 |
-| 2 | `/home/user/Doubao/chats/38460135910755330/火斗云智AIOS-AgentOS-技术白皮书-V1.0.html` | 644 | user:user | 37,309 bytes | 自包含 HTML 可视化版本 |
-| 3 | `/home/user/Doubao/chats/38460135910755330/进化规划/aios-agentos-packaging-roadmap-20261224.md` | 644 | user:user | 4,997 bytes | 进化路线台账（Markdown） |
-| 4 | `/home/user/Doubao/chats/38460135910755330/进化规划/aios-agentos-packaging-roadmap-20261224.json` | 644 | user:user | 4,970 bytes | 进化路线台账（机器可读 JSON，已校验可解析） |
-| 5 | `/home/user/Doubao/chats/38460135910755330/AIOS-AGENTOS-WHITEPAPER-RECEIPT-20261224.md` | 644 | user:user | 本回执 | 交付回执 |
-| 6 | `/home/user/Doubao/chats/38460135910755330/AIOS-AGENTOS-WHITEPAPER-RECEIPT-20261224.json` | 644 | user:user | 结构化回执 | 机器可读回执 |
+| 1 | `<local-workspace>/火斗云智AIOS-AgentOS-技术白皮书-V1.0.md` | 644 | user:user | 29,661 bytes | 纯文本 / Markdown 主源稿 |
+| 2 | `<local-workspace>/火斗云智AIOS-AgentOS-技术白皮书-V1.0.html` | 644 | user:user | 37,309 bytes | 自包含 HTML 可视化版本 |
+| 3 | `<local-workspace>/进化规划/aios-agentos-packaging-roadmap-20261224.md` | 644 | user:user | 4,997 bytes | 进化路线台账（Markdown） |
+| 4 | `<local-workspace>/进化规划/aios-agentos-packaging-roadmap-20261224.json` | 644 | user:user | 4,970 bytes | 进化路线台账（机器可读 JSON，已校验可解析） |
+| 5 | `<local-workspace>/AIOS-AGENTOS-WHITEPAPER-RECEIPT-20261224.md` | 644 | user:user | 本回执 | 交付回执 |
+| 6 | `<local-workspace>/AIOS-AGENTOS-WHITEPAPER-RECEIPT-20261224.json` | 644 | user:user | 结构化回执 | 机器可读回执 |
 
 ## 二、齐备性核验
 
@@ -36,9 +36,9 @@
 ## 四、进化任务落盘位置与既有循环衔接
 
 - **落盘位置**：
-  - `/home/user/Doubao/chats/38460135910755330/进化规划/aios-agentos-packaging-roadmap-20261224.md`
-  - `/home/user/Doubao/chats/38460135910755330/进化规划/aios-agentos-packaging-roadmap-20261224.json`
-- **既有后台自治循环（只读引用，未改动）**：cron-job-id `18806994481666`，表达式 `0 */3 * * *`，时区 Asia/Shanghai，状态 Active，约每 3 小时一轮。
+  - `<local-workspace>/进化规划/aios-agentos-packaging-roadmap-20261224.md`
+  - `<local-workspace>/进化规划/aios-agentos-packaging-roadmap-20261224.json`
+- **既有后台自治循环（只读引用，未改动）**：cron-job-id `<internal-cron-id>`，表达式 `0 */3 * * *`，时区 Asia/Shanghai，状态 Active，约每 3 小时一轮。
 - **本轮未新建 cron**；配套任务（AIOS-1 ～ AIOS-16）只写入规划 / 队列 / 里程碑 / 依赖阻塞台账，由既有循环按依赖满足关系认领推进。
 - 里程碑：M0 基线锁档（DONE）→ M1 本地运行时打包（IN-PROGRESS）→ M2 授权项接入（PENDING-AUTHORIZATION）→ M3 多形态部署与联邦扩展（PARKED-PENDING）。
 
@@ -80,7 +80,7 @@
 | 无 SSH/SCP/SFTP/rsync-ssh/sshpass/paramiko/asyncssh 实际连接命令 | ✅ 通过；交付文件中出现的上述名称仅为禁止性条款文字，无执行命令 |
 | 无样例 / 占位 / mock / demo 业务数据 | ✅ 通过；相关词仅出现在真实性禁止条款中 |
 | 无真实台账记录 ID、表 ID、内部端点令牌 | ✅ 通过；未出现 recz*/tbl* 记录标识与鉴权头字段值 |
-| 未新建定时任务；既有循环 `18806994481666` 未改动 | ✅ 通过 |
+| 未新建定时任务；既有循环 `<internal-cron-id>` 未改动 | ✅ 通过 |
 | 等级声明与实测分离（预激活 / 未唤醒未表述为已闭环） | ✅ 通过 |
 | 对外通道口径：ModelScope、AtomGit、Gitee、GitHub、官网；Hugging Face、Kaggle 不纳入 | ✅ 通过 |
 | Linux 7.4 附录仅限已核实事实，未做全场景外推 | ✅ 通过 |

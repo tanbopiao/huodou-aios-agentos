@@ -14,10 +14,10 @@
 
 | 角色 | 绝对路径 |
 |---|---|
-| 算子事实源 seed（唯一台账来源） | `/home/user/Doubao/chats/38460135910755330/agentos-project/registry_seed/operators_27.json` |
-| 技术白皮书（背景参考） | `/home/user/Doubao/chats/38460135910755330/火斗云智AIOS-AgentOS-技术白皮书-V1.0.md` |
-| 算子规格手册（规格参考） | `/home/user/ZONGYUAN-ROOT/03_文档资产/知识库/OPERATOR-27-SPEC.md` |
-| 既有数据湖卡片样式参考（license 口径） | `/home/user/ZONGYUAN-ROOT/07_魔搭数据湖-PUBLIC-CORPUS/README.md` |
+| 算子事实源 seed（唯一台账来源） | `<local-workspace>/agentos-project/registry_seed/operators_27.json` |
+| 技术白皮书（背景参考） | `<local-workspace>/火斗云智AIOS-AgentOS-技术白皮书-V1.0.md` |
+| 算子规格手册（规格参考） | `<local-kernel-root>/03_文档资产/知识库/OPERATOR-27-SPEC.md` |
+| 既有数据湖卡片样式参考（license 口径） | `<local-kernel-root>/07_魔搭数据湖-PUBLIC-CORPUS/README.md` |
 
 ## 3. Seed 版本与派生口径
 

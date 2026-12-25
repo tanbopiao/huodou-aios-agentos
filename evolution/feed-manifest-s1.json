@@ -1,6 +1,6 @@
 {
   "schema": "AGENTOS-EVOLUTION-FEED-MANIFEST-S1-V1",
-  "generated_at": "2026-12-25T13:28:33+08:00",
+  "generated_at": "2026-12-25T14:45:41+08:00",
   "layer": "S1",
   "anchor": {
     "did": "DID-BR-000002",
@@ -15,14 +15,14 @@
     "append_only": true
   },
   "round_cap": 8,
-  "collected": 11,
-  "appended": 11,
-  "duplicates": 0,
+  "collected": 14,
+  "appended": 14,
+  "duplicates": 8,
   "skipped_sources": [],
   "archive_deferred": [
-    "/home/user/Doubao/chats/38453940861465858/trace-engine/progress.json",
-    "/home/user/Doubao/chats/38453940861465858/trace-engine/LOCK-TRACESYS-P1-V2-20261116.json",
-    "/home/user/ZONGYUAN-ROOT/03_文档资产/知识库/INDEX-MAIN.md"
+    "<local-workspace>/trace-engine/progress.json",
+    "<local-workspace>/trace-engine/LOCK-TRACESYS-P1-V2-20261116.json",
+    "<local-kernel-root>/03_文档资产/知识库/INDEX-MAIN.md"
   ],
   "dry_run": false
 }
