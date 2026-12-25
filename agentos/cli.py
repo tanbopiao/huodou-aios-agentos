@@ -252,6 +252,27 @@ def cmd_health(args: argparse.Namespace) -> int:
     return 0 if health["ok"] else 1
 
 
+def cmd_model_status(args: argparse.Namespace) -> int:
+    from .core.connectors.byom import BYOMModelAdapter
+
+    adapter = BYOMModelAdapter()
+    print(json.dumps(adapter.contract(), ensure_ascii=False, indent=2))
+    return 0
+
+
+def cmd_model_check(args: argparse.Namespace) -> int:
+    from .core.connectors.byom import BYOMModelAdapter
+
+    adapter = BYOMModelAdapter()
+    try:
+        result = adapter.check()
+    except Exception as exc:  # noqa: BLE001 - CLI 边界统一转 JSON 输出
+        print(json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False, indent=2))
+        return 1
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="agentos", description="火斗云智AIOS AgentOS 骨架 CLI")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -287,6 +308,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_iterate.add_argument("--state", help="轮次状态 JSON 路径；缺省使用仓库 roadmap/round-state.json")
     sub.add_parser("health", help="导出 JSON 健康状态")
     sub.add_parser("status", help="导出 JSON 状态（health 别名）")
+    p_model = sub.add_parser("model", help="自备模型（BYOM）可选插件")
+    p_model_sub = p_model.add_subparsers(dest="model_command", required=True)
+    p_model_sub.add_parser("status", help="插件契约与启用状态（离线，不触网）")
+    p_model_sub.add_parser("check", help="对你的模型端点做一次连通自检（显式触网）")
     return parser
 
 
@@ -308,6 +333,10 @@ def main(argv: Optional[list[str]] = None) -> int:
         return cmd_iterate(args)
     if args.command in ("health", "status"):
         return cmd_health(args)
+    if args.command == "model":
+        if args.model_command == "status":
+            return cmd_model_status(args)
+        return cmd_model_check(args)
     parser.print_help()
     return 2
 

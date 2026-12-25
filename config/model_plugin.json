@@ -1,0 +1,11 @@
+{
+  "model_plugin": {
+    "enabled": false,
+    "base_env": "AGENTOS_MODEL_BASE",
+    "model_env": "AGENTOS_MODEL_NAME",
+    "key_env": "AGENTOS_MODEL_KEY",
+    "timeout_seconds": 60.0,
+    "endpoint_ref": "",
+    "notes": "自备模型可选插件：默认关闭。启用时置 enabled=true，并在环境变量中填自己的 OpenAI 兼容端点与模型名；密钥只经环境变量，不写入任何配置文件。"
+  }
+}
