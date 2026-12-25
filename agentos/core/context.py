@@ -24,6 +24,7 @@ class Context:
     _results: List[OperatorResult] = field(default_factory=list, repr=False)
     # 降级记录：operator_id -> 缺失的上游产物 key
     _degradations: Dict[int, List[str]] = field(default_factory=dict, repr=False)
+    _runtime_state: Optional[Dict[str, Any]] = field(default=None, repr=False)
 
     # -- 输出存取 -----------------------------------------------------------
     def record_result(self, result: OperatorResult) -> None:
@@ -51,6 +52,9 @@ class Context:
     def record_missing_upstream(self, operator_id: int, missing: List[str]) -> None:
         self._degradations.setdefault(operator_id, []).extend(missing)
 
+    def record_runtime_state(self, state: Optional[Dict[str, Any]]) -> None:
+        self._runtime_state = copy.deepcopy(state) if state is not None else None
+
     # -- 产物 ---------------------------------------------------------------
     def add_artifact(self, artifact: Artifact) -> None:
         self._artifacts.append(artifact)
@@ -75,6 +79,10 @@ class Context:
         return list(self._results)
 
     @property
+    def artifacts(self) -> List[Artifact]:
+        return list(self._artifacts)
+
+    @property
     def degradations(self) -> Dict[int, List[str]]:
         return {k: list(v) for k, v in self._degradations.items()}
 
@@ -86,4 +94,5 @@ class Context:
             "artifacts_count": len(self._artifacts),
             "degradations": self.degradations,
             "degraded_operator_ids": self.degraded_operator_ids(),
+            "runtime_state": copy.deepcopy(self._runtime_state),
         }

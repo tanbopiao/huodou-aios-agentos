@@ -8,13 +8,15 @@
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional
+import json
+from typing import Any, Dict, List, Optional, Sequence
 
 from ..constants import LAYER_ORDER, VALID_MODES
 from .audit import AuditLog
 from .base import Operator, OperatorResult
 from .context import Context
 from .registry import Registry, get_registry
+from .runtime_gate import CompletionJudge, RuntimeBudget
 
 
 class PipelineConfigError(ValueError):
@@ -28,6 +30,7 @@ class Pipeline:
         audit: Optional[AuditLog] = None,
         mode: str = "light",
         config: Optional[Dict[str, Any]] = None,
+        budget: Optional[RuntimeBudget] = None,
     ) -> None:
         if mode not in VALID_MODES:
             raise PipelineConfigError(f"非法运行模式: {mode}（允许 {sorted(VALID_MODES)}）")
@@ -35,10 +38,19 @@ class Pipeline:
         self.audit = audit or AuditLog()
         self.mode = mode
         self.config = config or {}
+        self.budget = budget
         runtime = self.config.get("runtime", {}) if isinstance(self.config, dict) else {}
         if runtime.get("network_access") is True:
             raise PipelineConfigError(
                 "骨架离线口径：禁止在本地流水线配置中开启 network_access。"
+            )
+        if self.budget is not None:
+            self.audit.append(
+                subject="pipeline",
+                action="budget_init",
+                obj="runtime_budget",
+                result="active",
+                evidence=self.budget.status(),
             )
 
     def plan(self) -> List[Dict[str, Any]]:
@@ -77,8 +89,13 @@ class Pipeline:
         for layer in LAYER_ORDER:
             for meta in grouped.get(layer, []):
                 operator = self.registry.instantiate(meta.id)
-                self._execute(operator, context)
+                result = self._execute(operator, context)
+                if result.extra.get("budget_blocked") is True:
+                    break
+            if result.extra.get("budget_blocked") is True:
+                break
 
+        context.record_runtime_state(self.budget.status() if self.budget else None)
         self.audit.append(
             subject="pipeline",
             action="run",
@@ -89,6 +106,57 @@ class Pipeline:
         return context
 
     def _execute(self, operator: Operator, context: Context) -> OperatorResult:
+        if self.budget is not None:
+            timeout = self.budget.check_timeout()
+            if not timeout.allowed:
+                blocked = OperatorResult(
+                    operator_id=operator.id,
+                    code=operator.code,
+                    status=operator.status,
+                    outputs={},
+                    degraded=True,
+                    warnings=[f"运行时超时停止: {timeout.reason}"],
+                    blocking_reason=timeout.reason,
+                    extra={
+                        "budget_blocked": True,
+                        "budget_status": self.budget.status(),
+                    },
+                )
+                context.record_result(blocked)
+                self.audit.append(
+                    subject=f"op{operator.id:02d}",
+                    action="budget_stop",
+                    obj=operator.code,
+                    result=timeout.reason,
+                    evidence=self.budget.status(),
+                )
+                return blocked
+
+            reserved = self.budget.reserve_round()
+            if not reserved.allowed:
+                blocked = OperatorResult(
+                    operator_id=operator.id,
+                    code=operator.code,
+                    status=operator.status,
+                    outputs={},
+                    degraded=True,
+                    warnings=[f"运行时轮次预算停止: {reserved.reason}"],
+                    blocking_reason=reserved.reason,
+                    extra={
+                        "budget_blocked": True,
+                        "budget_status": self.budget.status(),
+                    },
+                )
+                context.record_result(blocked)
+                self.audit.append(
+                    subject=f"op{operator.id:02d}",
+                    action="budget_stop",
+                    obj=operator.code,
+                    result=reserved.reason,
+                    evidence=self.budget.status(),
+                )
+                return blocked
+
         # 上游产物完整性检查
         missing: List[str] = []
         for dep_id in operator.meta.depends_on:
@@ -128,6 +196,30 @@ class Pipeline:
             result.degraded = True
             result.add_warning(f"缺失上游产物: {', '.join(missing)}")
 
+        if self.budget is not None:
+            output_bytes = len(
+                json.dumps(
+                    result.outputs,
+                    ensure_ascii=False,
+                    sort_keys=True,
+                    default=str,
+                ).encode("utf-8")
+            )
+            output_verdict = self.budget.record_output(output_bytes)
+            if not output_verdict.allowed:
+                result.degraded = True
+                result.add_warning(f"输出预算停止: {output_verdict.reason}")
+                result.blocking_reason = output_verdict.reason
+                result.extra["budget_blocked"] = True
+                result.extra["budget_status"] = self.budget.status()
+                self.audit.append(
+                    subject=f"op{operator.id:02d}",
+                    action="budget_stop",
+                    obj=operator.code,
+                    result=output_verdict.reason,
+                    evidence=self.budget.status(),
+                )
+
         context.record_result(result)
         self.audit.append(
             subject=f"op{operator.id:02d}",
@@ -139,6 +231,34 @@ class Pipeline:
                 "degraded": result.degraded,
                 "warnings": result.warnings,
                 "evolution_state": result.evolution_state,
+                "budget_blocked": result.extra.get("budget_blocked", False),
             },
         )
         return result
+
+    def evaluate_completion(
+        self,
+        *,
+        artifacts: Sequence[Any],
+        evidence: Sequence[Any] | Dict[str, Any],
+        blockers: Sequence[str],
+        tests_green: bool,
+        config_valid: bool,
+        model_self_completed: bool = False,
+    ):
+        verdict = CompletionJudge().evaluate(
+            artifacts=artifacts,
+            evidence=evidence,
+            blockers=blockers,
+            tests_green=tests_green,
+            config_valid=config_valid,
+            model_self_completed=model_self_completed,
+        )
+        self.audit.append(
+            subject="pipeline",
+            action="completion",
+            obj="completion_judge",
+            result=verdict.state,
+            evidence=verdict.to_dict(),
+        )
+        return verdict

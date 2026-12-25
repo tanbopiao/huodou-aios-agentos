@@ -1,5 +1,7 @@
 """运行时预算闸门与完成判定器测试。"""
 
+import json
+
 from agentos.core.config import load_config
 from agentos.core.runtime_gate import (
     BudgetConfig,
@@ -109,3 +111,56 @@ def test_budget_config_reads_agentos_runtime_section():
     assert budget_config.timeout_seconds == 180.0
     assert budget_config.max_output_bytes == 65_536
     assert budget_config.max_artifact_bytes == 10_485_760
+
+
+def test_budget_state_round_trip_preserves_counters_and_stop_reason():
+    clock = _Clock()
+    budget = RuntimeBudget(
+        config=BudgetConfig(
+            max_rounds=4,
+            timeout_seconds=10.0,
+            max_output_bytes=100,
+            max_artifact_bytes=100,
+        ),
+        clock=clock,
+    )
+    clock.value = 2.0
+    assert budget.reserve_round().allowed is True
+    assert budget.record_artifact(40).allowed is True
+    snapshot = budget.to_dict()
+
+    restored = RuntimeBudget.from_dict(snapshot, clock=clock)
+    assert restored.restored is True
+    assert restored.rounds == budget.rounds
+    assert restored.artifact_bytes == budget.artifact_bytes
+    assert restored.stop_reason == budget.stop_reason
+    assert restored.status()["max_rounds"] == budget.config.max_rounds
+
+    clock.value = 12.0
+    assert restored.check_timeout().allowed is False
+    assert restored.stop_reason == "TIMEOUT"
+
+
+def test_budget_serialized_state_is_json_compatible():
+    budget = _budget()
+    snapshot = budget.to_dict()
+    encoded = json.dumps(snapshot, ensure_ascii=False, sort_keys=True)
+    decoded = json.loads(encoded)
+    assert decoded["rounds"] == 0
+    assert decoded["config"]["allowed_tools"] == ["tool_a"]
+
+
+def test_budget_state_round_trip_preserves_local_runtime_counts():
+    budget = _budget()
+    assert budget.reserve_round().allowed is True
+    assert budget.record_output(3).allowed is True
+
+    raw = budget.to_dict()
+    restored = RuntimeBudget.from_dict(raw)
+
+    assert restored.rounds == budget.rounds
+    assert restored.output_bytes == budget.output_bytes
+    assert restored.artifact_bytes == budget.artifact_bytes
+    assert restored.stopped == budget.stopped
+    assert restored.stop_reason == budget.stop_reason
+    assert restored.config.to_dict() == budget.config.to_dict()

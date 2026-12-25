@@ -1,6 +1,6 @@
 {
   "schema": "AIOS-BACKLOG-V1",
-  "generated_at": "2026-12-25T03:08:37+08:00",
+  "generated_at": "2026-12-25T12:19:01+08:00",
   "anchor": {
     "did": "DID-BR-000002",
     "node": "ZR-NODE-DC2E51C0",
@@ -33,7 +33,8 @@
     },
     "visibility": "private-mirror",
     "remote_push": true,
-    "note": "AtomGit 私有仓 main 已推送；仅作本地离线基线镜像，未授权公开化；回执 reviewed HEAD 与元数据校正提交分别留痕。"
+    "note": "AtomGit 私有仓 main 已推送；仅作本地离线基线镜像，未授权公开化；回执 reviewed HEAD 与元数据校正提交分别留痕。",
+    "commit": "5cf4455e2d0f4bc9735c56bf8fd1b8a41dc001c5"
   },
   "local_queue": [
     {
@@ -44,21 +45,19 @@
       "depends_on": [],
       "acceptance": "MD/HTML/台账数字与状态词对齐；凭据明文扫描；自检记录写入回执；偏差清零或如实标注。",
       "last_run": {
-        "at": "2026-12-25T09:01:36+08:00",
+        "at": "2026-12-25T12:19:01+08:00",
         "checked_files": [
           "进化规划/aios-backlog-20261224.json",
           "进化规划/aios-backlog-20261224.md",
           "agentos-standalone-repo/roadmap/aios-backlog-20261224.json",
           "agentos-standalone-repo/roadmap/aios-backlog-20261224.md",
+          "agentos-standalone-repo/tests/test_offline_e2e_sample.py",
           "agentos-standalone-repo/agentos/core/runtime_gate.py",
-          "agentos-standalone-repo/tests/test_runtime_gate.py",
-          "agentos-standalone-repo/config/agentos.json",
-          "agentos-standalone-repo/docs/DEPLOYMENT.md",
-          "agentos-standalone-repo/deploy/RUNBOOK.md"
+          "agentos-standalone-repo/config/agentos.json"
         ],
         "mismatches": [],
         "secret_pattern_hits": 0,
-        "note": "No plaintext real token in changed files; whitelist/tool and budget fields remain local offline configuration."
+        "note": "No plaintext real token in changed files; offline local sample uses synthetic fixtures."
       }
     },
     {
@@ -162,15 +161,19 @@
       ],
       "acceptance": "最大轮次、超时、输出/产物大小上限；完成与否由证据清单和运行时记录判定。",
       "last_run": {
-        "at": "2026-12-25T09:01:36+08:00",
-        "result": "LOCAL-PRIMITIVES-AND-TESTS-PASSED",
+        "at": "2026-12-25T12:19:52+08:00",
+        "result": "PIPELINE-BUDGET-WIRED; COMPLETION-VERDICT-AUDITED; STATE ROUNDTRIP TESTED; file-backed restore pending",
         "implemented": [
           "RuntimeBudget round/timeout/output/artifact/tool admission gates",
-          "CompletionJudge evidence-based completion verdict; model self-completed claim excluded"
+          "CompletionJudge evidence-based completion verdict; model self-completed claim excluded",
+          "Budget state to_dict/from_dict round-trip preserves local runtime counts in tests",
+          "Pipeline reserves a round per operator and stops on timeout or round exhaustion",
+          "Per-operator output byte budget is recorded; blocked reason enters result extra and audit",
+          "Completion verdict can be evaluated through Pipeline and appended to the audit log"
         ],
         "pending": [
-          "Pipeline instance wiring",
-          "Runtime budget state persistence and audit termination reason"
+          "File-backed runtime budget and context state persistence with restart restore",
+          "Persisted termination reason linked to audit height in the E2E evidence record"
         ]
       }
     },
@@ -178,12 +181,23 @@
       "id": "E2E-SAMPLE",
       "title": "离线端到端场景样例与 pytest",
       "priority": "P1-LOCAL",
-      "status": "QUEUED",
+      "status": "COMPLETED-LOCAL",
       "depends_on": [
         "E2-EVIDENCE-BINDING",
         "RUNTIME-GATES"
       ],
-      "acceptance": "一条离线链路跑通真值对账→决策评估→产物生成→证据归档，并纳入测试。"
+      "acceptance": "一条离线链路跑通真值对账→决策评估→产物生成→证据归档，并纳入测试。",
+      "last_run": {
+        "at": "2026-12-25T12:19:01+08:00",
+        "result": "OFFLINE-E2E-SAMPLE-TEST-PASSED",
+        "implemented": [
+          "Pipeline runs synthetic offline truth, decision and context snapshot inputs",
+          "Op01 truth classification and Op22 scored decision are extracted to an artifact payload",
+          "Canonical artifact hash and evidence record are persisted through LocalJsonStore",
+          "CompletionJudge approves only with artifact, persisted evidence, green tests, valid config and blocker list; model self-completed claim does not approve by itself"
+        ],
+        "test_file": "tests/test_offline_e2e_sample.py"
+      }
     },
     {
       "id": "REC-2-REC-3",

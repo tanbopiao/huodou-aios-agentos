@@ -35,6 +35,27 @@ class BudgetConfig:
             allowed_tools=tuple(str(tool) for tool in allowed),
         )
 
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "max_rounds": self.max_rounds,
+            "timeout_seconds": self.timeout_seconds,
+            "max_output_bytes": self.max_output_bytes,
+            "max_artifact_bytes": self.max_artifact_bytes,
+            "allowed_tools": list(self.allowed_tools),
+        }
+
+    @classmethod
+    def from_dict(cls, raw: Dict[str, Any]) -> "BudgetConfig":
+        return cls(
+            max_rounds=int(raw.get("max_rounds", cls.max_rounds)),
+            timeout_seconds=float(raw.get("timeout_seconds", cls.timeout_seconds)),
+            max_output_bytes=int(raw.get("max_output_bytes", cls.max_output_bytes)),
+            max_artifact_bytes=int(
+                raw.get("max_artifact_bytes", cls.max_artifact_bytes)
+            ),
+            allowed_tools=tuple(str(tool) for tool in raw.get("allowed_tools") or ()),
+        )
+
     def validate(self) -> None:
         if self.max_rounds <= 0:
             raise ValueError("max_rounds must be positive")
@@ -67,6 +88,7 @@ class RuntimeBudget:
         self.config.validate()
         self._clock = clock or time.monotonic
         self._started_at = self._clock()
+        self.restored = False
         self.rounds = 0
         self.output_bytes = 0
         self.artifact_bytes = 0
@@ -80,6 +102,35 @@ class RuntimeBudget:
     @property
     def elapsed_seconds(self) -> float:
         return max(0.0, self._clock() - self._started_at)
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "schema_version": 1,
+            "restored": self.restored,
+            "config": self.config.to_dict(),
+            "stopped": self.stopped,
+            "stop_reason": self.stop_reason,
+            "rounds": self.rounds,
+            "output_bytes": self.output_bytes,
+            "artifact_bytes": self.artifact_bytes,
+            "elapsed_seconds": round(self.elapsed_seconds, 6),
+        }
+
+    @classmethod
+    def from_dict(
+        cls, raw: Dict[str, Any], clock: Optional[Callable[[], float]] = None
+    ) -> "RuntimeBudget":
+        config = BudgetConfig.from_dict(raw.get("config") or {})
+        budget = cls(config=config, clock=clock)
+        elapsed = float(raw.get("elapsed_seconds", 0.0))
+        budget._started_at = budget._clock() - elapsed
+        budget.restored = True
+        budget.stopped = bool(raw.get("stopped", False))
+        budget.stop_reason = raw.get("stop_reason")
+        budget.rounds = int(raw.get("rounds", 0))
+        budget.output_bytes = int(raw.get("output_bytes", 0))
+        budget.artifact_bytes = int(raw.get("artifact_bytes", 0))
+        return budget
 
     def tool_verdict(self, tool: str) -> BudgetVerdict:
         if self.stopped:
@@ -130,6 +181,7 @@ class RuntimeBudget:
 
     def status(self) -> Dict[str, Any]:
         return {
+            "restored": self.restored,
             "stopped": self.stopped,
             "stop_reason": self.stop_reason,
             "rounds": self.rounds,
@@ -151,6 +203,14 @@ class CompletionVerdict:
     missing: Tuple[str, ...]
     blockers: Tuple[str, ...]
     reason: str
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "state": self.state,
+            "missing": list(self.missing),
+            "blockers": list(self.blockers),
+            "reason": self.reason,
+        }
 
 
 class CompletionJudge:

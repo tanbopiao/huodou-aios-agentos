@@ -15,7 +15,7 @@
 | P1-LOCAL | PROV-1-NEXT-BATCH | 下一小批已归档会话哈希与来源核验 | QUEUED | 有界小批；不补造来源或时间线 |
 | P1-LOCAL | TRU-3-LOCAL | 本地实体/别名/冲突巡检续跑 | QUEUED | 维持实体 27、别名 14、冲突 0；远端回填待授权 |
 | P1-LOCAL | RUNTIME-GATES | 运行时预算闸门与完成判定器 | IN-PROGRESS-LOCAL | 轮次、超时、输出大小上限；完成由证据清单判定 |
-| P1-LOCAL | E2E-SAMPLE | 离线端到端场景样例与 pytest | QUEUED | 真值→决策→产物→证据归档链路纳入测试 |
+| P1-LOCAL | E2E-SAMPLE | 离线端到端场景样例与 pytest | COMPLETED-LOCAL | 真值→决策→产物→证据归档链路纳入测试 |
 | P2-LOCAL | REC-2/REC-3 | 竞品与风险矩阵 | QUEUED | 仅用已核验公开材料；不补造定价或风险分值 |
 | P2-LOCAL | RECEIPT-VERIFY | 白皮书提炼版推送回执核验 | QUEUED | 以实际命令结果为准；未核验前不记为已发布 |
 
