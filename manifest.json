@@ -1,6 +1,6 @@
 {
   "schema": "AGENTOS-STANDALONE-REPO-MANIFEST-V1",
-  "generated_at": "2026-12-25T14:15:09+08:00",
+  "generated_at": "2026-12-25T14:36:52+08:00",
   "anchor": {
     "did": "DID-BR-000002",
     "node": "ZR-NODE-DC2E51C0",
@@ -521,8 +521,8 @@
     },
     {
       "path": "docs/LOCAL-DEPLOY-CHECKLIST.md",
-      "bytes": 5306,
-      "sha256": "72c7f0552cdc33b224eb6033e6bf0477c9bb9a9deb50831a2eb1f9731c34fc80"
+      "bytes": 5489,
+      "sha256": "2a4e9bb455fe55c02eeeced3e6064eb1021fd6da99e6b916b4fb3e8e73689847"
     },
     {
       "path": "docs/OPERATOR-CATALOG.md",
@@ -736,13 +736,13 @@
     },
     {
       "path": "roadmap/aios-backlog-20261224.json",
-      "bytes": 16768,
-      "sha256": "20b068e4c49535bf64738039733d0ba6536f2f7551097c3783c00efe98a8feea"
+      "bytes": 17982,
+      "sha256": "a924e5358de60ca095505746f983591d11a1cd107def9075911f69e8a483d23d"
     },
     {
       "path": "roadmap/aios-backlog-20261224.md",
-      "bytes": 5233,
-      "sha256": "0b25723adb84db4fb8005df22c588673404e686c0fa192f75c62152115cc321e"
+      "bytes": 5316,
+      "sha256": "934009156ad44765b57f95c0ff18c29c7680001eb0749eb12d02611bf0aa6f24"
     },
     {
       "path": "roadmap/evolution-direction-zr-20261225.md",
@@ -969,8 +969,5 @@
       "merge_converge": false
     }
   },
-  "repo_head": "779c480b9567b2d2de5124422f16a82a6b6f765d",
-  "test_command": "python3 -m pytest -q",
-  "test_returncode": 0,
-  "test_tail": "........................................................................ [ 43%]\n........................................................................ [ 86%]\n.......................                                                  [100%]\n"
+  "repo_head": "779c480b9567b2d2de5124422f16a82a6b6f765d"
 }

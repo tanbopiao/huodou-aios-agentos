@@ -98,17 +98,41 @@
       "id": "AIOS-2",
       "title": "本地部署清单深化",
       "priority": "P1-LOCAL",
-      "status": "IN-PROGRESS-LOCAL",
+      "status": "COMPLETED-LOCAL",
       "depends_on": [
         "AIOS-5"
       ],
       "acceptance": "覆盖依赖、路径、权限、隔离、备份回滚四类形态；不含远端部署动作。",
       "last_run": {
-        "at": "2026-12-25T09:01:36+08:00",
-        "result": "DEPLOYMENT-RUNTIME-BUDGET-SECTION-ADDED",
-        "pending": [
-          "Remaining deployment checklist field-by-field validation against operator contracts"
-        ]
+        "at": "2026-12-25T14:36:27+08:00",
+        "result": "CHECKLIST-FIELD-VALIDATED-LOCAL",
+        "acceptance": "覆盖依赖、路径、权限、隔离、备份回滚四类形态；不含远端部署动作。",
+        "validated": {
+          "referenced_files": [
+            "deploy/RUNBOOK.md",
+            "deploy/systemd/agentos.service",
+            "deploy/docker-compose.yml",
+            "requirements-dev.txt",
+            "docs/DEPLOYMENT.md"
+          ],
+          "cli_subcommands": "registry/validate/run/meta-loop/health/status",
+          "health_offline_fields": "release.offline / release.network_access / release.production_ready",
+          "audit_height_field": "audit.chain_height",
+          "python": ">=3.10",
+          "runtime_deps": "standard library only; dev: pytest>=7.0, jsonschema>=4.0"
+        },
+        "fixes_applied": [
+          "上位文档路径补 docs/ 前缀（DEPLOYMENT.md -> docs/DEPLOYMENT.md）",
+          "健康离线口径字段标注位于 release 子对象",
+          "测试基线更新为 167 passed",
+          "备份快照范围对齐 RUNBOOK §1.5/§6（config data registry_seed dataset receipts deploy docs）",
+          "CLI 子命令补 meta-loop；审计高度字段更正为 audit.chain_height"
+        ],
+        "pending": [],
+        "test_baseline": "167 passed",
+        "validate_ok": true,
+        "operator_count": 27,
+        "health_ok": true
       }
     },
     {
@@ -385,8 +409,8 @@
     "schedule": "0 */3 * * *",
     "timezone": "Asia/Shanghai",
     "new_cron_created": false,
-    "current_round": "R3",
-    "current_task": "B2 本地部署清单深化",
+    "current_round": "R5",
+    "current_task": "B4 干净环境 wheel 安装冒烟",
     "rounds": [
       {
         "round": "R1",
@@ -406,7 +430,7 @@
         "round": "R3",
         "wave": "B2",
         "title": "本地部署清单深化",
-        "status": "QUEUED",
+        "status": "COMPLETED-LOCAL",
         "linked_task": "AIOS-2"
       },
       {

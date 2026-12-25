@@ -12,7 +12,7 @@
 |---|---|---|---|---|
 | R1 | A4 | E2E 证据绑定收口 | COMPLETED-LOCAL | E2E-SAMPLE / E2-EVIDENCE-BINDING |
 | R2 | B1 | 算子台账与注册表 parity | COMPLETED-LOCAL | AIOS-4 |
-| R3 | B2 | 本地部署清单深化 | QUEUED | AIOS-2 |
+| R3 | B2 | 本地部署清单深化 | COMPLETED-LOCAL | AIOS-2 |
 | R4 | B3 | 文档一致性自检 | COMPLETED-LOCAL | AIOS-5 |
 | R5 | B4 | 干净环境 wheel 安装冒烟 | QUEUED | 打包基线增强 |
 | R6 | C1 | 降级与异常路径加固 | QUEUED | RUNTIME-GATES / AIOS-4 |
@@ -21,7 +21,7 @@
 | R9 | C4 | 离线合成场景扩充 | QUEUED | E2E-SAMPLE |
 | R10 | C5 | 交付物元数据治理 | QUEUED | AIOS-3 / AIOS-5 |
 
-当前轮次：**R3 / B2 本地部署清单深化**；R1、R2、R4 已于 2026-12-25 完成验收（pytest 167 项全绿、validate/health ok、27 算子 parity 一致、文档偏差清零），R3 验收通过后按 R5 → R10 顺序推进。
+当前轮次：**R5 / B4 干净环境 wheel 安装冒烟**；R1、R2、R3、R4 已于 2026-12-25 完成验收（pytest 167 项全绿、validate/health ok、27 算子 parity 一致、清单逐字段核验、文档偏差清零），后续按 R5 → R10 顺序推进。
 
 ## 一、本地可推进队列
 
@@ -29,7 +29,7 @@
 |---|---|---|---|---|
 | P0-LOCAL | AIOS-5 | 文档一致性自检 | COMPLETED-LOCAL | MD/HTML/台账数字与状态词对齐；凭据明文扫描；偏差清零或如实标注 |
 | P0-LOCAL | E2-EVIDENCE-BINDING | 证据包绑定：测试哈希、前版快照、归档候选一一关联 | COMPLETED-LOCAL | 结论可回溯到输入快照、算子版本、产物哈希、审计事件号 |
-| P1-LOCAL | AIOS-2 | 本地部署清单深化 | IN-PROGRESS-LOCAL | 依赖、路径、权限、隔离、备份回滚；不含远端部署动作 |
+| P1-LOCAL | AIOS-2 | 本地部署清单深化 | COMPLETED-LOCAL | 依赖、路径、权限、隔离、备份回滚；不含远端部署动作；逐字段核验与 RUNBOOK/CLI/健康结构对齐 |
 | P1-LOCAL | AIOS-4 | 算子台账与 CTE 现状标注收尾 | COMPLETED-LOCAL | 27 模块状态、依赖、预激活/挂起边界与注册表 parity |
 | P1-LOCAL | AIOS-17 | 外部不可信文本注入守卫（伪思考/间接注入预检） | COMPLETED-LOCAL | 六类特征命中降级 evidence_only，正常文本不误伤；纯函数只读，不新增算子编号 |
 | P1-LOCAL | PROV-1-NEXT-BATCH | 下一小批已归档会话哈希与来源核验 | QUEUED | 有界小批；不补造来源或时间线 |

@@ -2,7 +2,7 @@
 
 > 确权：DID-BR-000002 ｜ ZR-NODE-DC2E51C0 ｜ Ω₀⊂⊙∞⊂Ω ｜ 火斗云智AIOS AgentOS
 > 范围：**仅本地 / 单机自托管**。不含远端部署、不含 SSH 流程、不含制品仓库推送、不含生产库或向量库接入。
-> 上位文档：`DEPLOYMENT.md`（形态选型）、`deploy/RUNBOOK.md`（运行手册）、`deploy/systemd/agentos.service`（单元示例）。
+> 上位文档：`docs/DEPLOYMENT.md`（形态选型）、`deploy/RUNBOOK.md`（运行手册）、`deploy/systemd/agentos.service`（单元示例）。
 
 ## 1. 目录与权限基线
 
@@ -42,18 +42,18 @@ pip install --no-index --find-links wheels/ pytest jsonschema
 PYTHONPATH=. python -m agentos.cli health
 ```
 
-验收：`agentos --help` 或 `PYTHONPATH=. python -m agentos.cli --help` 正常输出子命令 `registry/validate/run/health/status`。
+验收：`agentos --help` 或 `PYTHONPATH=. python -m agentos.cli --help` 正常输出子命令 `registry/validate/run/meta-loop/health/status`。
 
 ## 3. 部署前四项核验
 
 ```bash
-python3 -m pytest -q                                   # 1) 测试全绿（基线：129 passed）
+python3 -m pytest -q                                   # 1) 测试全绿（基线：167 passed）
 PYTHONPATH=. python -m agentos.cli validate            # 2) 拓扑校验 ok=true
-PYTHONPATH=. python -m agentos.cli health | tail -20    # 3) 健康 ok=true / offline=true / network_access=false / production_ready=false
+PYTHONPATH=. python -m agentos.cli health | tail -20    # 3) 健康 ok=true；离线口径见 release.offline / release.network_access / release.production_ready
 PYTHONPATH=. python -m agentos.cli run 2>&1 | tail -5    # 4) 合成夹具跑通（可选）
 ```
 
-口径硬约束：`offline=true`、`network_access=false`、`production_ready=false` 三个字段**不得**被改写成 true 来"美化"状态；只有完成授权项（生产库、RBAC、RAG、监控、HA）后另行评审才改。
+口径硬约束：`release.offline=true`、`release.network_access=false`、`release.production_ready=false` 三个字段**不得**被改写成 true 来"美化"状态；只有完成授权项（生产库、RBAC、RAG、监控、HA）后另行评审才改。
 
 ## 4. systemd 托管（裸机 / 虚拟机）
 
@@ -82,10 +82,10 @@ docker compose -f deploy/docker-compose.yml ps
 
 | 动作 | 命令 | 校验 |
 |---|---|---|
-| 变更前快照 | `tar czf /backup/agentos-$(date +%Y%m%dT%H%M).tgz config data receipts` | `tar tzf` 可列出清单 |
+| 变更前快照 | `tar czf /backup/agentos-$(date +%Y%m%dT%H%M).tgz config data registry_seed dataset receipts deploy docs`（工程源码由 git 版本跟踪；备份范围与 RUNBOOK §1.5/§6 对齐） | `tar tzf` 可列出清单 |
 | 快照指纹 | `sha256sum /backup/agentos-*.tgz > /backup/agentos.sha256` | 回滚前 `sha256sum -c` |
 | 代码回滚 | `git -C <ROOT> reset --hard <上一版 commit>` | `git log --oneline -1` 对齐 |
-| 数据回滚 | 停服 → 解包覆盖 `data/` → 起服 | `health` 的 `audit.height` 不回退（审计只追加） |
+| 数据回滚 | 停服 → 解包覆盖 `data/` → 起服 | `health` 的 `audit.chain_height` 不回退（审计只追加） |
 | 回滚失败 | 保持停服，保留现场 `data/` 与 `journalctl` 输出 | 不伪造连续性，按回执如实登记 |
 
 ## 7. 禁止项（本地轮次硬边界）
