@@ -27,6 +27,7 @@
 | `receipts/` | 工程与白皮书交付回执 |
 | `roadmap/` | 进化路线台账、AIOS 待办队列（JSON + Markdown） |
 | `evolution/` | 进化养料层：候选主账、去重索引、拒绝台账、养料清单 |
+| `products/` | 产品线成果归档：`products/zrcode/`（OpenCode 改造线：访客门禁、多端接入配置包、实施记录） |
 | `tools/feed_s0_collect.py` | S0 本地运行证据采集器（离线、只追加、默认每轮 12 条） |
 | `tools/refresh_manifest.py` | 就地刷新 `manifest.json` 文件清单与指纹（可 `--check` 校验漂移） |
 | `tools/build_local_repo.py` | 历史整仓快照构建器（依赖旧工程目录，日常不再使用） |

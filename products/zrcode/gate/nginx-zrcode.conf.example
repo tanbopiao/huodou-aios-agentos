@@ -1,0 +1,109 @@
+# zrcode.huodouai.com - zrcode 应用（127.0.0.1:8002）独立站点
+# 2026-11-17 证书修复：独立 server block + 独立证书
+# 20261210 ratelimit: 访客窗口防刷（每IP 10r/s 突发20，并发10）
+# 20261211 修复：/api/config /api/project 由 403 封堵改为 8010 脱敏代理
+#   （原封堵导致前端启动健康检查报 403、页面不可用；脱敏代理剥离密钥与内部路径）
+#   限流收窄到 /api/ 接口面，静态资产不限流（原配置首屏资源并发触发 503）
+# 20261225 gate: 访客 AI 挑战门禁（宗源选方案A）——本机 nginx 未编译 auth_request 模块，
+#   改用 access_by_lua 调 /_gate_check（代理 8015 门禁服务），未持有效凭证 302 到 /gate 挑战页；
+#   llms.txt/robots.txt 保持公开
+limit_req_zone $binary_remote_addr zone=zrcode_req:10m rate=10r/s;
+limit_conn_zone $binary_remote_addr zone=zrcode_conn:10m;
+
+server {
+    listen 80;
+    server_name zrcode.huodouai.com;
+
+    location ^~ /.well-known/acme-challenge/ {
+        root /www/wwwroot/huodouai.com;
+    }
+    location / {
+        return 301 https://zrcode.huodouai.com$request_uri;
+    }
+}
+
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name zrcode.huodouai.com;
+
+    ssl_certificate     /root/.acme.sh/zrcode.huodouai.com_ecc/fullchain.cer;
+    ssl_certificate_key /root/.acme.sh/zrcode.huodouai.com_ecc/zrcode.huodouai.com.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers HIGH:!aNULL:!MD5;
+    ssl_prefer_server_ciphers on;
+
+    client_max_body_size 50m;
+
+    # 20261225 gate: 门禁校验子请求
+    location = /_gate_check {
+        internal;
+        proxy_pass http://127.0.0.1:8015/check;
+        proxy_pass_request_body off;
+        proxy_set_header Content-Length "";
+        proxy_set_header Cookie $http_cookie;
+    }
+
+    # 20261225 gate: 挑战页（免门禁）
+    location /gate {
+        proxy_pass http://127.0.0.1:8015;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+
+    # 脱敏代理：config/project 响应剥离密钥与内部路径（P0 改为此方案）
+    location ~ ^/api/(config|project) {
+        access_by_lua_file /opt/zrcode-gate/gate_check.lua;
+        limit_req zone=zrcode_req burst=20 nodelay;
+        limit_conn zrcode_conn 10;
+        proxy_pass http://127.0.0.1:8010;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_read_timeout 300s;
+        proxy_send_timeout 300s;
+    }
+
+    # API 限流（防刷仅限接口面）
+    location /api/ {
+        access_by_lua_file /opt/zrcode-gate/gate_check.lua;
+        limit_req zone=zrcode_req burst=20 nodelay;
+        limit_conn zrcode_conn 10;
+        proxy_pass http://127.0.0.1:8002;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_read_timeout 300s;
+        proxy_send_timeout 300s;
+    }
+
+    # GEO 入口：llms.txt / robots.txt 精确匹配，保持公开（20261219；20261225 gate 不拦）
+    location = /llms.txt {
+        alias /www/wwwroot/zrcode-site/llms.txt;
+        default_type text/plain;
+        add_header Cache-Control "public, max-age=600";
+    }
+    location = /robots.txt {
+        alias /www/wwwroot/zrcode-site/robots.txt;
+        default_type text/plain;
+        add_header Cache-Control "public, max-age=600";
+    }
+
+    # 页面与静态资产：不限流，避免首屏资源被 503
+    location / {
+        access_by_lua_file /opt/zrcode-gate/gate_check.lua;
+        proxy_pass http://127.0.0.1:8002;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_read_timeout 300s;
+        proxy_send_timeout 300s;
+    }
+}

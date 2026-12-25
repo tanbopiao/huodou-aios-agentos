@@ -1,6 +1,6 @@
 {
   "schema": "AGENTOS-STANDALONE-REPO-MANIFEST-V1",
-  "generated_at": "2026-12-25T18:26:30+08:00",
+  "generated_at": "2026-12-25T18:44:05+08:00",
   "anchor": {
     "did": "DID-BR-000002",
     "node": "ZR-NODE-DC2E51C0",
@@ -37,7 +37,7 @@
     "remote_public_publish": false
   },
   "self_excluded": true,
-  "file_count": 191,
+  "file_count": 204,
   "files": [
     {
       "path": ".gitignore",
@@ -56,8 +56,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 5054,
-      "sha256": "7fe2b06c014a84b1980165acde4adb3d8b5444c0ca130f01b8a853a7ca04c170"
+      "bytes": 5193,
+      "sha256": "473a591dfc1b08e509fac3bdfb1c4c5030082348395b21f7eb5263edb48f94b3"
     },
     {
       "path": "agentos/__init__.py",
@@ -581,8 +581,8 @@
     },
     {
       "path": "evolution/candidates.s1.jsonl",
-      "bytes": 16063,
-      "sha256": "ea7b77b4126874804d8883e6878853698141a7f91e7cdbf21823d075625325ab"
+      "bytes": 13542,
+      "sha256": "650d07c81ea44bdb3c052ace7b29469e627ac226cf5743fa2245119720526e13"
     },
     {
       "path": "evolution/dedup.index.json",
@@ -591,13 +591,13 @@
     },
     {
       "path": "evolution/dedup.index.s1.json",
-      "bytes": 1513,
-      "sha256": "c3b5f3f14197ab7c3e5ada20d92e2690b7a7a10be06843a319922e6740ebb6d0"
+      "bytes": 1325,
+      "sha256": "7a1b3e4046685b3c5a7a4b2c861969f5e5875eb14e2ed00804fd6b3f885f5ed1"
     },
     {
       "path": "evolution/feed-manifest-s1.json",
       "bytes": 724,
-      "sha256": "106a1080e4457d325c6baf671bdb03559199f1ed01a545b2947d356bd0c2b6c6"
+      "sha256": "dfe52d6c8eedd4f0f5c464361e1e44d102d469ee2f44032c576e5d0c9e981e20"
     },
     {
       "path": "evolution/feed-manifest.json",
@@ -613,6 +613,71 @@
       "path": "examples/run_pipeline.py",
       "bytes": 2427,
       "sha256": "7db2a4f17e8c2de28fd2b1977e52d51d187a3bbd6aac662581f839d917dbae80"
+    },
+    {
+      "path": "huodou_aios_agentos.egg-info/PKG-INFO",
+      "bytes": 22096,
+      "sha256": "d48e7ae46cb4697f3c1c40bf66d86e8cbaf5b9123944147905649af1f217011f"
+    },
+    {
+      "path": "huodou_aios_agentos.egg-info/SOURCES.txt",
+      "bytes": 4039,
+      "sha256": "6dd02190c5685378f79e501252d51e9ae59222827ee70283082f50a15e93b170"
+    },
+    {
+      "path": "huodou_aios_agentos.egg-info/dependency_links.txt",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "huodou_aios_agentos.egg-info/entry_points.txt",
+      "bytes": 45,
+      "sha256": "ddea84555f6febdbfa9d583ee0eab8e0573a173e33e815b56adfed66cf226354"
+    },
+    {
+      "path": "huodou_aios_agentos.egg-info/requires.txt",
+      "bytes": 35,
+      "sha256": "25f89fb7a329c95249e06c42b61fc47884d234385c86dcd1c400f62b1743ebcb"
+    },
+    {
+      "path": "huodou_aios_agentos.egg-info/top_level.txt",
+      "bytes": 8,
+      "sha256": "dff129715587dca2558bb19d698398da478260d95b596275fc457fcc263705ee"
+    },
+    {
+      "path": "products/zrcode/README.md",
+      "bytes": 3655,
+      "sha256": "bdf863b13d5d2a689ab89016397f8631c89bd259d60522f8090f6db61c4fa7fe"
+    },
+    {
+      "path": "products/zrcode/clients/README.md",
+      "bytes": 2646,
+      "sha256": "edc59a7bfb821c3248d7c1c6587d848bfcca85d83e5162d33388ab76b6d6f213"
+    },
+    {
+      "path": "products/zrcode/gate/gate.py",
+      "bytes": 5535,
+      "sha256": "d742d49e7293cd9b5fb42cc2c8775e1c77948e82fcbcac952007aeed08807814"
+    },
+    {
+      "path": "products/zrcode/gate/gate_check.lua",
+      "bytes": 796,
+      "sha256": "86a5904a1d29602c3efe3e55899d568ffc1a6a182ad9e20167f8e4a8203e65dc"
+    },
+    {
+      "path": "products/zrcode/gate/nginx-zrcode.conf.example",
+      "bytes": 4189,
+      "sha256": "fe6453cf0dbf5eec0f015d714438aea10d2c0ec8df88313092c4a6382d08d958"
+    },
+    {
+      "path": "products/zrcode/gate/systemd-zrcode-gate.service",
+      "bytes": 192,
+      "sha256": "357147d67a68c745e15c0450d5ec22c9004f4f7db81b63026219b174eda10d71"
+    },
+    {
+      "path": "products/zrcode/records/2026-12-25-gate-implementation.md",
+      "bytes": 2400,
+      "sha256": "be7a6da617f0eabffd20fe30c97d543182a2510fe37d505c914c5e38ba58fbe2"
     },
     {
       "path": "pyproject.toml",
