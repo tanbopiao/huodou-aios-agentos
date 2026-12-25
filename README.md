@@ -25,7 +25,10 @@
 | `registry_seed/` | 27 算子种子台账 |
 | `receipts/` | 工程与白皮书交付回执 |
 | `roadmap/` | 进化路线台账、AIOS 待办队列（JSON + Markdown） |
-| `tools/build_local_repo.py` | 本地快照重建脚本；不执行远端写操作 |
+| `evolution/` | 进化养料层：候选主账、去重索引、拒绝台账、养料清单 |
+| `tools/feed_s0_collect.py` | S0 本地运行证据采集器（离线、只追加、默认每轮 12 条） |
+| `tools/refresh_manifest.py` | 就地刷新 `manifest.json` 文件清单与指纹（可 `--check` 校验漂移） |
+| `tools/build_local_repo.py` | 历史整仓快照构建器（依赖旧工程目录，日常不再使用） |
 | `manifest.json` | 文件清单、字节数、SHA-256 与测试基线 |
 
 ## 本地命令
@@ -34,8 +37,11 @@
 # 测试
 python3 -m pytest -q
 
-# 重建本地快照（复制最新工程文件并刷新 manifest）
-python3 tools/build_local_repo.py
+# 采集 S0 养料（离线，只追加；--dry-run 只看不写）
+python3 tools/feed_s0_collect.py --cap 12 --json
+
+# 刷新 manifest 清单与指纹（--check 只校验漂移）
+python3 tools/refresh_manifest.py --with-tests
 ```
 
 ## 待办优先级

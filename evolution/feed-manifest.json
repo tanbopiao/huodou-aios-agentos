@@ -1,0 +1,93 @@
+{
+  "schema": "AGENTOS-EVOLUTION-FEED-MANIFEST-V1",
+  "generated_at": "2026-12-25T12:56:41+08:00",
+  "anchor": {
+    "did": "DID-BR-000002",
+    "node": "ZR-NODE-DC2E51C0",
+    "axiom": "Ω₀⊂⊙∞⊂Ω",
+    "brand": "火斗云智AIOS"
+  },
+  "boundary": {
+    "no_network": true,
+    "paid_api": false,
+    "credentials_in_repo": false,
+    "remote_write": false,
+    "append_only": true,
+    "merge_converge": false
+  },
+  "plan_ref": "roadmap/evolution-feed-plan-20261225.md",
+  "round_budget": {
+    "default_cap": 12,
+    "network_requests": 0
+  },
+  "layers_declared": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5"
+  ],
+  "layer_counts": {
+    "S0": 4
+  },
+  "status_counts": {
+    "needs_review": 4
+  },
+  "confidence_counts": {
+    "high": 4
+  },
+  "category_counts": {
+    "engineering_practice": 1,
+    "risk_constraint": 2,
+    "runtime_evidence": 1
+  },
+  "source_type_counts": {
+    "local_repo": 3,
+    "local_runtime": 1
+  },
+  "candidates": 4,
+  "rejected": 4,
+  "files": {
+    "draft": {
+      "path": "candidates.draft.jsonl",
+      "exists": true,
+      "lines": 4,
+      "bytes": 3847,
+      "sha256": "337560f055255bb54bc0a6c456e72c7f2878625109bc2e9f3fa9074e1fcdd157"
+    },
+    "reject_ledger": {
+      "path": "reject-ledger.jsonl",
+      "exists": true,
+      "lines": 4,
+      "bytes": 3045,
+      "sha256": "b7858f6820ec88a250ea6e0b99d230ede94aa30175b58d4e258795086bf01683"
+    },
+    "dedup_index": {
+      "path": "dedup.index.json",
+      "exists": true,
+      "lines": 6,
+      "bytes": 387,
+      "sha256": "d8bb2f1d05c7dfbe49f9e9ecdc1f9ed30cfdf736a24a83aba829d76530faec5e"
+    }
+  },
+  "last_run": {
+    "at": "2026-12-25T12:56:41+08:00",
+    "collected": 4,
+    "added": 4,
+    "skipped": 0,
+    "cap": 12,
+    "dry_run": false,
+    "skip_reasons": {},
+    "sources": [
+      "git:b525cd9e5305",
+      "registry_seed/operators_27.json"
+    ]
+  },
+  "skipped_reasons": [],
+  "notes": [
+    "候选默认 needs_review；进入 queued 需真值对账、外部锚定与规则校验。",
+    "reject-ledger 只追加，拒绝原因保留边界，不删除。",
+    "本层不产生外部指标；无增量时记录 skipped，不虚构条数。"
+  ]
+}

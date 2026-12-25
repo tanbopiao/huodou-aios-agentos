@@ -1,0 +1,77 @@
+{
+  "receipt_id": "AIOS-FEED-LAYER-RECEIPT-20261225",
+  "schema": "AGENTOS-RECEIPT-V1",
+  "at": "2026-12-25T13:25:00+08:00",
+  "anchor": {
+    "did": "DID-BR-000002",
+    "node": "ZR-NODE-DC2E51C0",
+    "axiom": "Ω₀⊂⊙∞⊂Ω",
+    "brand": "火斗云智AIOS"
+  },
+  "repo": {
+    "provider": "atomgit",
+    "owner": "zongyuangen",
+    "repo": "huodou-aios-agentos",
+    "branch": "main"
+  },
+  "scope": [
+    "evolution feed layer",
+    "S0 collector",
+    "manifest refresh",
+    "contract tests",
+    "roadmap write-back"
+  ],
+  "deliverables": {
+    "feed_files": [
+      "evolution/README.md",
+      "evolution/candidates.draft.jsonl",
+      "evolution/dedup.index.json",
+      "evolution/reject-ledger.jsonl",
+      "evolution/feed-manifest.json"
+    ],
+    "tools": [
+      "tools/feed_s0_collect.py",
+      "tools/refresh_manifest.py",
+      "tools/build_local_repo.py"
+    ],
+    "tests": [
+      "tests/test_feed_layer.py"
+    ],
+    "docs": [
+      "roadmap/evolution-feed-plan-20261225.md",
+      "README.md"
+    ]
+  },
+  "verification": {
+    "pytest_total": 123,
+    "pytest_failed": 0,
+    "validate_ok": true,
+    "health_ok": true,
+    "offline": true,
+    "network_access": false,
+    "production_ready": false,
+    "operators": 27,
+    "layers": 10,
+    "feed_collected": 4,
+    "feed_added": 4,
+    "feed_skipped": 0,
+    "feed_rejected": 4,
+    "feed_cap": 12,
+    "dedup": "sha256(source_type|source_ref|statement)"
+  },
+  "boundary": {
+    "network_requests": 0,
+    "paid_api": false,
+    "new_scheduled_task": false,
+    "credentials_in_repo": false,
+    "converge_merge": false,
+    "remote_write": true
+  },
+  "next": [
+    "R1/A4 E2E 证据绑定收口",
+    "接入 --pytest-report 通道",
+    "S1 授权后接共享大脑候选",
+    "每提交后 refresh_manifest 重锚 repo_head"
+  ],
+  "note": "养料层只产候选不产结论；不虚构外部指标。"
+}

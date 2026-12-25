@@ -134,13 +134,22 @@
 - **Wave C 韧性与证据链**：消费降级、异常隔离、审计回放、快照恢复、冲突边界案例。
 - **Wave D 授权后集成**：连接器、生产库、RBAC、RAG、监控、HA 的参考资料先形成契约草案；授权到位后再实现。
 
-## 七、落地候选步骤
+## 七、落地步骤与状态（2026-12-25 13:20 更新）
 
-1. 在本地 feed 目录建立 `evolution/candidates.draft.jsonl`、`feed-manifest.json` 和拒绝原因台账；沿用现有种子层哈希与去重口径。
-2. 为 S0 养料编写小批采集器：读取 pytest 结果、审计 JSONL、git 提交和上下文快照，输出结构化候选；不触网。
-3. 将候选映射到 backlog 任务；被采用候选必须回写消费提交、测试结果和审计事件。
-4. S2 公开参考只采集官方文档、源码仓库和标准页面；搜索结果先存草稿，复核版本、许可证和适用条件后再提升置信度。
-5. 每轮报告记录采集条数、入库条数、拒绝条数、挂起条数、缓存命中率和未采集原因；不虚构外部指标。
+| 步骤 | 内容 | 状态 | 证据 |
+|---|---|---|---|
+| 1 | 建立 `evolution/` 四件套：`candidates.draft.jsonl`、`dedup.index.json`、`reject-ledger.jsonl`、`feed-manifest.json` | ✅ 已落地 | `evolution/README.md`、4 条候选 / 4 条拒绝记录 |
+| 2 | 编写 S0 采集器：读注册表、git、审计 JSONL、运行时快照、可选 pytest 报告；不触网 | ✅ 已落地 | `tools/feed_s0_collect.py`（`--dry-run/--cap/--manifest-only`） |
+| 3 | 候选映射 backlog 并回写 `consumed_by` | ⏳ 待每轮消费时执行 | 采集器只留空 `consumed_by`，由补齐轮次回写 |
+| 4 | S2 公开参考定向复核后提升置信度 | 📌 保持挂起（本轮未触网） | 拒绝台账已列无来源断言/付费结果边界 |
+| 5 | 每轮报告采集/入库/拒绝/挂起条数与未采集原因 | ✅ 已落地 | `feed-manifest.json` 的 `last_run` + `skipped_reasons` |
+
+实现口径补充：
+
+- 去重键 `sha256(source_type|source_ref|statement)`；同日重跑不重号（`EVOL-FEED-<YYYYMMDD>-<NNN>`）。
+- 每轮默认上限 12 条，超限记 `round_cap_reached` 保留来源待下轮。
+- 清单不收录 `manifest.json` 自身（`self_excluded=true`），避免自引用哈希不收敛。
+- 历史快照构建器 `tools/build_local_repo.py` 依赖旧工程目录（已不存在），日常刷新改用 `tools/refresh_manifest.py`。
 
 ## 八、当前结论
 

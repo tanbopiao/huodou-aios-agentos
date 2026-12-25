@@ -42,6 +42,15 @@ def sha256_file(path: Path) -> str:
 
 
 def main() -> int:
+    if not PROJ.exists():
+        # 旧工程工作区已不存在：本脚本只作历史重建留档，日常刷新改用 refresh_manifest.py
+        print(json.dumps({
+            "ok": False,
+            "reason": "legacy_workspace_absent",
+            "missing": str(PROJ),
+            "hint": "python3 tools/refresh_manifest.py --with-tests",
+        }, ensure_ascii=False, indent=2))
+        return 2
     preserved = {".git", "tools", "README.md", "manifest.json", ".gitignore"}
     if REPO.exists():
         # Preserve .git, tools and hand-written repo metadata on rebuild.
