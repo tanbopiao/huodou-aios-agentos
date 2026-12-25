@@ -16,10 +16,13 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, Optional
 
+import hashlib
+
 from .core.audit import AuditLog
 from .core.health import export_health
 from .core.pipeline import Pipeline
 from .core.registry import Registry, get_registry
+from .core.runtime_gate import BudgetConfig, CompletionJudge, RuntimeBudget
 
 # 导入算子实现并注册（副作用：填充 registry._classes）
 from . import operators  # noqa: F401
@@ -103,9 +106,66 @@ def _synthetic_inputs() -> Dict[str, Any]:
     }
 
 
+def _artifact_digest(artifact) -> str:
+    """产物规范化哈希：payload 按键排序序列化后取 sha256。
+
+    约定：产物哈希是"证据绑定"的锚点，必须可复算、与机器相关因素无关
+    （不含时间戳、内存地址、随机序），否则下游无法独立复核。
+    """
+    payload = json.dumps(
+        artifact.payload, ensure_ascii=False, sort_keys=True, default=str
+    )
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _evidence_block(context, audit, budget, tests_green: bool) -> dict:
+    """R1 · E2E 证据绑定：产物哈希 / 来源算子 / 审计事件数 / 预算状态 / 阻塞清单。
+
+    与 CompletionJudge 共用同一份证据，避免"报告说完成、判定说未完成"的双口径。
+    """
+    artifacts = [
+        {
+            "key": a.key,
+            "producer_id": a.producer_id,
+            "schema_name": a.schema_name,
+            "sha256": _artifact_digest(a),
+        }
+        for a in context.artifacts
+    ]
+    blockers = sorted(str(k) for k in (context.degradations or {}).keys())
+    verdict = CompletionJudge().evaluate(
+        artifacts=artifacts,
+        evidence=artifacts,
+        blockers=blockers,
+        tests_green=tests_green,
+        config_valid=True,
+    )
+    return {
+        "schema": "AGENTOS-E2E-EVIDENCE-BINDING-V1",
+        "artifacts": artifacts,
+        "artifacts_count": len(artifacts),
+        "audit_height": audit.event_count,
+        "budget": budget.status() if budget else None,
+        "blockers": blockers,
+        "tests_green": tests_green,
+        "completion": verdict.to_dict(),
+    }
+
+
 def cmd_run(args: argparse.Namespace) -> int:
     audit = AuditLog()
-    pipeline = Pipeline(audit=audit, mode=args.mode)
+    # 预算轮次缺省值必须覆盖注册表算子数：骨架期默认 12 轮会把 27 算子流水线
+    # 在第 12 轮截断，输出看似"跑完"实为预算停止，属真实缺陷（2026-12-25 修）。
+    registry = _build_registry()
+    op_count = sum(len(v) for v in registry.by_layer().values())
+    max_rounds = args.budget_rounds if args.budget_rounds else max(12, op_count + 2)
+    budget = RuntimeBudget(
+        BudgetConfig(
+            max_rounds=max_rounds,
+            timeout_seconds=args.budget_seconds,
+        )
+    )
+    pipeline = Pipeline(audit=audit, mode=args.mode, budget=budget)
     context = pipeline.run(_synthetic_inputs())
     summary = {
         "mode": pipeline.mode,
@@ -113,6 +173,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         "degradations": context.degradations,
         "audit_height": audit.event_count,
         "context": context.snapshot(),
+        "evidence": _evidence_block(context, audit, budget, args.tests_green),
     }
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     return 0
@@ -136,6 +197,18 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("validate", help="拓扑完整性校验")
     p_run = sub.add_parser("run", help="内置合成夹具跑一遍流水线")
     p_run.add_argument("--mode", choices=["light", "deep"], default="light")
+    p_run.add_argument(
+        "--budget-rounds",
+        type=int,
+        default=None,
+        help="运行时预算：最大轮次（缺省按注册表算子数推导，避免钳制流水线截断）",
+    )
+    p_run.add_argument("--budget-seconds", type=float, default=180.0, help="运行时预算：超时秒数")
+    p_run.add_argument(
+        "--tests-green",
+        action="store_true",
+        help="调用方已确认 pytest 全绿时传入；缺省不假定测试通过（完成判定会列出该缺项）",
+    )
     sub.add_parser("health", help="导出 JSON 健康状态")
     sub.add_parser("status", help="导出 JSON 状态（health 别名）")
     return parser

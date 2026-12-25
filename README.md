@@ -6,10 +6,11 @@
 
 ## 基线状态
 
-- 测试：`python3 -m pytest -q` 全绿，0 failed、0 errors。
+- 测试：`python3 -m pytest -q` → **116 passed**，0 failed、0 errors。
 - 算子台账：27 条，ACTIVE-LOCAL 17、PREACTIVE 2、PARKED-NONBLOCKING 8。
 - 成熟度：`0.1.0+local` / `local-skeleton`；`production_ready=false`、`offline=true`、`network_access=false`。
 - 外部数据库、向量 RAG、远端账本、MCP/A2A、RBAC、监控大盘、HA 均为占位契约，未建立网络连接。
+- **运行时证据绑定（R1 已收口）**：`agentos run` 输出 `evidence` 块，绑定产物 sha256、来源算子、审计事件数、预算状态、阻塞清单与完成判定；op18 归档算子登记真实产物 `merkle_dag_snapshot`。
 
 ## 目录
 
