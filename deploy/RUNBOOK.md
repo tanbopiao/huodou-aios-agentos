@@ -75,6 +75,13 @@ docker compose -f deploy/docker-compose.yml run --rm agentos-skeleton \
 - 算子状态分组：`registry.active_local`、`registry.preactive`、`registry.parked_nonblocking`；逐算子阻塞原因见 `operators.<id>.blocking_reason`。
 - 输出结构字段见 `docs/API-REFERENCE.md` §13.3。
 
+### 2.4 运行时预算核验
+
+- 部署前读取 `config/agentos.json` 的 `runtime.max_rounds`、`timeout_seconds`、`max_output_bytes`、`max_artifact_bytes`；非正数或空工具名应在配置校验阶段拒绝。
+- `RuntimeBudget` 负责轮次、耗时、输出字节、产物字节和工具准入；超限后停止运行并保留 `stop_reason`，不继续调用下游工具。
+- `CompletionJudge` 只依据产物、证据哈希、测试结果、配置有效性和阻塞清单判定完成；模型完成自述仅作为备注，不作为放行依据。
+- 本轮本地骨架未把预算状态持久化到生产运行时；流水线装配、终止原因审计落盘和实例恢复留待后续离线增量。
+
 ## 3. 日志与状态位置
 
 | 内容 | 默认位置 | 说明 |

@@ -4,6 +4,7 @@ from .base import Artifact, Operator, OperatorMetadata, OperatorResult
 from .context import Context
 from .registry import Registry, RegistryError, get_registry
 from .pipeline import Pipeline
+from .runtime_gate import BudgetConfig, CompletionJudge, CompletionVerdict, RuntimeBudget
 
 __all__ = [
     "Artifact",
@@ -15,4 +16,8 @@ __all__ = [
     "RegistryError",
     "get_registry",
     "Pipeline",
+    "BudgetConfig",
+    "CompletionJudge",
+    "CompletionVerdict",
+    "RuntimeBudget",
 ]

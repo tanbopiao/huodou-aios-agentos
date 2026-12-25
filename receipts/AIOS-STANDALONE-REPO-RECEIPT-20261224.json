@@ -30,7 +30,7 @@
       "url": "https://atomgit.com/zongyuangen/huodou-aios-agentos",
       "api_url": "https://api.atomgit.com/api/v5/repos/zongyuangen/huodou-aios-agentos",
       "branch": "main",
-      "commit": "480acb0e074d96d06057ebb1de587f08764173ab",
+      "commit": "a232d15565af681804373c48c38714fbdbe304dd",
       "visibility": "private",
       "repository_type": "code",
       "remote_push": true,
@@ -41,12 +41,12 @@
     "visibility": "private",
     "manifest": "manifest.json",
     "rebuild_script": "tools/build_local_repo.py",
-    "latest_commit": "480acb0e074d96d06057ebb1de587f08764173ab",
+    "latest_commit": "a232d15565af681804373c48c38714fbdbe304dd",
     "baseline_commit": "2db7ec760638af67adfc752ed19b9733bf15af52"
   },
   "baseline": {
     "test_command": "python3 -m pytest -q",
-    "test_passed": 92,
+    "test_passed": 99,
     "test_failed": 0,
     "test_errors": 0,
     "test_returncode": 0,
@@ -54,7 +54,8 @@
     "active_local": 17,
     "preactive": 2,
     "parked_nonblocking": 8,
-    "tracked_file_count": 129
+    "tracked_file_count": 131,
+    "manifest_file_count": 131
   },
   "boundary": {
     "external_write": true,
@@ -73,13 +74,20 @@
   ],
   "remote_verification": {
     "remote_branch": "main",
-    "remote_commit": "480acb0e074d96d06057ebb1de587f08764173ab",
-    "local_commit": "480acb0e074d96d06057ebb1de587f08764173ab",
+    "remote_commit": "a232d15565af681804373c48c38714fbdbe304dd",
+    "local_commit": "a232d15565af681804373c48c38714fbdbe304dd",
     "commit_match": true,
-    "tracked_file_count": 129,
+    "tracked_file_count": 131,
     "token_in_repo": false,
     "token_in_git_config": false,
     "token_fingerprint": "PqCS",
     "baseline_commit": "2db7ec760638af67adfc752ed19b9733bf15af52"
+  },
+  "metadata_reconciled_at": "2026-12-25T06:05:35.416923+08:00",
+  "last_local_loop": {
+    "at": "2026-12-25T09:01:36+08:00",
+    "runtime_gates": "IN-PROGRESS-LOCAL",
+    "agentos_tests_passed": 99,
+    "external_write": false
   }
 }

@@ -44,21 +44,21 @@
       "depends_on": [],
       "acceptance": "MD/HTML/台账数字与状态词对齐；凭据明文扫描；自检记录写入回执；偏差清零或如实标注。",
       "last_run": {
-        "at": "2026-12-25T03:08:37+08:00",
+        "at": "2026-12-25T09:01:36+08:00",
         "checked_files": [
           "进化规划/aios-backlog-20261224.json",
           "进化规划/aios-backlog-20261224.md",
           "agentos-standalone-repo/roadmap/aios-backlog-20261224.json",
           "agentos-standalone-repo/roadmap/aios-backlog-20261224.md",
-          "agentos-standalone-repo/manifest.json",
-          "agentos-standalone-repo/receipts/AIOS-STANDALONE-REPO-RECEIPT-20261224.json",
-          "agentos-standalone-repo/receipts/AIOS-STANDALONE-REPO-RECEIPT-20261224.md"
+          "agentos-standalone-repo/agentos/core/runtime_gate.py",
+          "agentos-standalone-repo/tests/test_runtime_gate.py",
+          "agentos-standalone-repo/config/agentos.json",
+          "agentos-standalone-repo/docs/DEPLOYMENT.md",
+          "agentos-standalone-repo/deploy/RUNBOOK.md"
         ],
-        "mismatches": 0,
-        "secret_pattern_hits": 14,
-        "note": "HEAD 元数据漂移已校正并推送私有镜像；14 项模式命中为测试夹具/字段名或元数据指纹，未见真实明文密钥；HTML 一致性核对留待下一轮。",
-        "reviewed_head": "480acb0e074d96d06057ebb1de587f08764173ab",
-        "metadata_fixup_commit": "562e66331e348a71d4ceacba883740cb2abf6dd9"
+        "mismatches": [],
+        "secret_pattern_hits": 0,
+        "note": "No plaintext real token in changed files; whitelist/tool and budget fields remain local offline configuration."
       }
     },
     {
@@ -81,21 +81,35 @@
       "id": "E2-EVIDENCE-BINDING",
       "title": "证据包绑定：测试哈希、前版快照、归档候选一一关联",
       "priority": "P0-LOCAL",
-      "status": "QUEUED",
+      "status": "COMPLETED-LOCAL",
       "depends_on": [
         "AIOS-5"
       ],
-      "acceptance": "每条归档结论可回溯到输入快照、算子版本、输出产物哈希、审计事件号。"
+      "acceptance": "每条归档结论可回溯到输入快照、算子版本、输出产物哈希、审计事件号。",
+      "last_run": {
+        "at": "2026-12-25T06:05:35.416923+08:00",
+        "evidence_pack": "进化规划/provenance/e2-evidence-pack-20261225-0602.json",
+        "operator_tests": 0,
+        "agentos_tests": 0,
+        "local_head": "a232d15565af681804373c48c38714fbdbe304dd"
+      }
     },
     {
       "id": "AIOS-2",
       "title": "本地部署清单深化",
       "priority": "P1-LOCAL",
-      "status": "QUEUED",
+      "status": "IN-PROGRESS-LOCAL",
       "depends_on": [
         "AIOS-5"
       ],
-      "acceptance": "覆盖依赖、路径、权限、隔离、备份回滚四类形态；不含远端部署动作。"
+      "acceptance": "覆盖依赖、路径、权限、隔离、备份回滚四类形态；不含远端部署动作。",
+      "last_run": {
+        "at": "2026-12-25T09:01:36+08:00",
+        "result": "DEPLOYMENT-RUNTIME-BUDGET-SECTION-ADDED",
+        "pending": [
+          "Remaining deployment checklist field-by-field validation against operator contracts"
+        ]
+      }
     },
     {
       "id": "AIOS-4",
@@ -113,7 +127,15 @@
       "priority": "P1-LOCAL",
       "status": "QUEUED",
       "depends_on": [],
-      "acceptance": "有界小批核验；队列 65 条基线：FETCHED 16、PENDING_PULL 49；不补造来源或时间线。"
+      "acceptance": "有界小批核验；队列 65 条基线：FETCHED 16、PENDING_PULL 49；不补造来源或时间线。",
+      "last_run": {
+        "at": "2026-12-25T09:01:36+08:00",
+        "result": "LOCAL-SNAPSHOT-VERIFIED",
+        "fetched": 16,
+        "pending_pull": 49,
+        "missing_file": 0,
+        "hash_or_size_mismatch": 0
+      }
     },
     {
       "id": "TRU-3-LOCAL",
@@ -121,17 +143,36 @@
       "priority": "P1-LOCAL",
       "status": "QUEUED",
       "depends_on": [],
-      "acceptance": "维持实体 27、别名 14、冲突 0 的基线；远端别名回填待授权连接器。"
+      "acceptance": "维持实体 27、别名 14、冲突 0 的基线；远端别名回填待授权连接器。",
+      "last_run": {
+        "at": "2026-12-25T09:01:36+08:00",
+        "result": "LOCAL-AUDIT-PASSED",
+        "entities": 27,
+        "aliases": 14,
+        "conflicts": 0
+      }
     },
     {
       "id": "RUNTIME-GATES",
       "title": "运行时预算闸门与完成判定器",
       "priority": "P1-LOCAL",
-      "status": "QUEUED",
+      "status": "IN-PROGRESS-LOCAL",
       "depends_on": [
         "E2-EVIDENCE-BINDING"
       ],
-      "acceptance": "最大轮次、超时、输出/产物大小上限；完成与否由证据清单和运行时记录判定。"
+      "acceptance": "最大轮次、超时、输出/产物大小上限；完成与否由证据清单和运行时记录判定。",
+      "last_run": {
+        "at": "2026-12-25T09:01:36+08:00",
+        "result": "LOCAL-PRIMITIVES-AND-TESTS-PASSED",
+        "implemented": [
+          "RuntimeBudget round/timeout/output/artifact/tool admission gates",
+          "CompletionJudge evidence-based completion verdict; model self-completed claim excluded"
+        ],
+        "pending": [
+          "Pipeline instance wiring",
+          "Runtime budget state persistence and audit termination reason"
+        ]
+      }
     },
     {
       "id": "E2E-SAMPLE",
@@ -271,11 +312,11 @@
     }
   ],
   "boundary": {
-    "external_write": true,
+    "external_write": false,
     "paid_api": false,
     "new_scheduled_task": false,
     "synthetic_metrics": false,
     "credentials_in_repo": false,
-    "note": "本轮仅向既有 AtomGit 私有镜像推送元数据校正；无付费 API、无新增定时任务、无公开仓发布。"
+    "note": "本轮本地离线闭环；无远端推送、无付费 API、无新增定时任务、无公开仓发布。"
   }
 }

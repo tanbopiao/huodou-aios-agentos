@@ -15,15 +15,15 @@
 - AtomGit 仓库：`zongyuangen/huodou-aios-agentos`（私有代码仓）。
 - 远端地址：`https://atomgit.com/zongyuangen/huodou-aios-agentos`
 - API 地址：`https://api.atomgit.com/api/v5/repos/zongyuangen/huodou-aios-agentos`
-- 当前提交：`480acb0e074d96d06057ebb1de587f08764173ab`
+- 当前提交：`a232d15565af681804373c48c38714fbdbe304dd`
 - 代码基线提交：`2db7ec760638af67adfc752ed19b9733bf15af52`；本回执与清单为后续元数据提交。
-- 跟踪文件数：129；远端 `main` 提交哈希与本地 HEAD 一致。
+- 跟踪文件数：131；清单文件数 131；远端 `main` 提交哈希与本地 HEAD 一致。
 - 凭据边界：令牌存放在仓库外凭证目录；未进入仓库文件、remote URL、Git 配置、commit message、manifest 或回执明文；回执仅记录末四位指纹 `PqCS`。
 
 ## 3. 基线证据
 
 - 测试命令：`python3 -m pytest -q`（仓库根目录）。
-- 测试结果：92 passed，0 failed，0 errors；返回码 0。
+- 测试结果：99 passed，0 failed，0 errors；返回码 0。
 - 算子台账：27 条；ACTIVE-LOCAL 17、PREACTIVE 2、PARKED-NONBLOCKING 8。
 - 清单：`manifest.json`（文件路径、字节数、SHA-256、测试返回码）。
 - 重建脚本：`tools/build_local_repo.py`；本地重建不包含远端凭据。

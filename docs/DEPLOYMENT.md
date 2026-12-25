@@ -50,6 +50,13 @@
 - 本地快照目录、台账 JSON、审计 JSONL 定期备份；备份介质与运行目录分离。
 - 恢复后先跑 `validate` 与 `health` 确认拓扑完整、链高一致，再启动流水线。
 
+### 2.7 运行时预算与完成判定
+
+- 运行时保留执行权与终止权：轮次、墙钟耗时、输出字节、产物字节和工具准入由 `agentos.core.runtime_gate.RuntimeBudget` 记录；模型自述“已完成”不直接通过验收。
+- 默认本地口径位于 `config/agentos.json` 的 `runtime` 段：`max_rounds`、`timeout_seconds`、`max_output_bytes`、`max_artifact_bytes`；`allowed_tools` 为空表示骨架暂不启用白名单收窄，接入外部工具前必须先登记工具名与参数边界。
+- 完成验收由 `CompletionJudge` 独立检查产物、证据哈希、测试通过、配置有效和阻塞清单；缺失项进入 `missing`，不得由模型完成声明补齐。
+- 当前实现为本地闸门原语与单元测试；流水线实例装配、运行时状态持久化和终止原因落审计仍属后续增量，不标记生产可用。
+
 ## 3. R2 OCI 容器
 
 ### 3.1 底座关系
