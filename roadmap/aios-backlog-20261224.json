@@ -115,11 +115,33 @@
       "id": "AIOS-4",
       "title": "算子模块台账与 CTE 现状标注收尾",
       "priority": "P1-LOCAL",
-      "status": "QUEUED",
+      "status": "COMPLETED-LOCAL",
       "depends_on": [
         "AIOS-5"
       ],
-      "acceptance": "27 模块状态、前置依赖、PREACTIVE/PARKED 边界与注册表 parity，阻塞原因可追溯。"
+      "acceptance": "27 模块状态、前置依赖、PREACTIVE/PARKED 边界与注册表 parity，阻塞原因可追溯。",
+      "last_run": {
+        "at": "2026-12-25T13:13:39+08:00",
+        "parity": "27/27 status/depends_on/blocking_reason aligned",
+        "note": "R2 算子台账与注册表 parity 收口；合并远端 R3/R5/R6/R7 并行进展。"
+      }
+    },
+    {
+      "id": "AIOS-17",
+      "title": "外部不可信文本注入守卫（伪思考/间接注入预检）",
+      "priority": "P1-LOCAL",
+      "status": "COMPLETED-LOCAL",
+      "depends_on": [
+        "AIOS-4"
+      ],
+      "acceptance": "外部代码/网页/附件/检索文本预检伪思考、上下文重置、伪系统、劝退、条件门控、套取系统提示词六类特征；命中降级 evidence_only 不采纳指令；正常描述不误伤；纯函数只读，不新增算子编号、不破 27 拓扑。",
+      "last_run": {
+        "at": "2026-12-25T13:13:25+08:00",
+        "checked": "agentos/security/prompt_injection.py + tests/test_injection_guard.py",
+        "parity": "六类特征命中；RI-06 正常文本 clean；5 用例全绿",
+        "secret_pattern_hits": 0,
+        "note": "养料来源 SEED-INJECTION-DEFENSE-20261225；残余风险：正则不覆盖自适应/无标记注入，兜底靠权限外置与沙箱。"
+      }
     },
     {
       "id": "PROV-1-NEXT-BATCH",

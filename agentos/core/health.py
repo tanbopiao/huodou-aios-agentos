@@ -72,7 +72,18 @@ def export_health(
         },
         "operators": operators,
         "connectors": registry.connector_contracts(),
-        "audit": {"chain_height": audit_height, "append_only": True},
+        "audit": {
+            "chain_height": audit_height,
+            "append_only": True,
+            "integrity": (
+                {
+                    "corrupted_lines": len(audit.corrupted_lines),
+                    "corrupted_at": [ln for ln, _ in audit.corrupted_lines],
+                }
+                if audit
+                else {"corrupted_lines": 0, "corrupted_at": []}
+            ),
+        },
         "context": context_snapshot or {},
         "ok": validation["ok"],
     }

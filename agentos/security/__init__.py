@@ -6,6 +6,7 @@ from .zkp import verify_commitments, commitment, ZKPNotImplementedError
 from .role_isolation import check_isolation, IsolationReport, Leak
 from .drift_gate import classify, gate, DriftVerdict
 from .credentials import CredentialRef, register, assert_no_secret, PERMISSIONS_600
+from .prompt_injection import scan, scan_document, InjectionReport, InjectionHit
 
 __all__ = [
     "MerkleChain",
@@ -27,4 +28,8 @@ __all__ = [
     "register",
     "assert_no_secret",
     "PERMISSIONS_600",
+    "scan",
+    "scan_document",
+    "InjectionReport",
+    "InjectionHit",
 ]

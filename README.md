@@ -2,7 +2,7 @@
 
 > 锚定：Ω₀⊂⊙∞⊂Ω ｜ DID-BR-000002 ｜ ZR-NODE-DC2E51C0 ｜ 品牌：火斗云智AIOS（Huodou Cloud AIOS）
 
-本仓库是 AgentOS 本地工程的离线 Git 快照，包含运行时代码、算子数据集、测试、文档、部署骨架、路线台账、待办队列和交付回执。**当前已发布至 AtomGit 公开仓库：https://atomgit.com/zongyuangen/huodou-aios-agentos （2026-12-25 对外公开发布）。**
+本仓库是 AgentOS 本地工程的离线 Git 快照，包含运行时代码、算子数据集、测试、文档、部署骨架、路线台账、待办队列和交付回执。**远端为 AtomGit 私有基线镜像仓：https://atomgit.com/zongyuangen/huodou-aios-agentos （未授权公开化；转公开须本人书面确认）。**
 
 ## 基线状态
 
@@ -61,4 +61,4 @@ python3 tools/refresh_manifest.py --with-tests
 
 - 外部写入 0；付费 API 0；不新增定时任务；不虚构纯度、命中率、漂移率、延迟或并发指标。
 - 凭据不进入仓库、台账、日志、消息或产物；仓库内只允许指纹与末四位口径。
-- 远端仓库已发布 AtomGit 公开仓（2026-12-25 宗源令对外公开发布）；官网部署和云端上报另行处理。
+- 远端为 AtomGit 私有基线镜像仓（未授权公开化；转公开须本人书面确认）；官网部署和云端上报另行处理。

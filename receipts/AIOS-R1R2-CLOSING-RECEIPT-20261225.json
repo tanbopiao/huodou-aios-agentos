@@ -1,0 +1,99 @@
+{
+  "receipt_id": "AIOS-R1R2-CLOSING-RECEIPT-20261225",
+  "schema": "AGENTOS-RECEIPT-V1",
+  "at": "2026-12-25T13:40:00+08:00",
+  "anchor": {
+    "did": "DID-BR-000002",
+    "node": "ZR-NODE-DC2E51C0",
+    "axiom": "Ω₀⊂⊙∞⊂Ω",
+    "brand": "火斗云智AIOS"
+  },
+  "repo": {
+    "provider": "atomgit",
+    "owner": "zongyuangen",
+    "repo": "huodou-aios-agentos",
+    "branch": "main",
+    "commit": "bec8087c2c6f9af9e9055d2b5cdb4ae57f739dc5"
+  },
+  "scope": [
+    "R1 E2E 证据绑定收口复核",
+    "R2 算子台账与注册表 parity 收口",
+    "审计链完整性热修",
+    "外部文本注入守卫",
+    "私有镜像可见性口径校正",
+    "清单指纹与台账回写"
+  ],
+  "rounds": {
+    "R1": {
+      "wave": "A4",
+      "title": "E2E 证据绑定收口",
+      "status": "DONE",
+      "linked_task": "E2E-SAMPLE / E2-EVIDENCE-BINDING"
+    },
+    "R2": {
+      "wave": "B1",
+      "title": "算子台账与注册表 parity",
+      "status": "DONE",
+      "linked_task": "AIOS-4"
+    },
+    "R3": {
+      "wave": "B2",
+      "title": "本地部署清单深化",
+      "status": "QUEUED",
+      "linked_task": "AIOS-2"
+    }
+  },
+  "parity": {
+    "authority_seed": "registry_seed/operators_27.json",
+    "total_operators": 27,
+    "status_distribution": {
+      "ACTIVE-LOCAL": 17,
+      "PREACTIVE": 2,
+      "PARKED-NONBLOCKING": 8
+    },
+    "bad_field_mismatches": 0,
+    "note": "种子台账 ↔ dataset 注册表 ↔ 代码注册表 ↔ OPERATOR-CATALOG.md 逐字段对齐；op12 阻塞原因措辞已与种子台账逐字一致。"
+  },
+  "evidence": {
+    "pytest": "137 passed",
+    "validate": {
+      "ok": true,
+      "operator_count": 27
+    },
+    "health": {
+      "ok": true
+    },
+    "manifest": {
+      "files": 165,
+      "feed": 11,
+      "test_rc": 0,
+      "drift": 0
+    }
+  },
+  "hotfix": {
+    "audit_log": "写侧 fcntl.flock 独占锁 + 单次 write + fsync；读侧逐行容错并登记坏行号；strict 模式抛出。",
+    "corrupt_lines_removed_from_runtime_log": 8,
+    "runtime_log_path": "data/audit/events.jsonl",
+    "runtime_instance_excluded_from_manifest": true,
+    "injection_guard": "agentos/security/prompt_injection.py，纯函数只读，命中降级 evidence_only，不执行文本内指令。"
+  },
+  "visibility": {
+    "recorded": "private-mirror",
+    "remote_visibility_verified": false,
+    "note": "AtomGit API 元数据返回 401，远端实际可见性未能经 API 核实；当前按授权记录 private-mirror 口径。转公开须本人书面确认，未授权公开化。"
+  },
+  "boundary_respected": {
+    "paid_api_called": false,
+    "new_scheduled_task": false,
+    "credentials_in_repo": false,
+    "secret_plaintext_hits": 0,
+    "external_production_db": "placeholder",
+    "rbac_rag_ha": "placeholder"
+  },
+  "open_items": [
+    "R3 本地部署清单深化（AIOS-2）待下一轮推进。",
+    "远端候选分支 candidate/r1-evidence-binding-20261225 保留未删，清理待既定分支策略确认。",
+    "tools/build_local_repo.py 复制源指向陈旧 agentos-project 目录，整仓重建路径已失效；日常清单刷新只用 tools/refresh_manifest.py。",
+    "AtomGit API 401：远端可见性、元数据待通道恢复后复核。"
+  ]
+}

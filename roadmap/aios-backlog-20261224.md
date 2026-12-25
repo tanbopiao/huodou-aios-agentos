@@ -27,10 +27,11 @@
 
 | 优先级 | 编号 | 待办 | 状态 | 验收要点 |
 |---|---|---|---|---|
-| P0-LOCAL | AIOS-5 | 文档一致性自检 | IN-PROGRESS-LOCAL | MD/HTML/台账数字与状态词对齐；凭据明文扫描；偏差清零或如实标注 |
+| P0-LOCAL | AIOS-5 | 文档一致性自检 | COMPLETED-LOCAL | MD/HTML/台账数字与状态词对齐；凭据明文扫描；偏差清零或如实标注 |
 | P0-LOCAL | E2-EVIDENCE-BINDING | 证据包绑定：测试哈希、前版快照、归档候选一一关联 | COMPLETED-LOCAL | 结论可回溯到输入快照、算子版本、产物哈希、审计事件号 |
 | P1-LOCAL | AIOS-2 | 本地部署清单深化 | IN-PROGRESS-LOCAL | 依赖、路径、权限、隔离、备份回滚；不含远端部署动作 |
-| P1-LOCAL | AIOS-4 | 算子台账与 CTE 现状标注收尾 | QUEUED | 27 模块状态、依赖、预激活/挂起边界与注册表 parity |
+| P1-LOCAL | AIOS-4 | 算子台账与 CTE 现状标注收尾 | COMPLETED-LOCAL | 27 模块状态、依赖、预激活/挂起边界与注册表 parity |
+| P1-LOCAL | AIOS-17 | 外部不可信文本注入守卫（伪思考/间接注入预检） | COMPLETED-LOCAL | 六类特征命中降级 evidence_only，正常文本不误伤；纯函数只读，不新增算子编号 |
 | P1-LOCAL | PROV-1-NEXT-BATCH | 下一小批已归档会话哈希与来源核验 | QUEUED | 有界小批；不补造来源或时间线 |
 | P1-LOCAL | TRU-3-LOCAL | 本地实体/别名/冲突巡检续跑 | QUEUED | 维持实体 27、别名 14、冲突 0；远端回填待授权 |
 | P1-LOCAL | RUNTIME-GATES | 运行时预算闸门与完成判定器 | COMPLETED-LOCAL | 轮次、超时、输出大小上限；完成由证据清单判定；本地快照恢复预算、上下文、审计高度与终止原因 |
