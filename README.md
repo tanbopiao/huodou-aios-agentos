@@ -2,11 +2,11 @@
 
 > 锚定：Ω₀⊂⊙∞⊂Ω ｜ DID-BR-000002 ｜ ZR-NODE-DC2E51C0 ｜ 品牌：火斗云智AIOS（Huodou Cloud AIOS）
 
-本仓库是 AgentOS 本地工程的离线 Git 快照，包含运行时代码、算子数据集、测试、文档、部署骨架、路线台账、待办队列和交付回执。**远端为 AtomGit 私有基线镜像仓：https://atomgit.com/zongyuangen/huodou-aios-agentos （未授权公开化；转公开须本人书面确认）。**
+本仓库是 AgentOS 本地工程的离线 Git 快照，包含运行时代码、算子数据集、测试、文档、部署骨架、路线台账、待办队列和交付回执。**当前已发布至 AtomGit 公开仓库：https://atomgit.com/zongyuangen/huodou-aios-agentos （2026-12-25 对外公开发布）。**
 
 ## 基线状态
 
-- 测试：`python3 -m pytest -q` → **116 passed**，0 failed、0 errors。
+- 测试：`python3 -m pytest -q` → **138 passed**，0 failed、0 errors。
 - 算子台账：27 条，ACTIVE-LOCAL 17、PREACTIVE 2、PARKED-NONBLOCKING 8。
 - 成熟度：`0.1.0+local` / `local-skeleton`；`production_ready=false`、`offline=true`、`network_access=false`。
 - 外部数据库、向量 RAG、远端账本、MCP/A2A、RBAC、监控大盘、HA 均为占位契约，未建立网络连接。

@@ -34,6 +34,7 @@ SEED_PATH = (
 )
 CONFIG_DIR = _resolve_repo_or_pkg(_PROJECT_ROOT / "config", _PKG_ROOT / "config")
 DATA_DIR = _resolve_repo_or_pkg(_PROJECT_ROOT / "data", Path.home() / ".agentos" / "data")
+# FIXTURE_DIR 仅在仓库布局下有效：dataset/fixtures 不随包分发（安装布局下该路径不存在）。
 FIXTURE_DIR = _resolve_repo_or_pkg(
     _PROJECT_ROOT / "dataset" / "fixtures", _PKG_ROOT / "dataset" / "fixtures"
 )
