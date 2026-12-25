@@ -1,0 +1,30 @@
+{
+  "brand_ref": {
+    "display_name": "火斗云智AIOS",
+    "internal_component": "ZONGYUAN-ROOT",
+    "did": "DID-BR-000002",
+    "node": "ZR-NODE-DC2E51C0",
+    "anchor": "Ω₀⊂⊙∞⊂Ω"
+  },
+  "runtime": {
+    "mode": "light",
+    "layers": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    "offline": true,
+    "network_access": false,
+    "max_rounds": 12,
+    "timeout_seconds": 180.0,
+    "max_output_bytes": 65536,
+    "max_artifact_bytes": 10485760,
+    "allowed_tools": []
+  },
+  "pipeline": {
+    "continue_on_parked": true,
+    "continue_on_preactive": true,
+    "missing_upstream_degrade": true
+  },
+  "audit": {
+    "format": "jsonl",
+    "append_only": true,
+    "redact_sensitive_fields": true
+  }
+}
