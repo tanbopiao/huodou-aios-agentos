@@ -1,6 +1,6 @@
 {
   "schema": "AGENTOS-STANDALONE-REPO-MANIFEST-V1",
-  "generated_at": "2026-12-25T15:11:50+08:00",
+  "generated_at": "2026-12-25T15:15:26+08:00",
   "anchor": {
     "did": "DID-BR-000002",
     "node": "ZR-NODE-DC2E51C0",
@@ -37,7 +37,7 @@
     "remote_public_publish": false
   },
   "self_excluded": true,
-  "file_count": 186,
+  "file_count": 194,
   "files": [
     {
       "path": ".gitignore",
@@ -610,6 +610,36 @@
       "sha256": "7db2a4f17e8c2de28fd2b1977e52d51d187a3bbd6aac662581f839d917dbae80"
     },
     {
+      "path": "huodou_aios_agentos.egg-info/PKG-INFO",
+      "bytes": 22096,
+      "sha256": "d48e7ae46cb4697f3c1c40bf66d86e8cbaf5b9123944147905649af1f217011f"
+    },
+    {
+      "path": "huodou_aios_agentos.egg-info/SOURCES.txt",
+      "bytes": 4039,
+      "sha256": "6dd02190c5685378f79e501252d51e9ae59222827ee70283082f50a15e93b170"
+    },
+    {
+      "path": "huodou_aios_agentos.egg-info/dependency_links.txt",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "huodou_aios_agentos.egg-info/entry_points.txt",
+      "bytes": 45,
+      "sha256": "ddea84555f6febdbfa9d583ee0eab8e0573a173e33e815b56adfed66cf226354"
+    },
+    {
+      "path": "huodou_aios_agentos.egg-info/requires.txt",
+      "bytes": 35,
+      "sha256": "25f89fb7a329c95249e06c42b61fc47884d234385c86dcd1c400f62b1743ebcb"
+    },
+    {
+      "path": "huodou_aios_agentos.egg-info/top_level.txt",
+      "bytes": 8,
+      "sha256": "dff129715587dca2558bb19d698398da478260d95b596275fc457fcc263705ee"
+    },
+    {
       "path": "pyproject.toml",
       "bytes": 1483,
       "sha256": "5b99423947af935ec8aa827fe1cf9f165729548ac99c7b6603cfcbf5fda7aa07"
@@ -735,6 +765,11 @@
       "sha256": "e73ec75cef61220911b8adf8228afbf638277ec352b2b9bea10aa9326bbbe39d"
     },
     {
+      "path": "roadmap/.nfs0000000025b62a0501607ae2",
+      "bytes": 2153,
+      "sha256": "b209670a96ed940f94d6223e06320b4a5ad2e30811a0ac8702c8b3cde5caaac9"
+    },
+    {
       "path": "roadmap/aios-agentos-packaging-roadmap-20261224.json",
       "bytes": 5899,
       "sha256": "6ffcb9cda682e9a14f5d7fcf5cab1c4e27269d16691417211e3e410753785071"
@@ -776,13 +811,18 @@
     },
     {
       "path": "roadmap/round-state.json",
-      "bytes": 5682,
-      "sha256": "087aa7c78878676536a2e9dae3f304090c2339fff636550b03e740c82f5d1a76"
+      "bytes": 6044,
+      "sha256": "b54d49293569b9225c7f157adca9efabd3165f7055b61e43e6189b3977633ae2"
     },
     {
       "path": "roadmap/scheduled-completion-plan-20261225.md",
       "bytes": 7858,
       "sha256": "e5206a450083d1bc2a4aa040b6062609c7455f28787a4ce41260c59b3be957e6"
+    },
+    {
+      "path": "roadmap/sub-agent-dispatch-20261225.md",
+      "bytes": 2153,
+      "sha256": "b209670a96ed940f94d6223e06320b4a5ad2e30811a0ac8702c8b3cde5caaac9"
     },
     {
       "path": "tests/test_audit_integrity.py",
@@ -989,8 +1029,5 @@
       "merge_converge": false
     }
   },
-  "repo_head": "779c480b9567b2d2de5124422f16a82a6b6f765d",
-  "test_command": "python3 -m pytest -q",
-  "test_returncode": 0,
-  "test_tail": "........................................................................ [ 41%]\n........................................................................ [ 83%]\n............................                                             [100%]\n"
+  "repo_head": "779c480b9567b2d2de5124422f16a82a6b6f765d"
 }

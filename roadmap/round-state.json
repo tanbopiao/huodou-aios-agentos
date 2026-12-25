@@ -1,6 +1,6 @@
 {
   "schema": "AGENTOS-ROUND-STATE-V1",
-  "generated_at": "2026-12-25T15:09:07+08:00",
+  "generated_at": "2026-12-25T15:15:03+08:00",
   "anchor": {
     "did": "DID-BR-000002",
     "node": "ZR-NODE-DC2E51C0",
@@ -181,6 +181,16 @@
       "task": "元迭代：轮次认领改循环自驱，九环闭环全自动（九环吸收）",
       "dep": [
         "R13"
+      ],
+      "status": "PENDING",
+      "needs_authoring": true
+    },
+    {
+      "id": "R15",
+      "code": "DISPATCH",
+      "task": "通用子智能体派发：独立派发原语（默认只读、工具白名单、预算上限、结构化回传），第28算子，先接代码审查与多源调研两用例（特例升维）",
+      "dep": [
+        "R14"
       ],
       "status": "PENDING",
       "needs_authoring": true
