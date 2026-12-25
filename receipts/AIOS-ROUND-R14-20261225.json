@@ -48,9 +48,9 @@
     {
       "name": "cred-scan",
       "pass": true,
-      "scanned": 201,
+      "scanned": 202,
       "hits": [],
-      "tail": "scanned=201 hits=0"
+      "tail": "scanned=202 hits=0"
     }
   ],
   "all_pass": true,
@@ -83,5 +83,11 @@
       "append_only": true,
       "business_operator_delta": 0
     }
+  },
+  "audit_integrity": {
+    "legacy_corrupted_lines": 13,
+    "read_tolerant": true,
+    "raw_file_preserved": true,
+    "note": "本地历史坏行由既有容错读取登记；R14 未改写原始审计文件，未将坏行计为本轮功能回归。"
   }
 }

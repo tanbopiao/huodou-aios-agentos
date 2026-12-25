@@ -1,6 +1,6 @@
 {
   "schema": "AGENTOS-STANDALONE-REPO-MANIFEST-V1",
-  "generated_at": "2026-12-25T21:21:34+08:00",
+  "generated_at": "2026-12-25T21:22:47+08:00",
   "anchor": {
     "did": "DID-BR-000002",
     "node": "ZR-NODE-DC2E51C0",
@@ -721,8 +721,8 @@
     },
     {
       "path": "receipts/AIOS-ROUND-R14-20261225.json",
-      "bytes": 2541,
-      "sha256": "d49b18b6d1acaa678d25413404e0fc0e9ad4f57b82eaa99f7e9a58a61d6b418f"
+      "bytes": 2798,
+      "sha256": "bcbcc32dbf0501f12cea548ca0831b705868cc4be19a6af187c30080040bbfb0"
     },
     {
       "path": "receipts/AIOS-ROUND-R15-20261225.json",
