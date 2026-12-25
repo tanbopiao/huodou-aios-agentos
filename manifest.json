@@ -1,6 +1,6 @@
 {
   "schema": "AGENTOS-STANDALONE-REPO-MANIFEST-V1",
-  "generated_at": "2026-12-25T12:52:38+08:00",
+  "generated_at": "2026-12-25T12:58:42+08:00",
   "anchor": {
     "did": "DID-BR-000002",
     "node": "ZR-NODE-DC2E51C0",
@@ -31,7 +31,8 @@
     "credentials_in_repo": false,
     "remote_public_publish": false
   },
-  "file_count": 137,
+  "self_excluded": true,
+  "file_count": 146,
   "files": [
     {
       "path": ".gitignore",
@@ -40,8 +41,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 2812,
-      "sha256": "713217100771c83899f820ff9dea51206401a3d082a85a0a9e2d3e384f6181ce"
+      "bytes": 3283,
+      "sha256": "0b7fca369da021073387458aaa9d16fc1374d9faafd0ce5d19db268be8e2fa2d"
     },
     {
       "path": "agentos/__init__.py",
@@ -514,14 +515,34 @@
       "sha256": "b03fc3b9ad941c44c60e70c9b046be67018904d0a8019f6e74e1819b270af0e4"
     },
     {
+      "path": "evolution/README.md",
+      "bytes": 4421,
+      "sha256": "b3cc9fbdce624ecf860a04f3e4c3e5396450475b726d38e1c125951f1b084ca3"
+    },
+    {
+      "path": "evolution/candidates.draft.jsonl",
+      "bytes": 3847,
+      "sha256": "337560f055255bb54bc0a6c456e72c7f2878625109bc2e9f3fa9074e1fcdd157"
+    },
+    {
+      "path": "evolution/dedup.index.json",
+      "bytes": 387,
+      "sha256": "d8bb2f1d05c7dfbe49f9e9ecdc1f9ed30cfdf736a24a83aba829d76530faec5e"
+    },
+    {
+      "path": "evolution/feed-manifest.json",
+      "bytes": 2199,
+      "sha256": "43cea9915bfdb08eecc06be00a8d67bfe4f6e984dbd7c2ea0d8d0230e4e2af31"
+    },
+    {
+      "path": "evolution/reject-ledger.jsonl",
+      "bytes": 3045,
+      "sha256": "b7858f6820ec88a250ea6e0b99d230ede94aa30175b58d4e258795086bf01683"
+    },
+    {
       "path": "examples/run_pipeline.py",
       "bytes": 2427,
       "sha256": "7db2a4f17e8c2de28fd2b1977e52d51d187a3bbd6aac662581f839d917dbae80"
-    },
-    {
-      "path": "manifest.json",
-      "bytes": 24819,
-      "sha256": "6efa674c5493afa1f688bdf7a3b8d9d4ae73ab5e5524fc4fdd98f5b64ad46e5a"
     },
     {
       "path": "pyproject.toml",
@@ -547,6 +568,16 @@
       "path": "receipts/AIOS-AGENTOS-WHITEPAPER-RECEIPT-20261224.md",
       "bytes": 7043,
       "sha256": "88ed2636588ad4360519294207983353beedc8557d3836f8f338e6ea49a4be38"
+    },
+    {
+      "path": "receipts/AIOS-FEED-LAYER-RECEIPT-20261225.json",
+      "bytes": 1901,
+      "sha256": "3e0f648722561a4430da142c7784479426d83e7b6842cc974540f9f636da4f9c"
+    },
+    {
+      "path": "receipts/AIOS-FEED-LAYER-RECEIPT-20261225.md",
+      "bytes": 2807,
+      "sha256": "c861452a8533e8b4550d5168abb626c20ba49375ac6cf25a64ec191ffed1493e"
     },
     {
       "path": "receipts/AIOS-STANDALONE-REPO-RECEIPT-20261224.json",
@@ -605,8 +636,8 @@
     },
     {
       "path": "roadmap/evolution-feed-plan-20261225.md",
-      "bytes": 12127,
-      "sha256": "c1f6b7371c93612f0652c218172fc92da1be729102e7a740130fec2d5f44d72d"
+      "bytes": 12812,
+      "sha256": "a1a78b3a7275fd47c683bb5f354f6d2c4134286fd9a711c9da21132b535e37a1"
     },
     {
       "path": "roadmap/scheduled-completion-plan-20261225.md",
@@ -632,6 +663,11 @@
       "path": "tests/test_dataset_parity.py",
       "bytes": 2851,
       "sha256": "44e70e7cb63f9d3e49cc6f334ec9d76027895d63da472b5967381798a2876a14"
+    },
+    {
+      "path": "tests/test_feed_layer.py",
+      "bytes": 6876,
+      "sha256": "7001bdc7e2b61da17759692e3187f90db6e9e5e0693fd0b0425d44f0f46adc18"
     },
     {
       "path": "tests/test_merkle_chain.py",
@@ -715,12 +751,41 @@
     },
     {
       "path": "tools/build_local_repo.py",
-      "bytes": 5059,
-      "sha256": "0e8c492d67d21a4b79b2078d6510fa59ee00b7e773df8b60f15f5383941d461e"
+      "bytes": 5467,
+      "sha256": "1d874bf07cb5eb9fdfbbdfbf5fc3e04007d083cc22c2ec17a78ed3e9f5aa1962"
+    },
+    {
+      "path": "tools/feed_s0_collect.py",
+      "bytes": 19583,
+      "sha256": "501839ec47136a21075731dc1a4b37b3559076f4959750e37f9228da2b9a2e35"
+    },
+    {
+      "path": "tools/refresh_manifest.py",
+      "bytes": 7487,
+      "sha256": "4af5d27cd9e6f0d879acf540fb06059a044eb86435616ceafd9c677eeac30e2c"
     }
   ],
+  "evolution_feed": {
+    "status": "present",
+    "candidates": 4,
+    "rejected": 4,
+    "status_counts": {
+      "needs_review": 4
+    },
+    "layer_counts": {
+      "S0": 4
+    },
+    "boundary": {
+      "no_network": true,
+      "paid_api": false,
+      "credentials_in_repo": false,
+      "remote_write": false,
+      "append_only": true,
+      "merge_converge": false
+    }
+  },
+  "repo_head": "f17578a71ed827727cec0d89e637472f4539db5c",
   "test_command": "python3 -m pytest -q",
   "test_returncode": 0,
-  "test_tail": "........................................................................ [ 65%]\n......................................                                   [100%]\n",
-  "metadata_reconciled_at": "2026-12-25T04:31:29Z"
+  "test_tail": "........................................................................ [ 58%]\n...................................................                      [100%]\n"
 }
