@@ -24,16 +24,16 @@
       "url": "https://atomgit.com/zongyuangen/huodou-aios-agentos",
       "api_url": "https://api.atomgit.com/api/v5/repos/zongyuangen/huodou-aios-agentos",
       "branch": "main",
-      "commit": "480acb0e074d96d06057ebb1de587f08764173ab",
-      "visibility": "private",
+      "commit": "b525cd9e53059b244305807542570688f5c3792d",
+      "visibility": "public",
       "repository_type": "code",
       "token_fingerprint": "PqCS",
       "baseline_commit": "2db7ec760638af67adfc752ed19b9733bf15af52",
       "metadata_fixup_commit": "562e66331e348a71d4ceacba883740cb2abf6dd9"
     },
-    "visibility": "private-mirror",
+    "visibility": "public-mirror",
     "remote_push": true,
-    "note": "AtomGit 私有仓 main 已推送；仅作本地离线基线镜像，未授权公开化；回执 reviewed HEAD 与元数据校正提交分别留痕。",
+    "note": "AtomGit 公开仓 main 已发布（2026-12-25 宗源令对外公开发布）；commit 记录最近一次已同步远端的提交，后续提交随下次推送同步。",
     "commit": "5cf4455e2d0f4bc9735c56bf8fd1b8a41dc001c5"
   },
   "local_queue": [
@@ -41,23 +41,24 @@
       "id": "AIOS-5",
       "title": "文档一致性自检",
       "priority": "P0-LOCAL",
-      "status": "IN-PROGRESS-LOCAL",
+      "status": "COMPLETED-LOCAL",
       "depends_on": [],
       "acceptance": "MD/HTML/台账数字与状态词对齐；凭据明文扫描；自检记录写入回执；偏差清零或如实标注。",
       "last_run": {
-        "at": "2026-12-25T12:19:01+08:00",
+        "at": "2026-12-25T13:30:00+08:00",
         "checked_files": [
-          "进化规划/aios-backlog-20261224.json",
-          "进化规划/aios-backlog-20261224.md",
-          "agentos-standalone-repo/roadmap/aios-backlog-20261224.json",
-          "agentos-standalone-repo/roadmap/aios-backlog-20261224.md",
-          "agentos-standalone-repo/tests/test_offline_e2e_sample.py",
-          "agentos-standalone-repo/agentos/core/runtime_gate.py",
-          "agentos-standalone-repo/config/agentos.json"
+          "roadmap/evolution-direction-zr-20261225.md",
+          "roadmap/aios-backlog-20261224.md",
+          "roadmap/aios-backlog-20261224.json",
+          "README.md",
+          "manifest.json"
         ],
-        "mismatches": [],
+        "mismatches": [
+          "evolution-direction HEAD 与测试数过时（已修正）",
+          "backlog JSON 远端可见性与 commit 过时（已修正）"
+        ],
         "secret_pattern_hits": 0,
-        "note": "No plaintext real token in changed files; offline local sample uses synthetic fixtures."
+        "note": "HEAD/测试数/可见性口径已对齐实际；凭据明文扫描 0 命中。"
       }
     },
     {
@@ -337,21 +338,21 @@
     "schedule": "0 */3 * * *",
     "timezone": "Asia/Shanghai",
     "new_cron_created": false,
-    "current_round": "R1",
-    "current_task": "A4 E2E 证据绑定收口",
+    "current_round": "R3",
+    "current_task": "B2 本地部署清单深化",
     "rounds": [
       {
         "round": "R1",
         "wave": "A4",
         "title": "E2E 证据绑定收口",
-        "status": "QUEUED",
+        "status": "COMPLETED-LOCAL",
         "linked_task": "E2E-SAMPLE / E2-EVIDENCE-BINDING"
       },
       {
         "round": "R2",
         "wave": "B1",
         "title": "算子台账与注册表 parity",
-        "status": "QUEUED",
+        "status": "COMPLETED-LOCAL",
         "linked_task": "AIOS-4"
       },
       {
@@ -365,7 +366,7 @@
         "round": "R4",
         "wave": "B3",
         "title": "文档一致性自检",
-        "status": "QUEUED",
+        "status": "COMPLETED-LOCAL",
         "linked_task": "AIOS-5"
       },
       {

@@ -1,6 +1,6 @@
 {
   "schema": "AGENTOS-EVOLUTION-FEED-MANIFEST-V1",
-  "generated_at": "2026-12-25T12:56:41+08:00",
+  "generated_at": "2026-12-25T13:02:56+08:00",
   "anchor": {
     "did": "DID-BR-000002",
     "node": "ZR-NODE-DC2E51C0",
@@ -29,32 +29,32 @@
     "S5"
   ],
   "layer_counts": {
-    "S0": 4
+    "S0": 8
   },
   "status_counts": {
-    "needs_review": 4
+    "needs_review": 8
   },
   "confidence_counts": {
-    "high": 4
+    "high": 8
   },
   "category_counts": {
-    "engineering_practice": 1,
-    "risk_constraint": 2,
-    "runtime_evidence": 1
+    "engineering_practice": 2,
+    "risk_constraint": 3,
+    "runtime_evidence": 3
   },
   "source_type_counts": {
-    "local_repo": 3,
-    "local_runtime": 1
+    "local_repo": 6,
+    "local_runtime": 2
   },
-  "candidates": 4,
+  "candidates": 8,
   "rejected": 4,
   "files": {
     "draft": {
       "path": "candidates.draft.jsonl",
       "exists": true,
-      "lines": 4,
-      "bytes": 3847,
-      "sha256": "337560f055255bb54bc0a6c456e72c7f2878625109bc2e9f3fa9074e1fcdd157"
+      "lines": 8,
+      "bytes": 8297,
+      "sha256": "d8a05f20ad6d40a57f5aa8302b0b15a56c1e9a21c1076f7e2fea435c4f91908d"
     },
     "reject_ledger": {
       "path": "reject-ledger.jsonl",
@@ -71,19 +71,7 @@
       "sha256": "d8bb2f1d05c7dfbe49f9e9ecdc1f9ed30cfdf736a24a83aba829d76530faec5e"
     }
   },
-  "last_run": {
-    "at": "2026-12-25T12:56:41+08:00",
-    "collected": 4,
-    "added": 4,
-    "skipped": 0,
-    "cap": 12,
-    "dry_run": false,
-    "skip_reasons": {},
-    "sources": [
-      "git:b525cd9e5305",
-      "registry_seed/operators_27.json"
-    ]
-  },
+  "last_run": {},
   "skipped_reasons": [],
   "notes": [
     "候选默认 needs_review；进入 queued 需真值对账、外部锚定与规则校验。",

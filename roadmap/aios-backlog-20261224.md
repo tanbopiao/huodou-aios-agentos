@@ -10,10 +10,10 @@
 
 | 轮次 | 阶段 | 补齐项 | 状态 | 关联待办 |
 |---|---|---|---|---|
-| R1 | A4 | E2E 证据绑定收口 | QUEUED | E2E-SAMPLE / E2-EVIDENCE-BINDING |
-| R2 | B1 | 算子台账与注册表 parity | QUEUED | AIOS-4 |
+| R1 | A4 | E2E 证据绑定收口 | COMPLETED-LOCAL | E2E-SAMPLE / E2-EVIDENCE-BINDING |
+| R2 | B1 | 算子台账与注册表 parity | COMPLETED-LOCAL | AIOS-4 |
 | R3 | B2 | 本地部署清单深化 | QUEUED | AIOS-2 |
-| R4 | B3 | 文档一致性自检 | QUEUED | AIOS-5 |
+| R4 | B3 | 文档一致性自检 | COMPLETED-LOCAL | AIOS-5 |
 | R5 | B4 | 干净环境 wheel 安装冒烟 | QUEUED | 打包基线增强 |
 | R6 | C1 | 降级与异常路径加固 | QUEUED | RUNTIME-GATES / AIOS-4 |
 | R7 | C2 | 审计回放与快照恢复加固 | QUEUED | PROV-1-NEXT-BATCH |
@@ -21,7 +21,7 @@
 | R9 | C4 | 离线合成场景扩充 | QUEUED | E2E-SAMPLE |
 | R10 | C5 | 交付物元数据治理 | QUEUED | AIOS-3 / AIOS-5 |
 
-当前轮次：**R1 / A4 E2E 证据绑定收口**；R1 验收通过后按 R2 → R10 顺序推进。
+当前轮次：**R3 / B2 本地部署清单深化**；R1、R2、R4 已于 2026-12-25 完成验收（pytest 110 项全绿、validate/health ok、27 算子 parity 一致、文档偏差清零），R3 验收通过后按 R5 → R10 顺序推进。
 
 ## 一、本地可推进队列
 
