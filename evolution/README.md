@@ -63,7 +63,21 @@ S0 采集源（全部本地可复算、零网络）：
 - 无真实增量时 `last_run.added=0`，如实记录，不虚构条数或外部指标。
 - 候选编号 `EVOL-FEED-<YYYYMMDD>-<NNN>` 按日自增；同日重跑不会重号。
 
-## 五、每轮旁支模板
+## 五、定时接入（既有循环旁支，不新建任务）
+
+仓内主账 `candidates.draft.jsonl` 是**已发布基线**；运行期累积在 ZONGYUAN-ROOT 侧：
+
+```bash
+python3 /home/user/ZONGYUAN-ROOT/scripts/agentos_feed_round.py --light     # 循环每轮一次
+```
+
+链路：只读同步 `origin/main` → 缓存副本上 `feed_s0_collect.py --dry-run --emit-records --cap 12`
+→ 按 `dedup_key` 去重追加 `truth/feed/candidates.jsonl` → 刷新 `truth/feed/feed-manifest.json`
+与轮次回执 → 有新增才追加 `HASH-LEDGER.csv`（`AGENTOS-FEED`）。
+
+隔离：任一步失败记 `SKIP` 且退出码恒 0，不阻断心跳/日巡；不 push、不合并基线、不自行提升 `queued`。
+
+## 六、每轮旁支模板
 
 ```text
 python3 tools/feed_s0_collect.py --cap 12 --json     # 采集

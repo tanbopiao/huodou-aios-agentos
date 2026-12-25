@@ -56,6 +56,27 @@
 
 候选养料默认 `needs_review`；必须带来源、时间、哈希、分类、置信度和证据路径；规则类必须带可机检判定式。
 
+### 4.1 每轮固定挂钩（已接入自治循环）
+
+S0 采集由既有自治循环旁路调用，**不新增定时任务**：
+
+```bash
+# 循环侧（心跳/日巡每个循环周期执行一次，超时 120s，失败不阻断主流程）
+python3 /home/user/ZONGYUAN-ROOT/scripts/agentos_feed_round.py --light
+   → 只读同步本仓 origin/main 到本地缓存副本
+   → 在缓存上跑 tools/feed_s0_collect.py --dry-run --emit-records --cap 12
+   → 按 dedup_key 去重后追加 /home/user/ZONGYUAN-ROOT/truth/feed/candidates.jsonl
+   → 写 truth/feed/feed-manifest.json 与 truth/feed/rounds/FEED-ROUND-<ts>.json
+   → 有新增才追加 HASH-LEDGER.csv（tag=AGENTOS-FEED）
+```
+
+隔离规则：
+
+- 旁支失败（同步失败/采集器非零/JSON 不可解析）一律记 `SKIP` 并返回 0，**不改变心跳与日巡结论**。
+- 不 push、不合并基线、不改仓内 `evolution/` 主账；仓内主账是**已发布基线**，本地 `truth/feed/` 是**运行期累积仓**。
+- 每轮上限 12 条；同一 `source_ref+statement` 命中即跳过，重复轮不涨条数。
+- 候选进入 `queued` 必须另行真值对账/外部锚定，采集器与旁支都不得自行提升状态。
+
 ## 五、授权后队列（不在本地循环提前激活）
 
 ```text

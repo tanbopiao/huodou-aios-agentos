@@ -167,6 +167,18 @@ def test_feed_text_has_no_secret_or_pii():
         assert not PII_PAT.search(text), f"{path.name} 含疑似 PII"
 
 
+def test_emit_records_prints_full_payload(collector, capsys):
+    # dry-run + emit-records：只输出候选全文，不写主账（供外部存储落账）
+    assert collector.main(["--dry-run", "--emit-records", "--json", "--root", str(ROOT)]) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["ok"] is True
+    assert payload["records"], "emit-records 必须输出新增候选全文"
+    for rec in payload["records"]:
+        assert rec["candidate_id"] and rec["dedup_key"]
+        assert rec["schema"] == collector.CANDIDATE_SCHEMA
+        assert rec["status"] == "needs_review"
+
+
 def test_collect_registry_facts(collector):
     recs = collector.collect_registry(ROOT)
     assert recs, "注册表应产出 S0 事实"

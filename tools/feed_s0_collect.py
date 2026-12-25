@@ -536,6 +536,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--manifest-only", action="store_true")
+    ap.add_argument("--emit-records", action="store_true", help="输出本轮新增候选全文，供外部存储落账")
     ap.add_argument("--pytest-report", default=None)
     args = ap.parse_args(argv)
 
@@ -568,6 +569,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         "candidates_total": payload["candidates"],
         "manifest": "evolution/feed-manifest.json",
     }
+    if args.emit_records:
+        summary["records"] = added
     if args.json:
         print(json.dumps(summary, ensure_ascii=False, indent=2))
     else:
