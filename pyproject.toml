@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "huodou-aios-agentos"
-version = "0.1.1+local"
+version = "0.1.2+local"
 description = "火斗云智AIOS AgentOS 本地工程骨架（用户态控制平面；离线优先；占位适配器不代表生产可用）"
 readme = "README.md"
 license = { file = "LICENSE" }

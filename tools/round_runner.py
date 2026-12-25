@@ -198,6 +198,30 @@ def gate_feed(repo, cap=12):
     return {"name": "feed-s0", "pass": rc == 0, "rc": rc, "tail": (tail[0] if tail else "")[:180]}
 
 
+def gate_feed_s1(repo):
+    """S1 本地档案养料层：采集器可跑、离线、可按上限去重追加。"""
+    tool = os.path.join(repo, "tools/feed_s1_collect.py")
+    if not os.path.exists(tool):
+        return {"name": "feed-s1", "pass": False, "skipped": "采集器缺失", "tail": "FAIL 采集器缺失"}
+    src = open(tool, encoding="utf-8").read()
+    banned = [m for m in ("import urllib", "import requests", "import socket",
+                          "import http.client", "from urllib") if m in src]
+    if banned:
+        return {"name": "feed-s1", "pass": False, "tail": "FAIL 采集器含网络调用 %s" % banned}
+    rc, out = run([sys.executable, tool, "--dry-run", "--json", "--cap", "8"], repo, 300)
+    line = out.strip().split("\n")[-1] if out.strip() else ""
+    ok = False
+    if rc == 0 and line.startswith("{"):
+        try:
+            d = json.loads(line)
+            ok = (d.get("layer") == "S1" and d.get("boundary", {}).get("no_network") is True
+                  and (d.get("appended", 0) + d.get("duplicates", 0)) > 0)
+        except json.JSONDecodeError:
+            ok = False
+    return {"name": "feed-s1", "pass": ok, "rc": rc,
+            "tail": ("PASS " if ok else "FAIL ") + line[:140]}
+
+
 def run_git_push(repo):
     """推送 main。令牌经临时凭据助手注入，不进 remote URL、不进日志，用完即删。"""
     tok_file = os.environ.get("ATOMGIT_TOKEN_FILE") or os.path.expanduser(
@@ -330,6 +354,8 @@ def main():
         gates.append(gate_wheel_smoke(repo))
     if rnd.get("gate") == "metadata-consistency":
         gates.append(gate_metadata_consistency(repo))
+    if rnd.get("gate") == "feed-s1":
+        gates.append(gate_feed_s1(repo))
     if a.with_feed:
         gates.append(gate_feed(repo, a.cap))
     all_pass = all(g.get("pass") for g in gates)

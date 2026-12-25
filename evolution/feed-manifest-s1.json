@@ -1,0 +1,28 @@
+{
+  "schema": "AGENTOS-EVOLUTION-FEED-MANIFEST-S1-V1",
+  "generated_at": "2026-12-25T13:22:23+08:00",
+  "layer": "S1",
+  "anchor": {
+    "did": "DID-BR-000002",
+    "node": "ZR-NODE-DC2E51C0",
+    "axiom": "Ω₀⊂⊙∞⊂Ω"
+  },
+  "boundary": {
+    "no_network": true,
+    "paid_api": false,
+    "credentials_in_repo": false,
+    "pii_redacted": true,
+    "append_only": true
+  },
+  "round_cap": 8,
+  "collected": 8,
+  "appended": 8,
+  "duplicates": 0,
+  "skipped_sources": [],
+  "archive_deferred": [
+    "/home/user/Doubao/chats/38453940861465858/trace-engine/progress.json",
+    "/home/user/Doubao/chats/38453940861465858/trace-engine/LOCK-TRACESYS-P1-V2-20261116.json",
+    "/home/user/ZONGYUAN-ROOT/03_文档资产/知识库/INDEX-MAIN.md"
+  ],
+  "dry_run": false
+}

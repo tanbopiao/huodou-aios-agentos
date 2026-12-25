@@ -4,5 +4,5 @@
 版本口径：PEP 440 本地骨架版本 ``0.1.1+local``，成熟度不虚报为生产完整版。
 """
 
-__version__ = "0.1.1+local"
+__version__ = "0.1.2+local"
 __all__ = ["constants"]

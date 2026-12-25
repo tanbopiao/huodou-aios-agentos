@@ -4,6 +4,19 @@
 > 口径：只记录**已在本仓落地且可回归验证**的变更；「闸门通过、内容待补」的轮次单列，不写成已完成。
 > 版本语义：`0.1.x+local` 为本地骨架线；`+local` 表示离线自托管构建，不代表生产可用。
 
+## 0.1.2+local — 2026-12-25
+
+### 新增
+- `tools/feed_s1_collect.py`：S1 本地档案养料采集层。离线（构造上无网络调用）、只追加、按 `sha256(source_type|source_ref|statement)` 去重、每轮上限 8 条、PII 脱敏；候选一律 `needs_review`，不自行升级为真值。仓外私有档案默认 `archive_deferred`，不落入 public 仓。
+- `evolution/candidates.s1.jsonl` / `feed-manifest-s1.json` / `dedup.index.s1.json`：S1 层首轮采集成品（8 条，源于轮次收口与部署/架构强制约束）。
+- `tests/test_feed_s1.py`：离线性、清单契约、只追加去重、上限、脱敏五条回归。
+- `tools/round_runner.py` 新增 `feed-s1` 闸门：采集器存在性 + 静态网络调用扫描 + dry-run 契约校验，接入 `gate=="feed-s1"`。
+- `roadmap/round-state.json` 增 `R11`（AIOS-2，S1 养料层落地，gate=`feed-s1`）。
+
+### 说明
+- R6–R9 仍为 `GATES-PASS`（`needs_authoring=true`），内容未补，不计入本版本。
+- 定时链路口径不变：`STAGE_AO` 每次最多吞 1 轮；无 PENDING 时 `AO=SKIP`，不新增 cron。
+
 ## 0.1.1+local — 2026-12-25
 
 ### 修复

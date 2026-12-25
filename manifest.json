@@ -1,6 +1,6 @@
 {
   "schema": "AGENTOS-STANDALONE-REPO-MANIFEST-V1",
-  "generated_at": "2026-12-25T13:21:02+08:00",
+  "generated_at": "2026-12-25T13:22:45+08:00",
   "anchor": {
     "did": "DID-BR-000002",
     "node": "ZR-NODE-DC2E51C0",
@@ -37,7 +37,7 @@
     "remote_public_publish": false
   },
   "self_excluded": true,
-  "file_count": 174,
+  "file_count": 179,
   "files": [
     {
       "path": ".gitignore",
@@ -46,8 +46,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 3122,
-      "sha256": "62ea1d7280deb42786252c04689c5f208c9adbd57201f28a6d0c924a98d09b3b"
+      "bytes": 4237,
+      "sha256": "c9ca9594bce08d539516a138a36d72c79ce06b598b3ae53d29b53aec2ea49b2d"
     },
     {
       "path": "LICENSE",
@@ -62,7 +62,7 @@
     {
       "path": "agentos/__init__.py",
       "bytes": 362,
-      "sha256": "b2a576e2093056e4db94e29e4be9a4ef86ba73584fe33b71762c733f50ce32a9"
+      "sha256": "9e492e3864f29b340d9a9ab987d4a8825010bd03f545c2a82f98c91db04c8ee2"
     },
     {
       "path": "agentos/cli.py",
@@ -556,8 +556,8 @@
     },
     {
       "path": "evolution/README.md",
-      "bytes": 5135,
-      "sha256": "54bf5d55516448d2f66860ef6b8efd04dbfb78e059decd962fb37ba046fe9c0f"
+      "bytes": 5899,
+      "sha256": "64bb0ff8801b50db80c41fad11e3d179f19ea578d1ff1649bc7fddc878efddf6"
     },
     {
       "path": "evolution/candidates.draft.jsonl",
@@ -565,9 +565,24 @@
       "sha256": "e2f5903d7bbf7dfabe8abc54f56b733e1aad251c75cb32d3f0db1739b7046f6d"
     },
     {
+      "path": "evolution/candidates.s1.jsonl",
+      "bytes": 6437,
+      "sha256": "07c38d62194a20eb35566c52d7287a8ad6166886cb58feafb7b6844407c26d97"
+    },
+    {
       "path": "evolution/dedup.index.json",
       "bytes": 675,
       "sha256": "cdbfcc4b4bb9004a851acd32bd50264bcc034dba6e5d4eac1fd5450516c07a6d"
+    },
+    {
+      "path": "evolution/dedup.index.s1.json",
+      "bytes": 755,
+      "sha256": "c6e6a97546ec9d9cf950496490b61ca6afc1dfc10368df9931f0d077f99ba76c"
+    },
+    {
+      "path": "evolution/feed-manifest-s1.json",
+      "bytes": 775,
+      "sha256": "0847b639d6b22b63179ecb629c3b0d06e1053a8aa650edc97fa92812af3aae9c"
     },
     {
       "path": "evolution/feed-manifest.json",
@@ -617,7 +632,7 @@
     {
       "path": "pyproject.toml",
       "bytes": 1489,
-      "sha256": "b6b236c148e7383dec6dbce944b08f0f72647c28455356e2dc390b9042fc418d"
+      "sha256": "b78fa07f84fa69aa281e6b8ef2219fa0cfd210e0fca6c28e35b1a313d8f6adf9"
     },
     {
       "path": "receipts/AIOS-AGENTOS-PROJECT-RECEIPT-20261224.json",
@@ -761,8 +776,8 @@
     },
     {
       "path": "roadmap/round-state.json",
-      "bytes": 3782,
-      "sha256": "2436c1d712bb2936d802f3901cc222e49136d0ccce44e3d2dad61dcb767b8ff1"
+      "bytes": 4110,
+      "sha256": "9db97623a1b116cc8bf9c1dab598328c22b16dbac17c462ad5340433abb99460"
     },
     {
       "path": "roadmap/scheduled-completion-plan-20261225.md",
@@ -798,6 +813,11 @@
       "path": "tests/test_feed_layer.py",
       "bytes": 7835,
       "sha256": "53a0d8cb70819d58f4d30b4d0b29f4dc4568a2622f7ee930deaf53aab7726782"
+    },
+    {
+      "path": "tests/test_feed_s1.py",
+      "bytes": 4102,
+      "sha256": "4efc0fdfe6a08c59d5317e5f42cc5bb5897425143810d0463ac96bcb80a792f3"
     },
     {
       "path": "tests/test_injection_guard.py",
@@ -900,14 +920,19 @@
       "sha256": "4c547863a44c8c4ae761bcd2802bdc6f7211e54efabd09c7486374719bed88ab"
     },
     {
+      "path": "tools/feed_s1_collect.py",
+      "bytes": 10331,
+      "sha256": "553df43878a50335f977342a96ea207471042059ff7973a6fec3f05b69ae102c"
+    },
+    {
       "path": "tools/refresh_manifest.py",
       "bytes": 7487,
       "sha256": "4af5d27cd9e6f0d879acf540fb06059a044eb86435616ceafd9c677eeac30e2c"
     },
     {
       "path": "tools/round_runner.py",
-      "bytes": 17292,
-      "sha256": "3d716ffbfb71bc9fcd09386d3a2ac04983e1ca0eefe036b36efab13a37f60fab"
+      "bytes": 18608,
+      "sha256": "a53b4e09c715280b54119f6ccd42d27306bb847be78db66abce5123764ddc70c"
     }
   ],
   "evolution_feed": {
@@ -932,5 +957,5 @@
   "repo_head": "60085de17fcb2c7658aba7168bf0e1aee0877a3e",
   "test_command": "python3 -m pytest -q",
   "test_returncode": 0,
-  "test_tail": "........................................................................ [ 52%]\n..................................................................       [100%]\n"
+  "test_tail": "........................................................................ [ 50%]\n.......................................................................  [100%]\n"
 }
