@@ -1,6 +1,6 @@
 {
   "schema": "AGENTOS-ROUND-STATE-V1",
-  "generated_at": "2026-12-25T13:23:13+08:00",
+  "generated_at": "2026-12-25T14:20:00+08:00",
   "anchor": {
     "did": "DID-BR-000002",
     "node": "ZR-NODE-DC2E51C0",
@@ -86,10 +86,10 @@
       "dep": [
         "R5"
       ],
-      "status": "GATES-PASS",
-      "needs_authoring": true,
+      "status": "DONE",
       "last_run": "2026-12-25T13:10:56+08:00",
-      "last_receipt": "receipts/AIOS-ROUND-R6-20261225.json"
+      "last_receipt": "receipts/AIOS-ROUND-R6-20261225.json",
+      "evidence": "tests/test_degradation_paths.py（6 项：算子异常/缺失上游/超时/轮次耗尽/非法配置/事件可区分）"
     },
     {
       "id": "R7",
@@ -98,10 +98,10 @@
       "dep": [
         "R6"
       ],
-      "status": "GATES-PASS",
-      "needs_authoring": true,
+      "status": "DONE",
       "last_run": "2026-12-25T13:12:09+08:00",
-      "last_receipt": "receipts/AIOS-ROUND-R7-20261225.json"
+      "last_receipt": "receipts/AIOS-ROUND-R7-20261225.json",
+      "evidence": "agentos/core/audit.py replay() + runtime_snapshot.py expected_audit_event_count + tests/test_audit_replay.py（3 项）"
     },
     {
       "id": "R8",
@@ -110,10 +110,10 @@
       "dep": [
         "R7"
       ],
-      "status": "GATES-PASS",
-      "needs_authoring": true,
+      "status": "DONE",
       "last_run": "2026-12-25T13:12:03+08:00",
-      "last_receipt": "receipts/AIOS-ROUND-R8-20261225.json"
+      "last_receipt": "receipts/AIOS-ROUND-R8-20261225.json",
+      "evidence": "tools/entity_alias_audit.py + tests/test_entity_alias_audit.py（4 项：别名撞车/属性冲突/零冲突/确定性）"
     },
     {
       "id": "R9",
@@ -122,10 +122,10 @@
       "dep": [
         "R8"
       ],
-      "status": "GATES-PASS",
-      "needs_authoring": true,
+      "status": "DONE",
       "last_run": "2026-12-25T13:12:36+08:00",
-      "last_receipt": "receipts/AIOS-ROUND-R9-20261225.json"
+      "last_receipt": "receipts/AIOS-ROUND-R9-20261225.json",
+      "evidence": "tests/test_offline_scenarios.py（4 项：真值提炼/风险分级/因果旁路/角色隔离）"
     },
     {
       "id": "R10",

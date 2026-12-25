@@ -6,9 +6,9 @@
 
 ## 基线状态
 
-- 测试：`python3 -m pytest -q` → **138 passed**，0 failed、0 errors。
+- 测试：`python3 -m pytest -q` → **160 passed**，0 failed、0 errors。
 - 算子台账：27 条，ACTIVE-LOCAL 17、PREACTIVE 2、PARKED-NONBLOCKING 8。
-- 成熟度：`0.1.2` / `local-skeleton`；`production_ready=false`、`offline=true`、`network_access=false`。
+- 成熟度：`0.1.3` / `local-skeleton`；`production_ready=false`、`offline=true`、`network_access=false`。
 - 外部数据库、向量 RAG、远端账本、MCP/A2A、RBAC、监控大盘、HA 均为占位契约，未建立网络连接。
 - **运行时证据绑定（R1 已收口）**：`agentos run` 输出 `evidence` 块，绑定产物 sha256、来源算子、审计事件数、预算状态、阻塞清单与完成判定；op18 归档算子登记真实产物 `merkle_dag_snapshot`。
 
@@ -52,7 +52,7 @@ python3 tools/refresh_manifest.py --with-tests
 ```bash
 # 本地构建并安装
 python3 -m pip wheel --no-deps -w dist .
-python3 -m pip install dist/huodou_aios_agentos-0.1.2-py3-none-any.whl
+python3 -m pip install dist/huodou_aios_agentos-0.1.3-py3-none-any.whl
 
 # 安装后可用命令（全部离线运行）
 agentos status          # 品牌与版本信息
@@ -69,13 +69,13 @@ agentos validate        # 注册表校验
 
 ## 待办优先级
 
-详见 `roadmap/aios-backlog-20261224.md`：
+详见 `roadmap/aios-backlog-20261224.md`。本地可推进项已全部收口（2026-12-25，R1–R11 全部 DONE）：
 
-1. AIOS-5 文档一致性自检；
-2. E2 证据包绑定；
-3. AIOS-2 部署清单、AIOS-4 算子台账收尾；
-4. 运行时预算闸门与完成判定器；
-5. 离线端到端场景样例与 pytest。
+1. ~~AIOS-5 文档一致性自检~~（R4 收口）；
+2. ~~E2 证据包绑定~~（R1 收口）；
+3. ~~AIOS-2 部署清单、AIOS-4 算子台账收尾~~（R3/R2 收口）；
+4. ~~运行时预算闸门与完成判定器~~（7f98db7 落地，R6 加固）；
+5. ~~离线端到端场景样例与 pytest~~（R9 收口，测试基线 160 passed）。
 
 授权后再推进 E3 连接器、生产库、SSO/RBAC、向量 RAG、监控大盘和 HA；CTE 进化域、容器化、云端训练、Gitee/AtomGit、腾讯文档链接保持挂起非阻断。
 

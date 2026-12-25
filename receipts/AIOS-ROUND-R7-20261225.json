@@ -54,7 +54,7 @@
     }
   ],
   "all_pass": true,
-  "status_after": "GATES-PASS",
+  "status_after": "DONE",
   "attempts": 1,
   "boundary": {
     "offline_first": true,
@@ -64,5 +64,15 @@
     "append_only": true,
     "merge_converge": false
   },
-  "notes": "闸门类轮次自动判定；needs_authoring 轮次需实质内容补齐后才置 DONE。"
+  "notes": "实质内容已补齐（2026-12-25 authoring），全量闸门复跑通过后置 DONE。",
+  "authoring": {
+    "completed_at": "2026-12-25T14:20:00+08:00",
+    "summary": "AuditLog.replay() 按序回放（action/subject 计数、时间戳回退登记、坏行穿透）；RuntimeSnapshotStore.load 新增 expected_audit_event_count 校验，审计高度与快照不符时抛明确 SnapshotError（tests/test_audit_replay.py，3 项测试）",
+    "tests_total": 160,
+    "gates_rerun": {
+      "pytest": "160 passed",
+      "validate_ok": true,
+      "health_ok": true
+    }
+  }
 }

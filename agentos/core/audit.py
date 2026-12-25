@@ -144,3 +144,35 @@ class AuditLog:
             },
             "events": events,
         }
+
+    def replay(self) -> Dict[str, Any]:
+        """按序回放事件：统计 action / subject 分布并检测时间戳回退。
+
+        回放只读、不抛出：时间戳回退登记为 regression（不中断），
+        坏行沿用 ``_corrupted`` 登记；调用方据返回值自行判定链路健康。
+        """
+        events = self.read_all()
+        actions: Dict[str, int] = {}
+        subjects: Dict[str, int] = {}
+        regressions: List[Dict[str, Any]] = []
+        last_ts: Optional[str] = None
+        for idx, event in enumerate(events):
+            action = str(event.get("action", "<missing>"))
+            subject = str(event.get("subject", "<missing>"))
+            actions[action] = actions.get(action, 0) + 1
+            subjects[subject] = subjects.get(subject, 0) + 1
+            ts = event.get("timestamp")
+            if isinstance(ts, str):
+                if last_ts is not None and ts < last_ts:
+                    regressions.append(
+                        {"index": idx, "timestamp": ts, "previous": last_ts}
+                    )
+                last_ts = ts
+        return {
+            "event_count": len(events),
+            "actions": actions,
+            "subjects": subjects,
+            "timestamp_monotonic": not regressions,
+            "regressions": regressions,
+            "corrupted_lines": self.corrupted_lines,
+        }

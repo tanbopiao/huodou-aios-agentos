@@ -54,7 +54,7 @@
     }
   ],
   "all_pass": true,
-  "status_after": "GATES-PASS",
+  "status_after": "DONE",
   "boundary": {
     "offline_first": true,
     "paid_api": false,
@@ -63,5 +63,15 @@
     "append_only": true,
     "merge_converge": false
   },
-  "notes": "闸门类轮次自动判定；needs_authoring 轮次需实质内容补齐后才置 DONE。"
+  "notes": "实质内容已补齐（2026-12-25 authoring），全量闸门复跑通过后置 DONE。",
+  "authoring": {
+    "completed_at": "2026-12-25T14:20:00+08:00",
+    "summary": "tests/test_degradation_paths.py：算子异常降级不中断、缺失上游 degrade 事件、超时与轮次耗尽原因可区分、非法 BudgetConfig 明确报错、三类审计事件 action/result 两两可区分（6 项测试）",
+    "tests_total": 160,
+    "gates_rerun": {
+      "pytest": "160 passed",
+      "validate_ok": true,
+      "health_ok": true
+    }
+  }
 }

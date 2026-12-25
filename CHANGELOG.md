@@ -2,7 +2,20 @@
 
 > 锚定：Ω₀⊂⊙∞⊂Ω ｜ DID-BR-000002 ｜ ZR-NODE-DC2E51C0
 > 口径：只记录**已在本仓落地且可回归验证**的变更；「闸门通过、内容待补」的轮次单列，不写成已完成。
-> 版本语义：`0.1.x+local` 为本地骨架线；`+local` 表示离线自托管构建，不代表生产可用。
+> 版本语义：`0.1.x` 为本地骨架线（自 0.1.2 起发布 PyPI），不代表生产可用。
+
+## 0.1.3 — 2026-12-25
+
+### 新增（R6–R9 实质内容补齐，四轮全部 DONE）
+- **R6 降级与异常路径加固**：`tests/test_degradation_paths.py`（6 项）——算子异常降级不中断流水线、缺失上游 `degrade` 事件留痕、预算超时与轮次耗尽停机原因可区分、非法 `BudgetConfig` 明确报错、降级/异常/预算停三类审计事件 action 与 result 两两可区分。
+- **R7 审计回放与快照恢复加固**：`AuditLog.replay()` 按序回放（action/subject 计数、时间戳回退登记为 regression 不抛出、坏行穿透、原始文件保持只追加）；`RuntimeSnapshotStore.load()` 新增 `expected_audit_event_count` 校验，审计高度与快照不符时抛明确 `SnapshotError`（"审计高度与快照不符，拒绝恢复"），不伪造连续性。`tests/test_audit_replay.py`（3 项）。
+- **R8 本地实体/别名/冲突巡检**：`tools/entity_alias_audit.py` 离线纯标准库 CLI——别名撞车（同一别名映射多个实体 id）与属性冲突（同一实体 id 属性取值不一致）检出，干净输入零冲突退出码 0，输出确定性可复算，支持 `--out` 写回执。`tests/test_entity_alias_audit.py`（4 项）。
+- **R9 离线合成场景扩充**：`tests/test_offline_scenarios.py`（4 项）——真值提炼（去重+共识）、风险分级（yellow/orange/red 有序与升级）、因果旁路（缺失上游降级继续+审计留痕）、角色隔离（白名单外工具拒绝并停机）。全部使用 `[SYNTHETIC-FICTIONAL]` 虚构夹具。
+
+### 台账
+- `roadmap/round-state.json`：R6–R9 置 DONE、移除 `needs_authoring`，R1–R11 全部 DONE。
+- `receipts/AIOS-ROUND-R6..R9-20261225.json`：补 `authoring` 记录，`status_after` 置 DONE。
+- 测试基线：**160 passed**（0.1.2 的 143 + 新增 17）。
 
 ## 0.1.2+local — 2026-12-25
 

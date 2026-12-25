@@ -86,7 +86,12 @@ class RuntimeSnapshotStore:
             "artifact_count": len(context.artifacts),
         }
 
-    def load(self, path: Path | str) -> Dict[str, Any]:
+    def load(
+        self,
+        path: Path | str,
+        *,
+        expected_audit_event_count: Optional[int] = None,
+    ) -> Dict[str, Any]:
         snapshot_path = Path(path)
         if not snapshot_path.exists():
             raise SnapshotError(f"快照不存在: {snapshot_path}")
@@ -103,6 +108,14 @@ class RuntimeSnapshotStore:
         actual_hash = _state_hash(raw)
         if not expected_hash or expected_hash != actual_hash:
             raise SnapshotError("快照状态哈希校验失败，拒绝恢复")
+
+        if expected_audit_event_count is not None:
+            snapshot_count = (raw.get("audit") or {}).get("event_count")
+            if snapshot_count != expected_audit_event_count:
+                raise SnapshotError(
+                    "审计高度与快照不符，拒绝恢复: "
+                    f"快照记录 {snapshot_count}，期望 {expected_audit_event_count}"
+                )
 
         budget = RuntimeBudget.from_dict(raw["budget"]) if raw.get("budget") else None
         context = Context.restore_state(raw["context"])
