@@ -1,0 +1,137 @@
+{
+  "schema": "AGENTOS-ROUND-STATE-V1",
+  "generated_at": "2026-12-25T13:09:54+08:00",
+  "anchor": {
+    "did": "DID-BR-000002",
+    "node": "ZR-NODE-DC2E51C0",
+    "axiom": "Ω₀⊂⊙∞⊂Ω",
+    "brand": "火斗云智AIOS"
+  },
+  "scheduler": {
+    "kind": "existing-3h-自治循环",
+    "cron_expr": "0 */3 * * *",
+    "stage": "STAGE_AO",
+    "no_new_cron": true,
+    "rounds_per_run": 1,
+    "runner": "tools/round_runner.py"
+  },
+  "status_vocab": [
+    "PENDING",
+    "GATES-PASS",
+    "DONE",
+    "BLOCKED"
+  ],
+  "rounds": [
+    {
+      "id": "R1",
+      "code": "A4",
+      "task": "E2E 证据绑定收口",
+      "dep": [],
+      "status": "DONE",
+      "evidence": "commit 223035a -> merge c99992b"
+    },
+    {
+      "id": "R2",
+      "code": "B1",
+      "task": "算子台账与注册表 parity",
+      "dep": [
+        "R1"
+      ],
+      "status": "DONE",
+      "evidence": "commit 9ddb409 / 8b1adef"
+    },
+    {
+      "id": "R3",
+      "code": "B2",
+      "task": "本地部署清单深化",
+      "dep": [
+        "R2"
+      ],
+      "status": "DONE",
+      "evidence": "docs/LOCAL-DEPLOY-CHECKLIST.md"
+    },
+    {
+      "id": "R4",
+      "code": "B3",
+      "task": "文档一致性自检",
+      "dep": [
+        "R3"
+      ],
+      "status": "DONE",
+      "gate": "doc-consistency",
+      "last_run": "2026-12-25T13:08:56+08:00",
+      "last_receipt": "receipts/AIOS-ROUND-R4-20261225.json",
+      "evidence": "d40b2ab / 03059a0 + 本轮闸门全绿 receipts/AIOS-ROUND-R4-20261225.json"
+    },
+    {
+      "id": "R5",
+      "code": "B4",
+      "task": "干净环境 wheel 安装冒烟",
+      "dep": [
+        "R4"
+      ],
+      "status": "DONE",
+      "gate": "wheel-smoke",
+      "last_run": "2026-12-25T13:09:54+08:00",
+      "last_receipt": "receipts/AIOS-ROUND-R5-20261225.json"
+    },
+    {
+      "id": "R6",
+      "code": "C1",
+      "task": "降级与异常路径加固",
+      "dep": [
+        "R5"
+      ],
+      "status": "PENDING",
+      "needs_authoring": true
+    },
+    {
+      "id": "R7",
+      "code": "C2",
+      "task": "审计回放与快照恢复加固",
+      "dep": [
+        "R6"
+      ],
+      "status": "PENDING",
+      "needs_authoring": true
+    },
+    {
+      "id": "R8",
+      "code": "C3",
+      "task": "本地实体/别名/冲突巡检续跑",
+      "dep": [
+        "R7"
+      ],
+      "status": "PENDING",
+      "needs_authoring": true
+    },
+    {
+      "id": "R9",
+      "code": "C4",
+      "task": "离线合成场景扩充",
+      "dep": [
+        "R8"
+      ],
+      "status": "PENDING",
+      "needs_authoring": true
+    },
+    {
+      "id": "R10",
+      "code": "C5",
+      "task": "交付物元数据治理",
+      "dep": [
+        "R9"
+      ],
+      "status": "PENDING",
+      "gate": "metadata-consistency"
+    }
+  ],
+  "boundary": {
+    "offline_first": true,
+    "paid_api": false,
+    "credentials_in_repo": false,
+    "remote_write": false,
+    "append_only": true,
+    "merge_converge": false
+  }
+}

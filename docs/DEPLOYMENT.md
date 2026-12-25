@@ -179,3 +179,9 @@
 | `deploy/docker-compose.yml` | 单服务本地骨架示例；卷挂载本地审计 / 台账目录；不用于生产。 |
 | `deploy/systemd/agentos.service` | R1 裸机 systemd 用户态服务单元示例；路径需按实际环境调整。 |
 | `deploy/RUNBOOK.md` | 部署前核验、启动 / 健康检查、日志位置、升级回滚、灾备快照与通道清单。 |
+
+## 9. 本地部署逐项清单与轮次跑批
+
+单机落地以 `docs/LOCAL-DEPLOY-CHECKLIST.md` 为准：目录与权限基线、离线安装（`pip --no-index`）、四项验收（pytest / validate / health / run）、systemd 与容器托管、备份与回滚、禁止项、勾选表。本文件只负责形态选型，不含逐项操作。
+
+轮次推进由 `roadmap/round-state.json` 记账；`tools/round_runner.py` 并入既有 3 小时自治循环（STAGE_AO）每轮只认领一个轮次、跑闸门并落回执，**不新增定时任务**。
