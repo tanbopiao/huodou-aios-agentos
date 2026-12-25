@@ -237,12 +237,25 @@ def main():
         print("AO=SKIP 全部轮次已收口（无 PENDING）")
         return 0
 
+    attempts = 0
     today = dt.datetime.now(TZ).strftime("%Y%m%d")
     receipt_name = "AIOS-ROUND-%s-%s.json" % (rnd["id"], today)
     receipt_path = os.path.join(RECEIPT_DIR, receipt_name)
     if os.path.exists(os.path.join(repo, receipt_path)):
-        print("AO=SKIP %s 今日回执已存在（%s）" % (rnd["id"], receipt_name))
-        return 0
+        prev = {}
+        try:
+            prev = json.load(open(os.path.join(repo, receipt_path), encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            prev = {}
+        prev_status = prev.get("status_after")
+        attempts = int(prev.get("attempts") or 1)
+        # BLOCKED 可有限重claim（同一日内最多 2 次），其余状态一律幂等跳过，绝不重试风暴
+        if prev_status != "BLOCKED" or attempts >= 2:
+            print("AO=SKIP %s 今日回执已存在（%s status=%s attempts=%d）"
+                  % (rnd["id"], receipt_name, prev_status, attempts))
+            return 0
+        print("AO=RETRY %s 上次 BLOCKED（attempts=%d），本次为第 %d 次重claim"
+              % (rnd["id"], attempts, attempts + 1))
 
     gates = [gate_pytest(repo), gate_cli(repo, "validate"), gate_cli(repo, "health"),
              gate_doc_consistency(repo), gate_credscan(repo)]
@@ -278,6 +291,7 @@ def main():
         "gates": [{k: v for k, v in g.items() if k != "tail"} | {"tail": g.get("tail", "")} for g in gates],
         "all_pass": all_pass,
         "status_after": rnd["status"],
+        "attempts": attempts + 1,
         "boundary": state["boundary"],
         "notes": "闸门类轮次自动判定；needs_authoring 轮次需实质内容补齐后才置 DONE。",
     }

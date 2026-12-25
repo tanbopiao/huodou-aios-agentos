@@ -1,6 +1,6 @@
 {
   "schema": "AGENTOS-ROUND-STATE-V1",
-  "generated_at": "2026-12-25T13:10:56+08:00",
+  "generated_at": "2026-12-25T13:12:09+08:00",
   "anchor": {
     "did": "DID-BR-000002",
     "node": "ZR-NODE-DC2E51C0",
@@ -94,8 +94,10 @@
       "dep": [
         "R6"
       ],
-      "status": "PENDING",
-      "needs_authoring": true
+      "status": "GATES-PASS",
+      "needs_authoring": true,
+      "last_run": "2026-12-25T13:12:09+08:00",
+      "last_receipt": "receipts/AIOS-ROUND-R7-20261225.json"
     },
     {
       "id": "R8",
@@ -104,8 +106,10 @@
       "dep": [
         "R7"
       ],
-      "status": "PENDING",
-      "needs_authoring": true
+      "status": "GATES-PASS",
+      "needs_authoring": true,
+      "last_run": "2026-12-25T13:12:03+08:00",
+      "last_receipt": "receipts/AIOS-ROUND-R8-20261225.json"
     },
     {
       "id": "R9",

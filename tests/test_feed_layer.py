@@ -4,6 +4,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import re
+import shutil
 from pathlib import Path
 
 import pytest
@@ -167,9 +168,14 @@ def test_feed_text_has_no_secret_or_pii():
         assert not PII_PAT.search(text), f"{path.name} 含疑似 PII"
 
 
-def test_emit_records_prints_full_payload(collector, capsys):
+def test_emit_records_prints_full_payload(collector, capsys, tmp_path):
     # dry-run + emit-records：只输出候选全文，不写主账（供外部存储落账）
-    assert collector.main(["--dry-run", "--emit-records", "--json", "--root", str(ROOT)]) == 0
+    # 用空台账的临时根跑，避免依赖仓内主账已被消费到哪里（否则主账喂满后本测试必然空）
+    root = tmp_path / "bare"
+    shutil.copytree(ROOT, root, ignore=shutil.ignore_patterns(
+        "evolution", ".git", "tests", ".venv", "__pycache__", "*.whl"))
+    (root / "evolution").mkdir()
+    assert collector.main(["--dry-run", "--emit-records", "--json", "--root", str(root)]) == 0
     payload = json.loads(capsys.readouterr().out)
     assert payload["ok"] is True
     assert payload["records"], "emit-records 必须输出新增候选全文"

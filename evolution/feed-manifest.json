@@ -1,6 +1,6 @@
 {
   "schema": "AGENTOS-EVOLUTION-FEED-MANIFEST-V1",
-  "generated_at": "2026-12-25T13:09:54+08:00",
+  "generated_at": "2026-12-25T13:10:58+08:00",
   "anchor": {
     "did": "DID-BR-000002",
     "node": "ZR-NODE-DC2E51C0",
@@ -29,32 +29,32 @@
     "S5"
   ],
   "layer_counts": {
-    "S0": 10
+    "S0": 11
   },
   "status_counts": {
-    "needs_review": 10
+    "needs_review": 11
   },
   "confidence_counts": {
-    "high": 10
+    "high": 11
   },
   "category_counts": {
     "engineering_practice": 2,
     "risk_constraint": 3,
-    "runtime_evidence": 5
+    "runtime_evidence": 6
   },
   "source_type_counts": {
     "local_repo": 6,
-    "local_runtime": 4
+    "local_runtime": 5
   },
-  "candidates": 10,
+  "candidates": 11,
   "rejected": 4,
   "files": {
     "draft": {
       "path": "candidates.draft.jsonl",
       "exists": true,
-      "lines": 10,
-      "bytes": 10361,
-      "sha256": "474249f4eea9f9e1b79b57b241847b54312cb4c786da36905beacc8de20e6e70"
+      "lines": 11,
+      "bytes": 11329,
+      "sha256": "e2f5903d7bbf7dfabe8abc54f56b733e1aad251c75cb32d3f0db1739b7046f6d"
     },
     "reject_ledger": {
       "path": "reject-ledger.jsonl",
@@ -66,24 +66,24 @@
     "dedup_index": {
       "path": "dedup.index.json",
       "exists": true,
-      "lines": 8,
-      "bytes": 579,
-      "sha256": "f0478b647242194266b50b51211b1aa00913e0349ce4f3b6226fa41c606724e9"
+      "lines": 9,
+      "bytes": 675,
+      "sha256": "cdbfcc4b4bb9004a851acd32bd50264bcc034dba6e5d4eac1fd5450516c07a6d"
     }
   },
   "last_run": {
-    "at": "2026-12-25T13:09:54+08:00",
+    "at": "2026-12-25T13:10:58+08:00",
     "collected": 5,
-    "added": 0,
-    "skipped": 5,
+    "added": 1,
+    "skipped": 4,
     "cap": 12,
     "dry_run": false,
     "skip_reasons": {
-      "duplicate_by_dedup_key": 5
+      "duplicate_by_dedup_key": 4
     },
     "sources": [
       "data/audit/events.jsonl",
-      "git:03059a0fb59e",
+      "git:c3203d06527a",
       "registry_seed/operators_27.json"
     ]
   },

@@ -547,7 +547,14 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 0
 
     recs = collect_all(root, Path(args.pytest_report) if args.pytest_report else None)
-    added, skipped = append_candidates(recs, cap=args.cap, dry_run=args.dry_run)
+    # 台账路径跟随 --root，避免用自定义根采集却写/比到仓内主账（曾导致 records 恒空）
+    added, skipped = append_candidates(
+        recs,
+        draft_path=root / "evolution" / "candidates.draft.jsonl",
+        dedup_path=root / "evolution" / "dedup.index.json",
+        cap=args.cap,
+        dry_run=args.dry_run,
+    )
     last_run = {
         "at": _now_iso(),
         "collected": len(recs),
